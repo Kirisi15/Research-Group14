@@ -68,17 +68,17 @@ Q105_V008,Q_1165,"SELECT s_suppkey, s_name, COUNT(DISTINCT l_orderkey) AS order_
 Q105_V009,Q_1166,"SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS net_revenue FROM nation JOIN supplier ON n_nationkey = s_nationkey JOIN lineitem ON s_suppkey = l_suppkey GROUP BY n_name ORDER BY net_revenue DESC;"
 Q105_V010,Q_1167,"SELECT s_suppkey, s_name, SUM(l_extendedprice * (1 - l_discount)) AS net_revenue FROM supplier JOIN lineitem ON s_suppkey = l_suppkey WHERE l_discount < 0.05 GROUP BY s_suppkey, s_name ORDER BY net_revenue DESC LIMIT 15;"
 Q105_V011,Q_1168,"SELECT s_suppkey, s_name, SUM(l_extendedprice * (1 - l_discount)) AS net_revenue FROM supplier JOIN lineitem ON s_suppkey = l_suppkey WHERE l_discount >= 0.05 GROUP BY s_suppkey, s_name ORDER BY net_revenue DESC LIMIT 15;"
-Q106_V001,Q_1169,"SELECT p_partkey, p_name FROM part WHERE p_partkey NOT IN ( SELECT DISTINCT l_partkey FROM lineitem );"
-Q106_V002,Q_1170,"SELECT p_partkey, p_name, p_type FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem);"
-Q106_V003,Q_1171,SELECT COUNT(*) AS never_ordered_parts FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem);
+Q106_V001,Q_1169,"SELECT p_partkey, p_name FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey);"
+Q106_V002,Q_1170,"SELECT p_partkey, p_name, p_type FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey);"
+Q106_V003,Q_1171,SELECT COUNT(*) AS never_ordered_parts FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey);
 Q106_V004,Q_1172,"SELECT p_partkey, p_name FROM part LEFT JOIN lineitem ON p_partkey = l_partkey WHERE l_partkey IS NULL;"
-Q106_V005,Q_1173,"SELECT p_type, COUNT(*) AS never_ordered FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem) GROUP BY p_type ORDER BY never_ordered DESC;"
-Q106_V006,Q_1174,"SELECT p_brand, COUNT(*) AS never_ordered FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem) GROUP BY p_brand ORDER BY never_ordered DESC;"
-Q106_V007,Q_1175,"SELECT p_partkey, p_name, p_retailprice FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem) ORDER BY p_retailprice DESC LIMIT 20;"
-Q106_V008,Q_1176,"SELECT p_partkey, p_name, p_retailprice FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem) ORDER BY p_retailprice ASC LIMIT 20;"
-Q106_V009,Q_1177,"SELECT p_container, COUNT(*) AS never_ordered FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem) GROUP BY p_container ORDER BY never_ordered DESC;"
-Q106_V010,Q_1178,"SELECT p_partkey, p_name FROM part WHERE p_partkey NOT IN (SELECT DISTINCT l_partkey FROM lineitem) AND p_retailprice > 1000;"
-Q106_V011,Q_1179,"SELECT p_partkey, p_name FROM part WHERE p_partkey NOT IN (SELECT DISTINCT ps_partkey FROM partsupp);"
+Q106_V005,Q_1173,"SELECT p_type, COUNT(*) AS never_ordered FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey) GROUP BY p_type ORDER BY never_ordered DESC;"
+Q106_V006,Q_1174,"SELECT p_brand, COUNT(*) AS never_ordered FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey) GROUP BY p_brand ORDER BY never_ordered DESC;"
+Q106_V007,Q_1175,"SELECT p_partkey, p_name, p_retailprice FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey) ORDER BY p_retailprice DESC LIMIT 20;"
+Q106_V008,Q_1176,"SELECT p_partkey, p_name, p_retailprice FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey) ORDER BY p_retailprice ASC LIMIT 20;"
+Q106_V009,Q_1177,"SELECT p_container, COUNT(*) AS never_ordered FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey) GROUP BY p_container ORDER BY never_ordered DESC;"
+Q106_V010,Q_1178,"SELECT p_partkey, p_name FROM part WHERE NOT EXISTS (SELECT 1 FROM lineitem WHERE l_partkey = p_partkey) AND p_retailprice > 1000;"
+Q106_V011,Q_1179,"SELECT p_partkey, p_name FROM part WHERE NOT EXISTS (SELECT 1 FROM partsupp WHERE ps_partkey = p_partkey);"
 Q107_V001,Q_1180,SELECT COUNT(DISTINCT o_orderkey) AS orders_from_asia FROM orders JOIN lineitem ON o_orderkey = l_orderkey JOIN supplier ON l_suppkey = s_suppkey JOIN nation ON s_nationkey = n_nationkey JOIN region ON n_regionkey = r_regionkey WHERE r_name = 'ASIA';
 Q107_V002,Q_1181,SELECT COUNT(DISTINCT o_orderkey) AS orders_from_europe FROM orders JOIN lineitem ON o_orderkey = l_orderkey JOIN supplier ON l_suppkey = s_suppkey JOIN nation ON s_nationkey = n_nationkey JOIN region ON n_regionkey = r_regionkey WHERE r_name = 'EUROPE';
 Q107_V003,Q_1182,SELECT COUNT(DISTINCT o_orderkey) AS orders_from_america FROM orders JOIN lineitem ON o_orderkey = l_orderkey JOIN supplier ON l_suppkey = s_suppkey JOIN nation ON s_nationkey = n_nationkey JOIN region ON n_regionkey = r_regionkey WHERE r_name = 'AMERICA';
