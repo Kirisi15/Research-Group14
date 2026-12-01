@@ -1,0 +1,55 @@
+{
+    "model_version": "V1",
+    "model_name": "RandomForestRegressor",
+    "feature_group": "E_All_Features",
+    "target_variable": "execution_time",
+    "target_transformation": "Original",
+    "training_rows": 19352,
+    "unique_query_groups": 1613,
+    "features": [
+        "join_count",
+        "where_count",
+        "group_by_count",
+        "order_by_count",
+        "subquery_count",
+        "query_length",
+        "aggregate_count",
+        "distinct_count",
+        "condition_count",
+        "table_count",
+        "seq_scan_count",
+        "index_scan_count",
+        "hash_join_count",
+        "nested_loop_count",
+        "merge_join_count",
+        "sort_count",
+        "aggregate_node_count",
+        "total_nodes",
+        "plan_rows",
+        "node_type",
+        "cpu_percent",
+        "memory_used_mb",
+        "disk_read_bytes",
+        "disk_write_bytes"
+    ],
+    "categorical_features": [
+        "node_type"
+    ],
+    "model_parameters": {
+        "n_estimators": 200,
+        "random_state": 42,
+        "n_jobs": -1
+    },
+    "dataset_path": "D:\\Uni\\Research\\Research-Group14\\src\\Pipeline\\data\\output\\cleaned_dataset.csv",
+    "dataset_sha256": "37da815122f017b378692b1e6eae390b5bbebfacb9f32679797fe90068e7c011",
+    "trained_at_utc": "2026-12-01T06:51:47.290618+00:00",
+    "cross_validation_metrics": {
+        "folds": 5,
+        "mae_mean_ms": 48.332009217174566,
+        "mae_std_ms": 30.77296601083867,
+        "rmse_mean_ms": 673.3836920053087,
+        "rmse_std_ms": 534.4344355192437,
+        "r2_mean": -0.10633319726315169,
+        "r2_std": 1.0953802724500032
+    }
+}
