@@ -1,0 +1,124 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 376073.46,
+    "Total Cost": 501252.19,
+    "Plan Rows": 200,
+    "Plan Width": 98,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 376073.46,
+        "Total Cost": 11264408806.01,
+        "Plan Rows": 17996720,
+        "Plan Width": 98,
+        "Disabled": false,
+        "Window": "w1 AS (PARTITION BY supplier.s_suppkey ORDER BY lineitem.l_shipdate ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 375447.57,
+            "Total Cost": 11264093863.41,
+            "Plan Rows": 17996720,
+            "Plan Width": 66,
+            "Disabled": false,
+            "Group Key": [
+              "supplier.s_suppkey",
+              "lineitem.l_shipdate"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Incremental Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 375447.57,
+                "Total Cost": 11263643945.41,
+                "Plan Rows": 17996720,
+                "Plan Width": 46,
+                "Disabled": false,
+                "Sort Key": [
+                  "supplier.s_suppkey",
+                  "lineitem.l_shipdate"
+                ],
+                "Presorted Key": [
+                  "supplier.s_suppkey"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.29,
+                    "Total Cost": 11262587967.74,
+                    "Plan Rows": 17996720,
+                    "Plan Width": 46,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Join Filter": "(supplier.s_suppkey = lineitem.l_suppkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "supplier_pkey",
+                        "Relation Name": "supplier",
+                        "Alias": "supplier",
+                        "Startup Cost": 0.29,
+                        "Total Cost": 1456.74,
+                        "Plan Rows": 30000,
+                        "Plan Width": 30,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Materialize",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 0.0,
+                        "Total Cost": 712952.8,
+                        "Plan Rows": 17996720,
+                        "Plan Width": 20,
+                        "Disabled": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "lineitem",
+                            "Alias": "lineitem",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 517519.2,
+                            "Plan Rows": 17996720,
+                            "Plan Width": 20,
+                            "Disabled": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

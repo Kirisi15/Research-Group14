@@ -1,0 +1,60 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 2748.4,
+    "Total Cost": 2773.4,
+    "Plan Rows": 10000,
+    "Plan Width": 36,
+    "Disabled": false,
+    "Sort Key": [
+      "s.s_acctbal"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "InitPlan 1",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1042.0,
+        "Total Cost": 1042.01,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "supplier",
+            "Alias": "s2",
+            "Startup Cost": 0.0,
+            "Total Cost": 967.0,
+            "Plan Rows": 30000,
+            "Plan Width": 6,
+            "Disabled": false
+          }
+        ]
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Startup Cost": 0.0,
+        "Total Cost": 1042.0,
+        "Plan Rows": 10000,
+        "Plan Width": 36,
+        "Disabled": false,
+        "Filter": "(s_acctbal < (InitPlan 1).col1)"
+      }
+    ]
+  }
+}

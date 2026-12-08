@@ -1,0 +1,123 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 829085.44,
+    "Total Cost": 829085.45,
+    "Plan Rows": 3,
+    "Plan Width": 42,
+    "Disabled": false,
+    "Sort Key": [
+      "(count(DISTINCT orders.o_custkey)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 642798.47,
+        "Total Cost": 829085.42,
+        "Plan Rows": 3,
+        "Plan Width": 42,
+        "Disabled": false,
+        "Group Key": [
+          "orders.o_orderstatus"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 642798.47,
+            "Total Cost": 817814.98,
+            "Plan Rows": 1502720,
+            "Plan Width": 11,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 641798.45,
+                "Total Cost": 643363.78,
+                "Plan Rows": 626133,
+                "Plan Width": 11,
+                "Disabled": false,
+                "Sort Key": [
+                  "orders.o_orderstatus",
+                  "orders.o_custkey"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 120889.65,
+                    "Total Cost": 570811.02,
+                    "Plan Rows": 626133,
+                    "Plan Width": 11,
+                    "Disabled": false,
+                    "Inner Unique": true,
+                    "Hash Cond": "(lineitem.l_orderkey = orders.o_orderkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "lineitem",
+                        "Alias": "lineitem",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 431284.92,
+                        "Plan Rows": 1072555,
+                        "Plan Width": 9,
+                        "Disabled": false,
+                        "Filter": "(l_shipmode = 'FOB'::bpchar)"
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Startup Cost": 101862.05,
+                        "Total Cost": 101862.05,
+                        "Plan Rows": 1094608,
+                        "Plan Width": 10,
+                        "Disabled": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 101862.05,
+                            "Plan Rows": 1094608,
+                            "Plan Width": 10,
+                            "Disabled": false,
+                            "Filter": "(o_orderdate >= '1994-10-01'::date)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

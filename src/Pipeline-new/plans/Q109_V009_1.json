@@ -1,0 +1,126 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 158037.43,
+    "Total Cost": 161869.22,
+    "Plan Rows": 12030,
+    "Plan Width": 75,
+    "Disabled": false,
+    "Group Key": [
+      "customer.c_mktsegment",
+      "(EXTRACT(quarter FROM orders.o_orderdate))"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 158037.43,
+        "Total Cost": 161400.05,
+        "Plan Rows": 28872,
+        "Plan Width": 75,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 157037.41,
+            "Total Cost": 157067.48,
+            "Plan Rows": 12030,
+            "Plan Width": 75,
+            "Disabled": false,
+            "Sort Key": [
+              "customer.c_mktsegment",
+              "(EXTRACT(quarter FROM orders.o_orderdate))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 156041.66,
+                "Total Cost": 156222.11,
+                "Plan Rows": 12030,
+                "Plan Width": 75,
+                "Disabled": false,
+                "Group Key": [
+                  "customer.c_mktsegment",
+                  "EXTRACT(quarter FROM orders.o_orderdate)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 15966.75,
+                    "Total Cost": 141978.83,
+                    "Plan Rows": 1875044,
+                    "Plan Width": 51,
+                    "Disabled": false,
+                    "Inner Unique": true,
+                    "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 97174.44,
+                        "Plan Rows": 1875044,
+                        "Plan Width": 16,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Startup Cost": 12707.0,
+                        "Total Cost": 12707.0,
+                        "Plan Rows": 187500,
+                        "Plan Width": 15,
+                        "Disabled": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "customer",
+                            "Alias": "customer",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 12707.0,
+                            "Plan Rows": 187500,
+                            "Plan Width": 15,
+                            "Disabled": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

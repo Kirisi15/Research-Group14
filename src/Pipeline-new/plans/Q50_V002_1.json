@@ -1,0 +1,50 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Hashed",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 17400.15,
+    "Total Cost": 17400.2,
+    "Plan Rows": 5,
+    "Plan Width": 19,
+    "Disabled": false,
+    "Group Key": [
+      "c_mktsegment",
+      "count(*) OVER w1"
+    ],
+    "Planned Partitions": 0,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 3030.33,
+        "Total Cost": 15150.15,
+        "Plan Rows": 450000,
+        "Plan Width": 19,
+        "Disabled": false,
+        "Window": "w1 AS (PARTITION BY c_mktsegment)",
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_customer_segment",
+            "Relation Name": "customer",
+            "Alias": "customer",
+            "Startup Cost": 0.42,
+            "Total Cost": 8400.15,
+            "Plan Rows": 450000,
+            "Plan Width": 11,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  }
+}

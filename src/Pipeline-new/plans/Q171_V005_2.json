@@ -1,0 +1,122 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 33107.13,
+    "Total Cost": 33209.77,
+    "Plan Rows": 15,
+    "Plan Width": 29,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Nested Loop",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Semi",
+        "Startup Cost": 33107.13,
+        "Total Cost": 713705.3,
+        "Plan Rows": 99460,
+        "Plan Width": 29,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Anti",
+            "Startup Cost": 33106.7,
+            "Total Cost": 543100.86,
+            "Plan Rows": 169820,
+            "Plan Width": 29,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 33106.26,
+                "Total Cost": 80843.19,
+                "Plan Rows": 409877,
+                "Plan Width": 29,
+                "Disabled": false,
+                "Workers Planned": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 32106.24,
+                    "Total Cost": 32533.19,
+                    "Plan Rows": 170782,
+                    "Plan Width": 29,
+                    "Disabled": false,
+                    "Sort Key": [
+                      "customer.c_acctbal DESC"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "customer",
+                        "Alias": "customer",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 13175.75,
+                        "Plan Rows": 170782,
+                        "Plan Width": 29,
+                        "Disabled": false,
+                        "Filter": "(c_acctbal > '0'::numeric)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_orders_custkey",
+                "Relation Name": "orders",
+                "Alias": "orders_1",
+                "Startup Cost": 0.43,
+                "Total Cost": 1.64,
+                "Plan Rows": 2,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Index Cond": "(o_custkey = customer.c_custkey)",
+                "Filter": "((o_orderdate >= '1997-10-01 00:00:00'::timestamp without time zone) AND (o_orderdate < '1998-10-01 00:00:00'::timestamp without time zone))"
+              }
+            ]
+          },
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_orders_custkey",
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.43,
+            "Total Cost": 1.64,
+            "Plan Rows": 3,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(o_custkey = customer.c_custkey)",
+            "Filter": "((o_orderdate >= '1996-10-01'::date) AND (o_orderdate < '1997-10-01 00:00:00'::timestamp without time zone))"
+          }
+        ]
+      }
+    ]
+  }
+}

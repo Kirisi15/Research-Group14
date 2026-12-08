@@ -1,0 +1,113 @@
+{
+  "Plan": {
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 115816.32,
+    "Total Cost": 120077.89,
+    "Plan Rows": 12030,
+    "Plan Width": 120,
+    "Disabled": false,
+    "Window": "w2 AS (PARTITION BY orders.o_orderpriority ORDER BY (date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)) ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 115795.32,
+        "Total Cost": 119867.37,
+        "Plan Rows": 12030,
+        "Plan Width": 88,
+        "Disabled": false,
+        "Window": "w1 AS (PARTITION BY orders.o_orderpriority ORDER BY (date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)))",
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 115794.98,
+            "Total Cost": 119656.84,
+            "Plan Rows": 12030,
+            "Plan Width": 56,
+            "Disabled": false,
+            "Group Key": [
+              "orders.o_orderpriority",
+              "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 115794.98,
+                "Total Cost": 119157.6,
+                "Plan Rows": 28872,
+                "Plan Width": 56,
+                "Disabled": false,
+                "Workers Planned": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 114794.95,
+                    "Total Cost": 114825.03,
+                    "Plan Rows": 12030,
+                    "Plan Width": 56,
+                    "Disabled": false,
+                    "Sort Key": [
+                      "orders.o_orderpriority",
+                      "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 113769.13,
+                        "Total Cost": 113979.66,
+                        "Plan Rows": 12030,
+                        "Plan Width": 56,
+                        "Disabled": false,
+                        "Group Key": [
+                          "orders.o_orderpriority",
+                          "date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)"
+                        ],
+                        "Planned Partitions": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 106624.88,
+                            "Plan Rows": 952567,
+                            "Plan Width": 32,
+                            "Disabled": false,
+                            "Filter": "(o_orderdate >= '1995-04-01'::date)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

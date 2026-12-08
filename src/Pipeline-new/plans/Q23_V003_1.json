@@ -1,0 +1,60 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14602.92,
+    "Total Cost": 14602.93,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 14602.7,
+        "Total Cost": 14602.92,
+        "Plan Rows": 2,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Single Copy": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Partial",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13602.7,
+            "Total Cost": 13602.72,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 0.0,
+                "Total Cost": 13175.75,
+                "Plan Rows": 170782,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Filter": "(c_acctbal >= '0'::numeric)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

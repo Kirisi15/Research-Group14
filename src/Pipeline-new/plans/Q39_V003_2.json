@@ -1,0 +1,46 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 209997.13,
+    "Total Cost": 211708.05,
+    "Plan Rows": 684368,
+    "Plan Width": 16,
+    "Disabled": false,
+    "Sort Key": [
+      "o_totalprice DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Startup Cost": 9959.2,
+        "Total Cost": 131969.77,
+        "Plan Rows": 684368,
+        "Plan Width": 16,
+        "Disabled": false,
+        "Recheck Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01'::date))",
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Index Name": "idx_orders_date",
+            "Startup Cost": 0.0,
+            "Total Cost": 9788.11,
+            "Plan Rows": 684368,
+            "Plan Width": 0,
+            "Disabled": false,
+            "Index Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01'::date))"
+          }
+        ]
+      }
+    ]
+  }
+}

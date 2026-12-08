@@ -1,0 +1,147 @@
+{
+  "Plan": {
+    "Node Type": "Incremental Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 323607.8,
+    "Total Cost": 326428.9,
+    "Plan Rows": 40000,
+    "Plan Width": 91,
+    "Disabled": false,
+    "Sort Key": [
+      "(CASE WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '150000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)",
+      "(rank() OVER w1)"
+    ],
+    "Presorted Key": [
+      "(CASE WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '150000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)"
+    ],
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 323596.15,
+        "Total Cost": 324396.13,
+        "Plan Rows": 40000,
+        "Plan Width": 91,
+        "Disabled": false,
+        "Window": "w1 AS (PARTITION BY (CASE WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '150000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END) ORDER BY (count(*)) ROWS UNBOUNDED PRECEDING)",
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 323596.13,
+            "Total Cost": 323696.13,
+            "Plan Rows": 40000,
+            "Plan Width": 83,
+            "Disabled": false,
+            "Sort Key": [
+              "(CASE WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '150000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)",
+              "(count(*)) DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 318124.09,
+                "Total Cost": 318624.09,
+                "Plan Rows": 40000,
+                "Plan Width": 83,
+                "Disabled": false,
+                "Group Key": [
+                  "CASE WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '150000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END",
+                  "customer.c_mktsegment"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 284445.19,
+                    "Total Cost": 309124.09,
+                    "Plan Rows": 450000,
+                    "Plan Width": 55,
+                    "Disabled": false,
+                    "Group Key": [
+                      "customer.c_custkey"
+                    ],
+                    "Planned Partitions": 32,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+                        "Startup Cost": 23155.0,
+                        "Total Cost": 177796.42,
+                        "Plan Rows": 1433933,
+                        "Plan Width": 23,
+                        "Disabled": false,
+                        "Inner Unique": true,
+                        "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 134675.31,
+                            "Plan Rows": 1433933,
+                            "Plan Width": 12,
+                            "Disabled": false,
+                            "Filter": "(o_orderdate >= '1996-07-01'::date)"
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 15332.0,
+                            "Total Cost": 15332.0,
+                            "Plan Rows": 450000,
+                            "Plan Width": 15,
+                            "Disabled": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Relation Name": "customer",
+                                "Alias": "customer",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 15332.0,
+                                "Plan Rows": 450000,
+                                "Plan Width": 15,
+                                "Disabled": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

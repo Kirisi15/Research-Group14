@@ -1,0 +1,15 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "orders",
+    "Alias": "orders",
+    "Startup Cost": 0.0,
+    "Total Cost": 145925.58,
+    "Plan Rows": 2188551,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Filter": "((o_shippriority = 0) AND (o_orderstatus = 'F'::bpchar))"
+  }
+}

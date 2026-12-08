@@ -1,0 +1,124 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 511520.41,
+    "Total Cost": 511535.91,
+    "Plan Rows": 50,
+    "Plan Width": 36,
+    "Disabled": false,
+    "Group Key": [
+      "part.p_size"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 511520.41,
+        "Total Cost": 511534.39,
+        "Plan Rows": 120,
+        "Plan Width": 36,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 510520.39,
+            "Total Cost": 510520.51,
+            "Plan Rows": 50,
+            "Plan Width": 36,
+            "Disabled": false,
+            "Sort Key": [
+              "part.p_size"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 510518.35,
+                "Total Cost": 510518.98,
+                "Plan Rows": 50,
+                "Plan Width": 36,
+                "Disabled": false,
+                "Group Key": [
+                  "part.p_size"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 17959.47,
+                    "Total Cost": 450181.85,
+                    "Plan Rows": 6033650,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": true,
+                    "Hash Cond": "(lineitem.l_partkey = part.p_partkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "lineitem",
+                        "Alias": "lineitem",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 412538.33,
+                        "Plan Rows": 7498633,
+                        "Plan Width": 16,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Startup Cost": 15445.0,
+                        "Total Cost": 15445.0,
+                        "Plan Rows": 201158,
+                        "Plan Width": 8,
+                        "Disabled": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "part",
+                            "Alias": "part",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 15445.0,
+                            "Plan Rows": 201158,
+                            "Plan Width": 8,
+                            "Disabled": false,
+                            "Filter": "(p_size > 10)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

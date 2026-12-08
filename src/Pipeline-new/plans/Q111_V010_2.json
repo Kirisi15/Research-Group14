@@ -1,0 +1,83 @@
+{
+  "Plan": {
+    "Node Type": "Incremental Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 861809.0,
+    "Total Cost": 21545593.64,
+    "Plan Rows": 30000,
+    "Plan Width": 68,
+    "Disabled": false,
+    "Sort Key": [
+      "s.s_nationkey",
+      "s.s_acctbal"
+    ],
+    "Presorted Key": [
+      "s.s_nationkey"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "idx_supplier_nation",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Startup Cost": 0.29,
+        "Total Cost": 21543683.82,
+        "Plan Rows": 30000,
+        "Plan Width": 68,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 718.01,
+            "Total Cost": 718.02,
+            "Plan Rows": 1,
+            "Plan Width": 32,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "supplier",
+                "Alias": "s2",
+                "Startup Cost": 17.59,
+                "Total Cost": 715.0,
+                "Plan Rows": 1200,
+                "Plan Width": 6,
+                "Disabled": false,
+                "Recheck Cond": "(s_nationkey = s.s_nationkey)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_supplier_nation",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 17.29,
+                    "Plan Rows": 1200,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(s_nationkey = s.s_nationkey)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

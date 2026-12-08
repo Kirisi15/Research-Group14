@@ -1,0 +1,97 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 17071.7,
+    "Total Cost": 17071.71,
+    "Plan Rows": 5,
+    "Plan Width": 34,
+    "Disabled": false,
+    "Sort Key": [
+      "(count(*)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 17070.13,
+        "Total Cost": 17071.64,
+        "Plan Rows": 5,
+        "Plan Width": 34,
+        "Disabled": false,
+        "Group Key": [
+          "p_mfgr"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 17070.13,
+            "Total Cost": 17071.53,
+            "Plan Rows": 12,
+            "Plan Width": 34,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 16070.11,
+                "Total Cost": 16070.12,
+                "Plan Rows": 5,
+                "Plan Width": 34,
+                "Disabled": false,
+                "Sort Key": [
+                  "p_mfgr"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Partial",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 16070.0,
+                    "Total Cost": 16070.05,
+                    "Plan Rows": 5,
+                    "Plan Width": 34,
+                    "Disabled": false,
+                    "Group Key": [
+                      "p_mfgr"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "part",
+                        "Alias": "part",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 14820.0,
+                        "Plan Rows": 250000,
+                        "Plan Width": 26,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

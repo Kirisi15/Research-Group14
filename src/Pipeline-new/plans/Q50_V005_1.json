@@ -1,0 +1,76 @@
+{
+  "Plan": {
+    "Node Type": "Unique",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14176.6,
+    "Total Cost": 14183.74,
+    "Plan Rows": 25,
+    "Plan Width": 4,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 14176.6,
+        "Total Cost": 14183.59,
+        "Plan Rows": 60,
+        "Plan Width": 4,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13176.58,
+            "Total Cost": 13176.64,
+            "Plan Rows": 25,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Sort Key": [
+              "c_nationkey"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13175.75,
+                "Total Cost": 13176.0,
+                "Plan Rows": 25,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Group Key": [
+                  "c_nationkey"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "customer",
+                    "Alias": "customer",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 12707.0,
+                    "Plan Rows": 187500,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

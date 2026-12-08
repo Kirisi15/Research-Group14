@@ -1,0 +1,31 @@
+{
+  "Plan": {
+    "Node Type": "Bitmap Heap Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "customer",
+    "Alias": "customer",
+    "Startup Cost": 958.55,
+    "Total Cost": 13126.82,
+    "Plan Rows": 7943,
+    "Plan Width": 29,
+    "Disabled": false,
+    "Recheck Cond": "(c_mktsegment = 'MACHINERY'::bpchar)",
+    "Filter": "(c_acctbal < '0'::numeric)",
+    "Plans": [
+      {
+        "Node Type": "Bitmap Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Index Name": "idx_customer_segment",
+        "Startup Cost": 0.0,
+        "Total Cost": 956.56,
+        "Plan Rows": 89085,
+        "Plan Width": 0,
+        "Disabled": false,
+        "Index Cond": "(c_mktsegment = 'MACHINERY'::bpchar)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 92577.09,
+    "Total Cost": 92900.05,
+    "Plan Rows": 129184,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "(count(DISTINCT ps_suppkey)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 0.43,
+        "Total Cost": 79401.47,
+        "Plan Rows": 129184,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "ps_partkey"
+        ],
+        "Filter": "(count(DISTINCT ps_suppkey) >= 4)",
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "partsupp_pkey",
+            "Relation Name": "partsupp",
+            "Alias": "partsupp",
+            "Startup Cost": 0.43,
+            "Total Cost": 62558.72,
+            "Plan Rows": 2399669,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  }
+}

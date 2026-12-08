@@ -1,0 +1,128 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 463768.65,
+    "Total Cost": 466192.09,
+    "Plan Rows": 88125,
+    "Plan Width": 72,
+    "Disabled": false,
+    "Group Key": [
+      "(SUBSTRING(customer.c_phone FROM 1 FOR 2))"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "InitPlan 1",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 16769.04,
+        "Total Cost": 16769.05,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Gather",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 16768.82,
+            "Total Cost": 16769.03,
+            "Plan Rows": 2,
+            "Plan Width": 32,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Single Copy": false,
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Plain",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 15768.82,
+                "Total Cost": 15768.83,
+                "Plan Rows": 1,
+                "Plan Width": 32,
+                "Disabled": false,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "customer",
+                    "Alias": "customer_1",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 15753.88,
+                    "Plan Rows": 5978,
+                    "Plan Width": 6,
+                    "Disabled": false,
+                    "Filter": "((c_acctbal > 0.00) AND (SUBSTRING(c_phone FROM 1 FOR 2) = ANY ('{13,31,23,29,30,18,17}'::text[])))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 446999.59,
+        "Total Cost": 447219.91,
+        "Plan Rows": 88125,
+        "Plan Width": 38,
+        "Disabled": false,
+        "Sort Key": [
+          "(SUBSTRING(customer.c_phone FROM 1 FOR 2))"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "customer",
+            "Alias": "customer",
+            "Startup Cost": 0.0,
+            "Total Cost": 437349.83,
+            "Plan Rows": 88125,
+            "Plan Width": 38,
+            "Disabled": false,
+            "Filter": "((SUBSTRING(c_phone FROM 1 FOR 2) = ANY ('{13,31,23,29,30,18,17}'::text[])) OR ((c_acctbal > (InitPlan 1).col1) AND (NOT EXISTS(SubPlan 2))))",
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "SubPlan",
+                "Subplan Name": "SubPlan 2",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_orders_custkey",
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 0.43,
+                "Total Cost": 8.73,
+                "Plan Rows": 17,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Index Cond": "(o_custkey = customer.c_custkey)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
