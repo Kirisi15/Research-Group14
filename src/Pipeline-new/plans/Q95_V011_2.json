@@ -1,0 +1,88 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 45927.91,
+    "Total Cost": 45978.15,
+    "Plan Rows": 30,
+    "Plan Width": 43,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Nested Loop",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Anti",
+        "Startup Cost": 45927.91,
+        "Total Cost": 401661.7,
+        "Plan Rows": 212447,
+        "Plan Width": 43,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 45927.48,
+            "Total Cost": 115807.37,
+            "Plan Rows": 600000,
+            "Plan Width": 43,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 44927.46,
+                "Total Cost": 45552.46,
+                "Plan Rows": 250000,
+                "Plan Width": 43,
+                "Disabled": false,
+                "Sort Key": [
+                  "part.p_retailprice DESC"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "part",
+                    "Alias": "part",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 14820.0,
+                    "Plan Rows": 250000,
+                    "Plan Width": 43,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "partsupp_pkey",
+            "Relation Name": "partsupp",
+            "Alias": "partsupp",
+            "Startup Cost": 0.43,
+            "Total Cost": 0.58,
+            "Plan Rows": 6,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(ps_partkey = part.p_partkey)"
+          }
+        ]
+      }
+    ]
+  }
+}

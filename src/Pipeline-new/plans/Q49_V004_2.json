@@ -1,0 +1,15 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "part",
+    "Alias": "part",
+    "Startup Cost": 0.0,
+    "Total Cost": 19820.0,
+    "Plan Rows": 54545,
+    "Plan Width": 43,
+    "Disabled": false,
+    "Filter": "((p_name)::text ~~ '%green%'::text)"
+  }
+}

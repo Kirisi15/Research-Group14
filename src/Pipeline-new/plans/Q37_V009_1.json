@@ -1,0 +1,50 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 1056.43,
+    "Total Cost": 1056.49,
+    "Plan Rows": 25,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "(count(*)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1055.59,
+        "Total Cost": 1055.84,
+        "Plan Rows": 25,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "s_nationkey"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "supplier",
+            "Alias": "supplier",
+            "Startup Cost": 0.0,
+            "Total Cost": 1042.0,
+            "Plan Rows": 2719,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Filter": "(s_acctbal <= '0'::numeric)"
+          }
+        ]
+      }
+    ]
+  }
+}

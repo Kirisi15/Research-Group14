@@ -1,0 +1,58 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 516591.73,
+    "Total Cost": 516597.55,
+    "Plan Rows": 50,
+    "Plan Width": 20,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 516591.73,
+        "Total Cost": 1029630.06,
+        "Plan Rows": 4405030,
+        "Plan Width": 20,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 515591.7,
+            "Total Cost": 520180.28,
+            "Plan Rows": 1835429,
+            "Plan Width": 20,
+            "Disabled": false,
+            "Sort Key": [
+              "((l_receiptdate - l_commitdate)) DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "lineitem",
+                "Alias": "lineitem",
+                "Startup Cost": 0.0,
+                "Total Cost": 454620.07,
+                "Plan Rows": 1835429,
+                "Plan Width": 20,
+                "Disabled": false,
+                "Filter": "((l_receiptdate > l_commitdate) AND (l_shipdate <= '1996-12-31'::date))"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

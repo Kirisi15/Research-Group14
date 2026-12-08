@@ -1,0 +1,129 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 16881.09,
+    "Total Cost": 16881.1,
+    "Plan Rows": 5,
+    "Plan Width": 66,
+    "Disabled": false,
+    "Sort Key": [
+      "(avg(partsupp.ps_supplycost)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 16878.91,
+        "Total Cost": 16881.03,
+        "Plan Rows": 5,
+        "Plan Width": 66,
+        "Disabled": false,
+        "Group Key": [
+          "part.p_mfgr"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 16878.91,
+            "Total Cost": 16880.85,
+            "Plan Rows": 12,
+            "Plan Width": 66,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Sorted",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 15878.89,
+                "Total Cost": 15879.44,
+                "Plan Rows": 5,
+                "Plan Width": 66,
+                "Disabled": false,
+                "Group Key": [
+                  "part.p_mfgr"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 15878.89,
+                    "Total Cost": 15879.01,
+                    "Plan Rows": 49,
+                    "Plan Width": 32,
+                    "Disabled": false,
+                    "Sort Key": [
+                      "part.p_mfgr"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+                        "Startup Cost": 0.43,
+                        "Total Cost": 15877.51,
+                        "Plan Rows": 49,
+                        "Plan Width": 32,
+                        "Disabled": false,
+                        "Inner Unique": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "part",
+                            "Alias": "part",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 15445.0,
+                            "Plan Rows": 25,
+                            "Plan Width": 30,
+                            "Disabled": false,
+                            "Filter": "((p_type)::text ~~ '%er%'::text)"
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "partsupp_pkey",
+                            "Relation Name": "partsupp",
+                            "Alias": "partsupp",
+                            "Startup Cost": 0.43,
+                            "Total Cost": 17.27,
+                            "Plan Rows": 3,
+                            "Plan Width": 10,
+                            "Disabled": false,
+                            "Index Cond": "(ps_partkey = part.p_partkey)",
+                            "Filter": "(ps_availqty > 5000)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

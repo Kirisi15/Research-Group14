@@ -1,0 +1,15 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "lineitem",
+    "Alias": "lineitem",
+    "Startup Cost": 0.0,
+    "Total Cost": 607502.8,
+    "Plan Rows": 5909523,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Filter": "((l_tax >= 0.06) AND (l_tax <= 0.08))"
+  }
+}

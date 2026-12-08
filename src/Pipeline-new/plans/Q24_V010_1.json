@@ -1,0 +1,15 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "region",
+    "Alias": "region",
+    "Startup Cost": 0.0,
+    "Total Cost": 1.07,
+    "Plan Rows": 3,
+    "Plan Width": 30,
+    "Disabled": false,
+    "Filter": "(r_regionkey = ANY ('{0,1,2}'::integer[]))"
+  }
+}

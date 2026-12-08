@@ -1,0 +1,84 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 79210.34,
+    "Total Cost": 79284.76,
+    "Plan Rows": 29767,
+    "Plan Width": 36,
+    "Disabled": false,
+    "Sort Key": [
+      "(avg(ps_supplycost)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 76626.35,
+        "Total Cost": 76998.44,
+        "Plan Rows": 29767,
+        "Plan Width": 36,
+        "Disabled": false,
+        "Group Key": [
+          "ps_suppkey"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 68574.36,
+            "Total Cost": 76090.54,
+            "Plan Rows": 71441,
+            "Plan Width": 36,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Single Copy": false,
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 67574.36,
+                "Total Cost": 67946.44,
+                "Plan Rows": 29767,
+                "Plan Width": 36,
+                "Disabled": false,
+                "Group Key": [
+                  "ps_suppkey"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "partsupp",
+                    "Alias": "partsupp",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 65058.28,
+                    "Plan Rows": 503216,
+                    "Plan Width": 10,
+                    "Disabled": false,
+                    "Filter": "(ps_supplycost <= '500'::numeric)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

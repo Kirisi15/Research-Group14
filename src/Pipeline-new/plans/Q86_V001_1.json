@@ -1,0 +1,72 @@
+{
+  "Plan": {
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 17149.75,
+    "Total Cost": 134995.32,
+    "Plan Rows": 1,
+    "Plan Width": 23,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Single Copy": false,
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": true,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 16149.75,
+        "Total Cost": 133995.22,
+        "Plan Rows": 1,
+        "Plan Width": 23,
+        "Disabled": false,
+        "Inner Unique": true,
+        "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+        "Filter": "(orders.o_orderkey IS NULL)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": true,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.0,
+            "Total Cost": 97174.44,
+            "Plan Rows": 1875044,
+            "Plan Width": 8,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": true,
+            "Async Capable": false,
+            "Startup Cost": 12707.0,
+            "Total Cost": 12707.0,
+            "Plan Rows": 187500,
+            "Plan Width": 23,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 0.0,
+                "Total Cost": 12707.0,
+                "Plan Rows": 187500,
+                "Plan Width": 23,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

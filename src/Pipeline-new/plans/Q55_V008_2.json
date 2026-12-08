@@ -1,0 +1,32 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 2271.16,
+    "Total Cost": 2271.17,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Index Only Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "idx_customer_segment",
+        "Relation Name": "customer",
+        "Alias": "customer",
+        "Startup Cost": 0.42,
+        "Total Cost": 2048.82,
+        "Plan Rows": 88935,
+        "Plan Width": 0,
+        "Disabled": false,
+        "Index Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
+      }
+    ]
+  }
+}

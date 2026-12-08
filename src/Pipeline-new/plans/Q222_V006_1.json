@@ -1,0 +1,145 @@
+{
+  "Plan": {
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Alias": "flagged",
+    "Startup Cost": 107726.35,
+    "Total Cost": 108475.09,
+    "Plan Rows": 11970,
+    "Plan Width": 96,
+    "Disabled": false,
+    "Filter": "(flagged.prev_cnt IS NOT NULL)",
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Subquery",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 107726.35,
+        "Total Cost": 108145.32,
+        "Plan Rows": 12030,
+        "Plan Width": 72,
+        "Disabled": false,
+        "Window": "w2 AS (PARTITION BY orders.o_orderpriority)",
+        "Plans": [
+          {
+            "Node Type": "WindowAgg",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 107724.29,
+            "Total Cost": 107964.87,
+            "Plan Rows": 12030,
+            "Plan Width": 40,
+            "Disabled": false,
+            "Window": "w1 AS (PARTITION BY orders.o_orderpriority ORDER BY (date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone)))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 107724.27,
+                "Total Cost": 107754.34,
+                "Plan Rows": 12030,
+                "Plan Width": 32,
+                "Disabled": false,
+                "Sort Key": [
+                  "orders.o_orderpriority",
+                  "(date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Finalize",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 106728.52,
+                    "Total Cost": 106908.97,
+                    "Plan Rows": 12030,
+                    "Plan Width": 32,
+                    "Disabled": false,
+                    "Group Key": [
+                      "(date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone))",
+                      "orders.o_orderpriority"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Gather",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 103444.33,
+                        "Total Cost": 106511.98,
+                        "Plan Rows": 28872,
+                        "Plan Width": 32,
+                        "Disabled": false,
+                        "Workers Planned": 2,
+                        "Single Copy": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Aggregate",
+                            "Strategy": "Hashed",
+                            "Partial Mode": "Partial",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 102444.33,
+                            "Total Cost": 102624.78,
+                            "Plan Rows": 12030,
+                            "Plan Width": 32,
+                            "Disabled": false,
+                            "Group Key": [
+                              "date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone)",
+                              "orders.o_orderpriority"
+                            ],
+                            "Planned Partitions": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": true,
+                                "Async Capable": false,
+                                "Relation Name": "orders",
+                                "Alias": "orders",
+                                "Startup Cost": 4974.62,
+                                "Total Cost": 101376.6,
+                                "Plan Rows": 142365,
+                                "Plan Width": 24,
+                                "Disabled": false,
+                                "Recheck Cond": "((o_orderdate >= '1993-10-01'::date) AND (o_orderdate < '1994-04-01 00:00:00'::timestamp without time zone))",
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Parent Relationship": "Outer",
+                                    "Parallel Aware": false,
+                                    "Async Capable": false,
+                                    "Index Name": "idx_orders_date",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 4889.2,
+                                    "Plan Rows": 341677,
+                                    "Plan Width": 0,
+                                    "Disabled": false,
+                                    "Index Cond": "((o_orderdate >= '1993-10-01'::date) AND (o_orderdate < '1994-04-01 00:00:00'::timestamp without time zone))"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

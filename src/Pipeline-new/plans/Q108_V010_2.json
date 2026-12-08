@@ -1,0 +1,64 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 218935.91,
+    "Total Cost": 218935.98,
+    "Plan Rows": 30,
+    "Plan Width": 68,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 218935.91,
+        "Total Cost": 219258.87,
+        "Plan Rows": 129184,
+        "Plan Width": 68,
+        "Disabled": false,
+        "Sort Key": [
+          "((max(ps_supplycost) - min(ps_supplycost))) DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 0.43,
+            "Total Cost": 215120.53,
+            "Plan Rows": 129184,
+            "Plan Width": 68,
+            "Disabled": false,
+            "Group Key": [
+              "ps_partkey"
+            ],
+            "Filter": "((max(ps_supplycost) - min(ps_supplycost)) > '100'::numeric)",
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "partsupp_pkey",
+                "Relation Name": "partsupp",
+                "Alias": "partsupp",
+                "Startup Cost": 0.43,
+                "Total Cost": 184018.7,
+                "Plan Rows": 2399669,
+                "Plan Width": 10,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "Plan": {
+    "Node Type": "Unique",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 436853.03,
+    "Total Cost": 436855.05,
+    "Plan Rows": 7,
+    "Plan Width": 11,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 436853.03,
+        "Total Cost": 436855.01,
+        "Plan Rows": 17,
+        "Plan Width": 11,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 435853.0,
+            "Total Cost": 435853.02,
+            "Plan Rows": 7,
+            "Plan Width": 11,
+            "Disabled": false,
+            "Sort Key": [
+              "l_shipmode"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 435852.83,
+                "Total Cost": 435852.9,
+                "Plan Rows": 7,
+                "Plan Width": 11,
+                "Disabled": false,
+                "Group Key": [
+                  "l_shipmode"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "lineitem",
+                    "Alias": "lineitem",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 431284.92,
+                    "Plan Rows": 1827167,
+                    "Plan Width": 11,
+                    "Disabled": false,
+                    "Filter": "(l_returnflag = 'R'::bpchar)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

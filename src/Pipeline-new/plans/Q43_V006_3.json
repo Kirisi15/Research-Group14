@@ -1,0 +1,73 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14073.66,
+    "Total Cost": 14074.83,
+    "Plan Rows": 10,
+    "Plan Width": 29,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 14073.66,
+        "Total Cost": 24431.49,
+        "Plan Rows": 88934,
+        "Plan Width": 29,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13073.64,
+            "Total Cost": 13166.28,
+            "Plan Rows": 37056,
+            "Plan Width": 29,
+            "Disabled": false,
+            "Sort Key": [
+              "c_acctbal DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 977.67,
+                "Total Cost": 12272.87,
+                "Plan Rows": 37056,
+                "Plan Width": 29,
+                "Disabled": false,
+                "Recheck Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_customer_segment",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 955.43,
+                    "Plan Rows": 88935,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
