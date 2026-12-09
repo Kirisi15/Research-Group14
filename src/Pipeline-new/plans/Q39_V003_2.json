@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 173.75,
     "Total Cost": 176.14,
     "Plan Rows": 956,
     "Plan Width": 16,
+=======
+    "Startup Cost": 209997.13,
+    "Total Cost": 211708.05,
+    "Plan Rows": 684368,
+    "Plan Width": 16,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "o_totalprice DESC"
     ],
@@ -18,10 +26,18 @@
         "Async Capable": false,
         "Relation Name": "orders",
         "Alias": "orders",
+<<<<<<< HEAD
         "Startup Cost": 22.08,
         "Total Cost": 126.42,
         "Plan Rows": 956,
         "Plan Width": 16,
+=======
+        "Startup Cost": 9959.2,
+        "Total Cost": 131969.77,
+        "Plan Rows": 684368,
+        "Plan Width": 16,
+        "Disabled": false,
+>>>>>>> main
         "Recheck Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01'::date))",
         "Plans": [
           {
@@ -31,9 +47,16 @@
             "Async Capable": false,
             "Index Name": "idx_orders_date",
             "Startup Cost": 0.0,
+<<<<<<< HEAD
             "Total Cost": 21.84,
             "Plan Rows": 956,
             "Plan Width": 0,
+=======
+            "Total Cost": 9788.11,
+            "Plan Rows": 684368,
+            "Plan Width": 0,
+            "Disabled": false,
+>>>>>>> main
             "Index Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01'::date))"
           }
         ]

@@ -1,5 +1,6 @@
 {
   "Plan": {
+<<<<<<< HEAD
     "Node Type": "Aggregate",
     "Strategy": "Sorted",
     "Partial Mode": "Simple",
@@ -10,10 +11,22 @@
     "Plan Rows": 25,
     "Plan Width": 12,
     "Group Key": [
+=======
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 1.48,
+    "Total Cost": 1.5,
+    "Plan Rows": 5,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+>>>>>>> main
       "n_regionkey"
     ],
     "Plans": [
       {
+<<<<<<< HEAD
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
@@ -25,6 +38,23 @@
         "Sort Key": [
           "n_regionkey"
         ],
+=======
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1.38,
+        "Total Cost": 1.43,
+        "Plan Rows": 5,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "n_regionkey"
+        ],
+        "Planned Partitions": 0,
+>>>>>>> main
         "Plans": [
           {
             "Node Type": "Seq Scan",
@@ -36,7 +66,12 @@
             "Startup Cost": 0.0,
             "Total Cost": 1.25,
             "Plan Rows": 25,
+<<<<<<< HEAD
             "Plan Width": 4
+=======
+            "Plan Width": 4,
+            "Disabled": false
+>>>>>>> main
           }
         ]
       }

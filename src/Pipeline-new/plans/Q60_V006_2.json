@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 1.32,
     "Total Cost": 1.33,
     "Plan Rows": 1,
     "Plan Width": 108,
+=======
+    "Startup Cost": 1.37,
+    "Total Cost": 1.38,
+    "Plan Rows": 5,
+    "Plan Width": 30,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "n_name"
     ],
@@ -20,8 +28,14 @@
         "Alias": "nation",
         "Startup Cost": 0.0,
         "Total Cost": 1.31,
+<<<<<<< HEAD
         "Plan Rows": 1,
         "Plan Width": 108,
+=======
+        "Plan Rows": 5,
+        "Plan Width": 30,
+        "Disabled": false,
+>>>>>>> main
         "Filter": "(n_regionkey = 1)"
       }
     ]

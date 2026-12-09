@@ -5,10 +5,18 @@
     "Partial Mode": "Simple",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 5362.27,
     "Total Cost": 5362.28,
     "Plan Rows": 1,
     "Plan Width": 32,
+=======
+    "Startup Cost": 6207025.25,
+    "Total Cost": 6207025.26,
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Hash Join",
@@ -16,10 +24,18 @@
         "Parallel Aware": false,
         "Async Capable": false,
         "Join Type": "Inner",
+<<<<<<< HEAD
         "Startup Cost": 32.01,
         "Total Cost": 5362.25,
         "Plan Rows": 7,
         "Plan Width": 6,
+=======
+        "Startup Cost": 17138.4,
+        "Total Cost": 6207010.05,
+        "Plan Rows": 6079,
+        "Plan Width": 8,
+        "Disabled": false,
+>>>>>>> main
         "Inner Unique": true,
         "Hash Cond": "(lineitem.l_partkey = part.p_partkey)",
         "Join Filter": "(lineitem.l_quantity < (SubPlan 1))",
@@ -32,15 +48,23 @@
             "Relation Name": "lineitem",
             "Alias": "lineitem",
             "Startup Cost": 0.0,
+<<<<<<< HEAD
             "Total Cost": 614.51,
             "Plan Rows": 20551,
             "Plan Width": 16
+=======
+            "Total Cost": 517519.2,
+            "Plan Rows": 17996720,
+            "Plan Width": 17,
+            "Disabled": false
+>>>>>>> main
           },
           {
             "Node Type": "Hash",
             "Parent Relationship": "Inner",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 32.0,
             "Total Cost": 32.0,
             "Plan Rows": 1,
@@ -58,6 +82,42 @@
                 "Plan Rows": 1,
                 "Plan Width": 4,
                 "Filter": "((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))"
+=======
+            "Startup Cost": 17130.8,
+            "Total Cost": 17130.8,
+            "Plan Rows": 608,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Gather",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 1000.0,
+                "Total Cost": 17130.8,
+                "Plan Rows": 608,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Workers Planned": 2,
+                "Single Copy": false,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "part",
+                    "Alias": "part",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 16070.0,
+                    "Plan Rows": 253,
+                    "Plan Width": 4,
+                    "Disabled": false,
+                    "Filter": "((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))"
+                  }
+                ]
+>>>>>>> main
               }
             ]
           },
@@ -69,10 +129,18 @@
             "Subplan Name": "SubPlan 1",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 665.94,
             "Total Cost": 665.96,
             "Plan Rows": 1,
             "Plan Width": 32,
+=======
+            "Startup Cost": 562511.08,
+            "Total Cost": 562511.09,
+            "Plan Rows": 1,
+            "Plan Width": 32,
+            "Disabled": false,
+>>>>>>> main
             "Plans": [
               {
                 "Node Type": "Seq Scan",
@@ -82,9 +150,16 @@
                 "Relation Name": "lineitem",
                 "Alias": "lineitem_1",
                 "Startup Cost": 0.0,
+<<<<<<< HEAD
                 "Total Cost": 665.89,
                 "Plan Rows": 21,
                 "Plan Width": 6,
+=======
+                "Total Cost": 562511.0,
+                "Plan Rows": 31,
+                "Plan Width": 5,
+                "Disabled": false,
+>>>>>>> main
                 "Filter": "(l_partkey = part.p_partkey)"
               }
             ]

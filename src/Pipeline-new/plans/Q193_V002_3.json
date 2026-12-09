@@ -3,6 +3,7 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 332.35,
     "Total Cost": 332.48,
     "Plan Rows": 50,
@@ -109,10 +110,90 @@
                         "Filter": "(o_orderdate >= '1993-01-01'::date)"
                       }
                     ]
+=======
+    "Startup Cost": 20467.63,
+    "Total Cost": 20701.32,
+    "Plan Rows": 50,
+    "Plan Width": 4,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "SetOp",
+        "Strategy": "Sorted",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Command": "Except",
+        "Startup Cost": 20467.63,
+        "Total Cost": 445804.3,
+        "Plan Rows": 91005,
+        "Plan Width": 4,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 20467.2,
+            "Total Cost": 20694.71,
+            "Plan Rows": 91005,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Sort Key": [
+              "customer.c_custkey"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 1001.71,
+                "Total Cost": 12971.27,
+                "Plan Rows": 91005,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Recheck Cond": "(c_mktsegment = 'BUILDING'::bpchar)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_customer_segment",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 978.96,
+                    "Plan Rows": 91005,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(c_mktsegment = 'BUILDING'::bpchar)"
+>>>>>>> main
                   }
                 ]
               }
             ]
+<<<<<<< HEAD
+=======
+          },
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_orders_custkey",
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.43,
+            "Total Cost": 415092.24,
+            "Plan Rows": 3824928,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Filter": "(o_orderdate >= '1993-01-01'::date)"
+>>>>>>> main
           }
         ]
       }

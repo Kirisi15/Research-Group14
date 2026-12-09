@@ -1,5 +1,6 @@
 {
   "Plan": {
+<<<<<<< HEAD
     "Node Type": "Seq Scan",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -10,5 +11,33 @@
     "Plan Rows": 31,
     "Plan Width": 27,
     "Filter": "(p_brand = 'Brand#23'::bpchar)"
+=======
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 1000.0,
+    "Total Cost": 18817.0,
+    "Plan Rows": 23720,
+    "Plan Width": 54,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Single Copy": false,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": true,
+        "Async Capable": false,
+        "Relation Name": "part",
+        "Alias": "part",
+        "Startup Cost": 0.0,
+        "Total Cost": 15445.0,
+        "Plan Rows": 9883,
+        "Plan Width": 54,
+        "Disabled": false,
+        "Filter": "(p_brand = 'Brand#23'::bpchar)"
+      }
+    ]
+>>>>>>> main
   }
 }

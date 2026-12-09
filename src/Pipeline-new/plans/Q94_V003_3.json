@@ -3,6 +3,7 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 275.69,
     "Total Cost": 275.82,
     "Plan Rows": 50,
@@ -33,6 +34,55 @@
             "Plan Rows": 3050,
             "Plan Width": 32,
             "Filter": "((o_orderdate < '1997-01-01'::date) AND (o_totalprice > '100000'::numeric))"
+=======
+    "Startup Cost": 138910.34,
+    "Total Cost": 138916.17,
+    "Plan Rows": 50,
+    "Plan Width": 32,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 138910.34,
+        "Total Cost": 402790.77,
+        "Plan Rows": 2265720,
+        "Plan Width": 32,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 137910.32,
+            "Total Cost": 140270.44,
+            "Plan Rows": 944050,
+            "Plan Width": 32,
+            "Disabled": false,
+            "Sort Key": [
+              "o_totalprice DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 0.0,
+                "Total Cost": 106549.66,
+                "Plan Rows": 944050,
+                "Plan Width": 32,
+                "Disabled": false,
+                "Filter": "((o_orderdate < '1997-01-01'::date) AND (o_totalprice > '100000'::numeric))"
+              }
+            ]
+>>>>>>> main
           }
         ]
       }

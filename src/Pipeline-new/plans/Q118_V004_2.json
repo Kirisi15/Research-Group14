@@ -3,26 +3,43 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 222.64,
     "Total Cost": 222.67,
     "Plan Rows": 15,
     "Plan Width": 24,
+=======
+    "Startup Cost": 112035.24,
+    "Total Cost": 112035.28,
+    "Plan Rows": 15,
+    "Plan Width": 24,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 222.64,
         "Total Cost": 225.41,
         "Plan Rows": 1111,
         "Plan Width": 24,
+=======
+        "Startup Cost": 112035.24,
+        "Total Cost": 112042.74,
+        "Plan Rows": 3000,
+        "Plan Width": 24,
+        "Disabled": false,
+>>>>>>> main
         "Sort Key": [
           "(count(*)) DESC"
         ],
         "Plans": [
           {
             "Node Type": "Aggregate",
+<<<<<<< HEAD
             "Strategy": "Hashed",
             "Partial Mode": "Simple",
             "Parent Relationship": "Outer",
@@ -49,6 +66,84 @@
                 "Plan Rows": 3385,
                 "Plan Width": 16,
                 "Filter": "(o_orderpriority = ANY ('{1-URGENT,2-HIGH,3-MEDIUM}'::bpchar[]))"
+=======
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 111057.08,
+            "Total Cost": 111961.64,
+            "Plan Rows": 3000,
+            "Plan Width": 24,
+            "Disabled": false,
+            "Group Key": [
+              "o_clerk"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 111057.08,
+                "Total Cost": 111895.64,
+                "Plan Rows": 7200,
+                "Plan Width": 24,
+                "Disabled": false,
+                "Workers Planned": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 110057.06,
+                    "Total Cost": 110064.56,
+                    "Plan Rows": 3000,
+                    "Plan Width": 24,
+                    "Disabled": false,
+                    "Sort Key": [
+                      "o_clerk"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 109853.8,
+                        "Total Cost": 109883.8,
+                        "Plan Rows": 3000,
+                        "Plan Width": 24,
+                        "Disabled": false,
+                        "Group Key": [
+                          "o_clerk"
+                        ],
+                        "Planned Partitions": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 104205.85,
+                            "Plan Rows": 1129589,
+                            "Plan Width": 16,
+                            "Disabled": false,
+                            "Filter": "(o_orderpriority = ANY ('{1-URGENT,2-HIGH,3-MEDIUM}'::bpchar[]))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+>>>>>>> main
               }
             ]
           }

@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 29.51,
     "Total Cost": 29.52,
     "Plan Rows": 1,
     "Plan Width": 21,
+=======
+    "Startup Cost": 24111.37,
+    "Total Cost": 24247.73,
+    "Plan Rows": 54545,
+    "Plan Width": 48,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "p_brand"
     ],
@@ -19,9 +27,16 @@
         "Relation Name": "part",
         "Alias": "part",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 29.5,
         "Plan Rows": 1,
         "Plan Width": 21,
+=======
+        "Total Cost": 19820.0,
+        "Plan Rows": 54545,
+        "Plan Width": 48,
+        "Disabled": false,
+>>>>>>> main
         "Filter": "((p_name)::text ~~ '%green%'::text)"
       }
     ]

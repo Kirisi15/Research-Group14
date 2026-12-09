@@ -5,10 +5,18 @@
     "Async Capable": false,
     "Relation Name": "customer",
     "Alias": "customer",
+<<<<<<< HEAD
     "Startup Cost": 7.29,
     "Total Cost": 55.23,
     "Plan Rows": 186,
     "Plan Width": 34,
+=======
+    "Startup Cost": 965.57,
+    "Total Cost": 13131.6,
+    "Plan Rows": 40552,
+    "Plan Width": 34,
+    "Disabled": false,
+>>>>>>> main
     "Recheck Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)",
     "Filter": "(c_acctbal > '5000'::numeric)",
     "Plans": [
@@ -19,9 +27,16 @@
         "Async Capable": false,
         "Index Name": "idx_customer_segment",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 7.25,
         "Plan Rows": 396,
         "Plan Width": 0,
+=======
+        "Total Cost": 955.43,
+        "Plan Rows": 88935,
+        "Plan Width": 0,
+        "Disabled": false,
+>>>>>>> main
         "Index Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
       }
     ]

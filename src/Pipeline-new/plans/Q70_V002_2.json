@@ -4,9 +4,16 @@
     "Parallel Aware": false,
     "Async Capable": false,
     "Startup Cost": 0.0,
+<<<<<<< HEAD
     "Total Cost": 4.86,
     "Plan Rows": 50,
     "Plan Width": 12,
+=======
+    "Total Cost": 4.69,
+    "Plan Rows": 50,
+    "Plan Width": 12,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Seq Scan",
@@ -16,9 +23,16 @@
         "Relation Name": "lineitem",
         "Alias": "lineitem",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 665.89,
         "Plan Rows": 6850,
         "Plan Width": 12,
+=======
+        "Total Cost": 562511.0,
+        "Plan Rows": 5998907,
+        "Plan Width": 12,
+        "Disabled": false,
+>>>>>>> main
         "Filter": "(l_commitdate < l_shipdate)"
       }
     ]

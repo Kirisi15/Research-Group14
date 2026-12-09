@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 799.67,
     "Total Cost": 799.68,
     "Plan Rows": 2,
     "Plan Width": 55,
+=======
+    "Startup Cost": 735196.9,
+    "Total Cost": 735196.9,
+    "Plan Rows": 2,
+    "Plan Width": 55,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(avg(gaps.gap_days))"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 799.59,
         "Total Cost": 799.66,
         "Plan Rows": 2,
         "Plan Width": 55,
+=======
+        "Startup Cost": 735196.81,
+        "Total Cost": 735196.89,
+        "Plan Rows": 2,
+        "Plan Width": 55,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "customer.c_mktsegment"
         ],
@@ -29,17 +45,31 @@
         "Planned Partitions": 0,
         "Plans": [
           {
+<<<<<<< HEAD
             "Node Type": "Hash Join",
+=======
+            "Node Type": "Merge Join",
+>>>>>>> main
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
             "Join Type": "Inner",
+<<<<<<< HEAD
             "Startup Cost": 566.4,
             "Total Cost": 748.11,
             "Plan Rows": 5148,
             "Plan Width": 15,
             "Inner Unique": true,
             "Hash Cond": "(gaps.o_custkey = customer.c_custkey)",
+=======
+            "Startup Cost": 67.07,
+            "Total Cost": 700499.47,
+            "Plan Rows": 3469734,
+            "Plan Width": 15,
+            "Disabled": false,
+            "Inner Unique": true,
+            "Merge Cond": "(gaps.o_custkey = customer.c_custkey)",
+>>>>>>> main
             "Plans": [
               {
                 "Node Type": "Subquery Scan",
@@ -47,10 +77,18 @@
                 "Parallel Aware": false,
                 "Async Capable": false,
                 "Alias": "gaps",
+<<<<<<< HEAD
                 "Startup Cost": 479.47,
                 "Total Cost": 647.63,
                 "Plan Rows": 5148,
                 "Plan Width": 8,
+=======
+                "Startup Cost": 2.42,
+                "Total Cost": 633531.89,
+                "Plan Rows": 3469734,
+                "Plan Width": 8,
+                "Disabled": false,
+>>>>>>> main
                 "Filter": "(gaps.gap_days IS NOT NULL)",
                 "Plans": [
                   {
@@ -58,6 +96,7 @@
                     "Parent Relationship": "Subquery",
                     "Parallel Aware": false,
                     "Async Capable": false,
+<<<<<<< HEAD
                     "Startup Cost": 479.47,
                     "Total Cost": 595.89,
                     "Plan Rows": 5174,
@@ -72,10 +111,30 @@
                         "Total Cost": 492.41,
                         "Plan Rows": 5174,
                         "Plan Width": 8,
+=======
+                    "Startup Cost": 2.42,
+                    "Total Cost": 598660.19,
+                    "Plan Rows": 3487170,
+                    "Plan Width": 12,
+                    "Disabled": false,
+                    "Window": "w1 AS (PARTITION BY orders.o_custkey ORDER BY orders.o_orderdate)",
+                    "Plans": [
+                      {
+                        "Node Type": "Incremental Sort",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 2.25,
+                        "Total Cost": 528916.79,
+                        "Plan Rows": 3487170,
+                        "Plan Width": 8,
+                        "Disabled": false,
+>>>>>>> main
                         "Sort Key": [
                           "orders.o_custkey",
                           "orders.o_orderdate"
                         ],
+<<<<<<< HEAD
                         "Plans": [
                           {
                             "Node Type": "Seq Scan",
@@ -88,6 +147,26 @@
                             "Total Cost": 160.31,
                             "Plan Rows": 5174,
                             "Plan Width": 8,
+=======
+                        "Presorted Key": [
+                          "orders.o_custkey"
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_orders_custkey",
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.43,
+                            "Total Cost": 415092.24,
+                            "Plan Rows": 3487170,
+                            "Plan Width": 8,
+                            "Disabled": false,
+>>>>>>> main
                             "Filter": "(o_orderdate >= '1993-07-01'::date)"
                           }
                         ]
@@ -97,6 +176,7 @@
                 ]
               },
               {
+<<<<<<< HEAD
                 "Node Type": "Hash",
                 "Parent Relationship": "Inner",
                 "Parallel Aware": false,
@@ -119,6 +199,21 @@
                     "Plan Width": 15
                   }
                 ]
+=======
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "customer_pkey",
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 0.42,
+                "Total Cost": 22535.13,
+                "Plan Rows": 450000,
+                "Plan Width": 15,
+                "Disabled": false
+>>>>>>> main
               }
             ]
           }

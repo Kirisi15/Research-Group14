@@ -8,7 +8,12 @@
     "Startup Cost": 0.0,
     "Total Cost": 1.06,
     "Plan Rows": 2,
+<<<<<<< HEAD
     "Plan Width": 108,
+=======
+    "Plan Width": 30,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "(r_regionkey <= 2)"
   }
 }

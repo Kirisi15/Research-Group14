@@ -2,6 +2,7 @@
   "Plan": {
     "Node Type": "Aggregate",
     "Strategy": "Plain",
+<<<<<<< HEAD
     "Partial Mode": "Simple",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -22,6 +23,60 @@
         "Plan Rows": 161,
         "Plan Width": 6,
         "Filter": "(c_acctbal < '0'::numeric)"
+=======
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14217.77,
+    "Total Cost": 14217.78,
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 14217.55,
+        "Total Cost": 14217.76,
+        "Plan Rows": 2,
+        "Plan Width": 32,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Single Copy": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Partial",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13217.55,
+            "Total Cost": 13217.56,
+            "Plan Rows": 1,
+            "Plan Width": 32,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 0.0,
+                "Total Cost": 13175.75,
+                "Plan Rows": 16718,
+                "Plan Width": 6,
+                "Disabled": false,
+                "Filter": "(c_acctbal < '0'::numeric)"
+              }
+            ]
+          }
+        ]
+>>>>>>> main
       }
     ]
   }

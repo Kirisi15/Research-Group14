@@ -7,10 +7,18 @@
     "Index Name": "idx_orders_date",
     "Relation Name": "orders",
     "Alias": "orders",
+<<<<<<< HEAD
     "Startup Cost": 0.28,
     "Total Cost": 506.67,
     "Plan Rows": 5625,
     "Plan Width": 12,
+=======
+    "Startup Cost": 0.43,
+    "Total Cost": 411784.53,
+    "Plan Rows": 4500105,
+    "Plan Width": 12,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "(o_shippriority = 0)"
   }
 }

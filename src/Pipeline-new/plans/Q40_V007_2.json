@@ -6,9 +6,16 @@
     "Relation Name": "lineitem",
     "Alias": "lineitem",
     "Startup Cost": 0.0,
+<<<<<<< HEAD
     "Total Cost": 717.26,
     "Plan Rows": 8204,
     "Plan Width": 12,
+=======
+    "Total Cost": 607502.8,
+    "Plan Rows": 6535809,
+    "Plan Width": 12,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "((l_discount >= 0.05) AND (l_discount <= 0.08))"
   }
 }

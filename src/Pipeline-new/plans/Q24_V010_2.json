@@ -8,7 +8,12 @@
     "Startup Cost": 0.0,
     "Total Cost": 1.07,
     "Plan Rows": 3,
+<<<<<<< HEAD
     "Plan Width": 108,
+=======
+    "Plan Width": 30,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "(r_regionkey = ANY ('{0,1,2}'::integer[]))"
   }
 }

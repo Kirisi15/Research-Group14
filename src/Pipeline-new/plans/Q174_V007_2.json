@@ -2,6 +2,7 @@
   "Plan": {
     "Node Type": "Aggregate",
     "Strategy": "Sorted",
+<<<<<<< HEAD
     "Partial Mode": "Simple",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -9,11 +10,22 @@
     "Total Cost": 193.66,
     "Plan Rows": 176,
     "Plan Width": 72,
+=======
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 121771.33,
+    "Total Cost": 122537.64,
+    "Plan Rows": 2406,
+    "Plan Width": 72,
+    "Disabled": false,
+>>>>>>> main
     "Group Key": [
       "(EXTRACT(month FROM orders.o_orderdate))"
     ],
     "Plans": [
       {
+<<<<<<< HEAD
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
@@ -100,6 +112,119 @@
                         "Plan Rows": 396,
                         "Plan Width": 0,
                         "Index Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
+=======
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 121771.33,
+        "Total Cost": 122443.81,
+        "Plan Rows": 5774,
+        "Plan Width": 72,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 120771.3,
+            "Total Cost": 120777.32,
+            "Plan Rows": 2406,
+            "Plan Width": 72,
+            "Disabled": false,
+            "Sort Key": [
+              "(EXTRACT(month FROM orders.o_orderdate))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 120600.09,
+                "Total Cost": 120636.18,
+                "Plan Rows": 2406,
+                "Plan Width": 72,
+                "Disabled": false,
+                "Group Key": [
+                  "EXTRACT(month FROM orders.o_orderdate)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 12736.07,
+                    "Total Cost": 120176.69,
+                    "Plan Rows": 56453,
+                    "Plan Width": 40,
+                    "Disabled": false,
+                    "Inner Unique": true,
+                    "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 106549.66,
+                        "Plan Rows": 285645,
+                        "Plan Width": 16,
+                        "Disabled": false,
+                        "Filter": "((o_orderdate >= '1997-01-01'::date) AND (o_orderdate < '1998-01-01 00:00:00'::timestamp without time zone))"
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Startup Cost": 12272.87,
+                        "Total Cost": 12272.87,
+                        "Plan Rows": 37056,
+                        "Plan Width": 4,
+                        "Disabled": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "customer",
+                            "Alias": "customer",
+                            "Startup Cost": 977.67,
+                            "Total Cost": 12272.87,
+                            "Plan Rows": 37056,
+                            "Plan Width": 4,
+                            "Disabled": false,
+                            "Recheck Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)",
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Index Name": "idx_customer_segment",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 955.43,
+                                "Plan Rows": 88935,
+                                "Plan Width": 0,
+                                "Disabled": false,
+                                "Index Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
+                              }
+                            ]
+                          }
+                        ]
+>>>>>>> main
                       }
                     ]
                   }

@@ -2,6 +2,7 @@
   "Plan": {
     "Node Type": "Aggregate",
     "Strategy": "Plain",
+<<<<<<< HEAD
     "Partial Mode": "Simple",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -22,6 +23,60 @@
         "Plan Rows": 10236,
         "Plan Width": 0,
         "Filter": "(l_linestatus = 'O'::bpchar)"
+=======
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 441687.17,
+    "Total Cost": 441687.18,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 441686.95,
+        "Total Cost": 441687.16,
+        "Plan Rows": 2,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Single Copy": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Partial",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 440686.95,
+            "Total Cost": 440686.96,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "lineitem",
+                "Alias": "lineitem",
+                "Startup Cost": 0.0,
+                "Total Cost": 431284.92,
+                "Plan Rows": 3760815,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Filter": "(l_linestatus = 'O'::bpchar)"
+              }
+            ]
+          }
+        ]
+>>>>>>> main
       }
     ]
   }

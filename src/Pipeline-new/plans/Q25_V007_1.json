@@ -6,7 +6,12 @@
     "Startup Cost": 1.83,
     "Total Cost": 1.89,
     "Plan Rows": 25,
+<<<<<<< HEAD
     "Plan Width": 434,
+=======
+    "Plan Width": 109,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "n_nationkey"
     ],
@@ -21,7 +26,12 @@
         "Startup Cost": 0.0,
         "Total Cost": 1.25,
         "Plan Rows": 25,
+<<<<<<< HEAD
         "Plan Width": 434
+=======
+        "Plan Width": 109,
+        "Disabled": false
+>>>>>>> main
       }
     ]
   }

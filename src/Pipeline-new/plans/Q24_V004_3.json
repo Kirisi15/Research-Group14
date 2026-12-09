@@ -9,6 +9,10 @@
     "Total Cost": 1.07,
     "Plan Rows": 1,
     "Plan Width": 8,
+<<<<<<< HEAD
+=======
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Seq Scan",
@@ -20,7 +24,12 @@
         "Startup Cost": 0.0,
         "Total Cost": 1.05,
         "Plan Rows": 5,
+<<<<<<< HEAD
         "Plan Width": 0
+=======
+        "Plan Width": 0,
+        "Disabled": false
+>>>>>>> main
       }
     ]
   }

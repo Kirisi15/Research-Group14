@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 47.85,
     "Total Cost": 48.9,
     "Plan Rows": 421,
     "Plan Width": 16,
+=======
+    "Startup Cost": 80047.42,
+    "Total Cost": 81250.57,
+    "Plan Rows": 481260,
+    "Plan Width": 43,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "p_retailprice"
     ],
@@ -19,9 +27,16 @@
         "Relation Name": "part",
         "Alias": "part",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 29.5,
         "Plan Rows": 421,
         "Plan Width": 16,
+=======
+        "Total Cost": 19820.0,
+        "Plan Rows": 481260,
+        "Plan Width": 43,
+        "Disabled": false,
+>>>>>>> main
         "Filter": "(p_retailprice > '1200'::numeric)"
       }
     ]

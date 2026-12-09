@@ -3,6 +3,7 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 295.81,
     "Total Cost": 296.31,
     "Plan Rows": 200,
@@ -109,10 +110,90 @@
                         "Filter": "(o_orderdate >= '1995-07-01'::date)"
                       }
                     ]
+=======
+    "Startup Cost": 20412.57,
+    "Total Cost": 21342.69,
+    "Plan Rows": 200,
+    "Plan Width": 4,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "SetOp",
+        "Strategy": "Sorted",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Command": "Except",
+        "Startup Cost": 20412.57,
+        "Total Cost": 441480.19,
+        "Plan Rows": 90540,
+        "Plan Width": 4,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 20412.14,
+            "Total Cost": 20638.49,
+            "Plan Rows": 90540,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Sort Key": [
+              "customer.c_custkey"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 994.11,
+                "Total Cost": 12957.86,
+                "Plan Rows": 90540,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Recheck Cond": "(c_mktsegment = 'FURNITURE'::bpchar)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_customer_segment",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 971.47,
+                    "Plan Rows": 90540,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(c_mktsegment = 'FURNITURE'::bpchar)"
+>>>>>>> main
                   }
                 ]
               }
             ]
+<<<<<<< HEAD
+=======
+          },
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_orders_custkey",
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.43,
+            "Total Cost": 415092.24,
+            "Plan Rows": 2118703,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Filter": "(o_orderdate >= '1995-07-01'::date)"
+>>>>>>> main
           }
         ]
       }

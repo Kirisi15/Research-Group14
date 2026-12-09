@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 258.71,
     "Total Cost": 258.71,
     "Plan Rows": 1,
     "Plan Width": 116,
+=======
+    "Startup Cost": 281066.78,
+    "Total Cost": 281067.13,
+    "Plan Rows": 141,
+    "Plan Width": 103,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "supplier.s_suppkey"
     ],
@@ -14,21 +22,34 @@
       {
         "Node Type": "Aggregate",
         "Strategy": "Hashed",
+<<<<<<< HEAD
         "Partial Mode": "Simple",
+=======
+        "Partial Mode": "Finalize",
+>>>>>>> main
         "Parent Relationship": "InitPlan",
         "Subplan Name": "CTE revenue",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 245.02,
         "Total Cost": 246.18,
         "Plan Rows": 93,
         "Plan Width": 36,
+=======
+        "Startup Cost": 278579.36,
+        "Total Cost": 278931.4,
+        "Plan Rows": 28163,
+        "Plan Width": 36,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "lineitem.l_suppkey"
         ],
         "Planned Partitions": 0,
         "Plans": [
           {
+<<<<<<< HEAD
             "Node Type": "Bitmap Heap Scan",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
@@ -52,6 +73,67 @@
                 "Plan Rows": 103,
                 "Plan Width": 0,
                 "Index Cond": "((l_shipdate >= '1998-01-01'::date) AND (l_shipdate < '1996-04-01 00:00:00'::timestamp without time zone))"
+=======
+            "Node Type": "Gather",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 270961.29,
+            "Total Cost": 278072.43,
+            "Plan Rows": 67591,
+            "Plan Width": 36,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Single Copy": false,
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 269961.29,
+                "Total Cost": 270313.33,
+                "Plan Rows": 28163,
+                "Plan Width": 36,
+                "Disabled": false,
+                "Group Key": [
+                  "lineitem.l_suppkey"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "lineitem",
+                    "Alias": "lineitem",
+                    "Startup Cost": 1218.77,
+                    "Total Cost": 269586.36,
+                    "Plan Rows": 37493,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Recheck Cond": "((l_shipdate >= '1998-01-01'::date) AND (l_shipdate < '1996-04-01 00:00:00'::timestamp without time zone))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "idx_lineitem_ship",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 1196.28,
+                        "Plan Rows": 89984,
+                        "Plan Width": 0,
+                        "Disabled": false,
+                        "Index Cond": "((l_shipdate >= '1998-01-01'::date) AND (l_shipdate < '1996-04-01 00:00:00'::timestamp without time zone))"
+                      }
+                    ]
+                  }
+                ]
+>>>>>>> main
               }
             ]
           }
@@ -62,6 +144,7 @@
         "Strategy": "Plain",
         "Partial Mode": "Simple",
         "Parent Relationship": "InitPlan",
+<<<<<<< HEAD
         "Subplan Name": "InitPlan 2 (returns $1)",
         "Parallel Aware": false,
         "Async Capable": false,
@@ -69,6 +152,16 @@
         "Total Cost": 2.1,
         "Plan Rows": 1,
         "Plan Width": 32,
+=======
+        "Subplan Name": "InitPlan 2",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 633.67,
+        "Total Cost": 633.68,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Disabled": false,
+>>>>>>> main
         "Plans": [
           {
             "Node Type": "CTE Scan",
@@ -78,9 +171,16 @@
             "CTE Name": "revenue",
             "Alias": "revenue_1",
             "Startup Cost": 0.0,
+<<<<<<< HEAD
             "Total Cost": 1.86,
             "Plan Rows": 93,
             "Plan Width": 32
+=======
+            "Total Cost": 563.26,
+            "Plan Rows": 28163,
+            "Plan Width": 32,
+            "Disabled": false
+>>>>>>> main
           }
         ]
       },
@@ -90,10 +190,18 @@
         "Parallel Aware": false,
         "Async Capable": false,
         "Join Type": "Inner",
+<<<<<<< HEAD
         "Startup Cost": 0.27,
         "Total Cost": 10.41,
         "Plan Rows": 1,
         "Plan Width": 116,
+=======
+        "Startup Cost": 0.29,
+        "Total Cost": 1496.67,
+        "Plan Rows": 141,
+        "Plan Width": 103,
+        "Disabled": false,
+>>>>>>> main
         "Inner Unique": true,
         "Plans": [
           {
@@ -104,10 +212,18 @@
             "CTE Name": "revenue",
             "Alias": "revenue",
             "Startup Cost": 0.0,
+<<<<<<< HEAD
             "Total Cost": 2.09,
             "Plan Rows": 1,
             "Plan Width": 36,
             "Filter": "(total_revenue = $1)"
+=======
+            "Total Cost": 633.67,
+            "Plan Rows": 141,
+            "Plan Width": 36,
+            "Disabled": false,
+            "Filter": "(total_revenue = (InitPlan 2).col1)"
+>>>>>>> main
           },
           {
             "Node Type": "Index Scan",
@@ -118,10 +234,18 @@
             "Index Name": "supplier_pkey",
             "Relation Name": "supplier",
             "Alias": "supplier",
+<<<<<<< HEAD
             "Startup Cost": 0.27,
             "Total Cost": 8.29,
             "Plan Rows": 1,
             "Plan Width": 84,
+=======
+            "Startup Cost": 0.29,
+            "Total Cost": 6.12,
+            "Plan Rows": 1,
+            "Plan Width": 71,
+            "Disabled": false,
+>>>>>>> main
             "Index Cond": "(s_suppkey = revenue.supplier_no)"
           }
         ]

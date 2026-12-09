@@ -3,30 +3,55 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 243.55,
     "Total Cost": 244.37,
     "Plan Rows": 25,
     "Plan Width": 184,
+=======
+    "Startup Cost": 518690.29,
+    "Total Cost": 518691.1,
+    "Plan Rows": 25,
+    "Plan Width": 211,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "WindowAgg",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 243.55,
         "Total Cost": 254.38,
         "Plan Rows": 333,
         "Plan Width": 184,
+=======
+        "Startup Cost": 518690.29,
+        "Total Cost": 525190.27,
+        "Plan Rows": 200000,
+        "Plan Width": 211,
+        "Disabled": false,
+        "Window": "w1 AS (ORDER BY ((effective_cost.p_retailprice - effective_cost.weighted_cost)) ROWS UNBOUNDED PRECEDING)",
+>>>>>>> main
         "Plans": [
           {
             "Node Type": "Sort",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 243.55,
             "Total Cost": 244.39,
             "Plan Rows": 333,
             "Plan Width": 144,
+=======
+            "Startup Cost": 518690.27,
+            "Total Cost": 519190.27,
+            "Plan Rows": 200000,
+            "Plan Width": 171,
+            "Disabled": false,
+>>>>>>> main
             "Sort Key": [
               "((effective_cost.p_retailprice - effective_cost.weighted_cost))"
             ],
@@ -37,10 +62,18 @@
                 "Parallel Aware": false,
                 "Async Capable": false,
                 "Alias": "effective_cost",
+<<<<<<< HEAD
                 "Startup Cost": 201.27,
                 "Total Cost": 229.6,
                 "Plan Rows": 333,
                 "Plan Width": 144,
+=======
+                "Startup Cost": 420121.59,
+                "Total Cost": 483990.13,
+                "Plan Rows": 200000,
+                "Plan Width": 171,
+                "Disabled": false,
+>>>>>>> main
                 "Plans": [
                   {
                     "Node Type": "Aggregate",
@@ -49,15 +82,27 @@
                     "Parent Relationship": "Subquery",
                     "Parallel Aware": false,
                     "Async Capable": false,
+<<<<<<< HEAD
                     "Startup Cost": 201.27,
                     "Total Cost": 228.77,
                     "Plan Rows": 333,
                     "Plan Width": 112,
+=======
+                    "Startup Cost": 420121.59,
+                    "Total Cost": 483490.13,
+                    "Plan Rows": 200000,
+                    "Plan Width": 139,
+                    "Disabled": false,
+>>>>>>> main
                     "Group Key": [
                       "part.p_partkey"
                     ],
                     "Filter": "(part.p_retailprice > (sum(((partsupp.ps_availqty)::numeric * partsupp.ps_supplycost)) / (NULLIF(sum(partsupp.ps_availqty), 0))::numeric))",
+<<<<<<< HEAD
                     "Planned Partitions": 0,
+=======
+                    "Planned Partitions": 128,
+>>>>>>> main
                     "Plans": [
                       {
                         "Node Type": "Hash Join",
@@ -65,10 +110,18 @@
                         "Parallel Aware": false,
                         "Async Capable": false,
                         "Join Type": "Left",
+<<<<<<< HEAD
                         "Startup Cost": 39.5,
                         "Total Cost": 132.88,
                         "Plan Rows": 3908,
                         "Plan Width": 26,
+=======
+                        "Startup Cost": 31094.0,
+                        "Total Cost": 142659.87,
+                        "Plan Rows": 2399669,
+                        "Plan Width": 53,
+                        "Disabled": false,
+>>>>>>> main
                         "Inner Unique": true,
                         "Hash Cond": "(partsupp.ps_partkey = part.p_partkey)",
                         "Plans": [
@@ -80,19 +133,34 @@
                             "Relation Name": "partsupp",
                             "Alias": "partsupp",
                             "Startup Cost": 0.0,
+<<<<<<< HEAD
                             "Total Cost": 83.08,
                             "Plan Rows": 3908,
                             "Plan Width": 14
+=======
+                            "Total Cost": 76556.69,
+                            "Plan Rows": 2399669,
+                            "Plan Width": 14,
+                            "Disabled": false
+>>>>>>> main
                           },
                           {
                             "Node Type": "Hash",
                             "Parent Relationship": "Inner",
                             "Parallel Aware": false,
                             "Async Capable": false,
+<<<<<<< HEAD
                             "Startup Cost": 27.0,
                             "Total Cost": 27.0,
                             "Plan Rows": 1000,
                             "Plan Width": 16,
+=======
+                            "Startup Cost": 18320.0,
+                            "Total Cost": 18320.0,
+                            "Plan Rows": 600000,
+                            "Plan Width": 43,
+                            "Disabled": false,
+>>>>>>> main
                             "Plans": [
                               {
                                 "Node Type": "Seq Scan",
@@ -102,9 +170,16 @@
                                 "Relation Name": "part",
                                 "Alias": "part",
                                 "Startup Cost": 0.0,
+<<<<<<< HEAD
                                 "Total Cost": 27.0,
                                 "Plan Rows": 1000,
                                 "Plan Width": 16
+=======
+                                "Total Cost": 18320.0,
+                                "Plan Rows": 600000,
+                                "Plan Width": 43,
+                                "Disabled": false
+>>>>>>> main
                               }
                             ]
                           }

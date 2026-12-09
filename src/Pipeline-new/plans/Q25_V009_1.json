@@ -7,8 +7,14 @@
     "Alias": "nation",
     "Startup Cost": 0.0,
     "Total Cost": 1.31,
+<<<<<<< HEAD
     "Plan Rows": 8,
     "Plan Width": 108,
+=======
+    "Plan Rows": 12,
+    "Plan Width": 30,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "(n_nationkey <= 12)"
   }
 }

@@ -6,9 +6,16 @@
     "Relation Name": "customer",
     "Alias": "customer",
     "Startup Cost": 0.0,
+<<<<<<< HEAD
     "Total Cost": 71.95,
     "Plan Rows": 162,
     "Plan Width": 29,
+=======
+    "Total Cost": 17582.0,
+    "Plan Rows": 40078,
+    "Plan Width": 29,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "((c_acctbal >= '-1000'::numeric) AND (c_acctbal <= '0'::numeric))"
   }
 }

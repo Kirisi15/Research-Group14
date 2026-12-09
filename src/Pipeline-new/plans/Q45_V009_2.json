@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 84.47,
     "Total Cost": 84.48,
     "Plan Rows": 6,
     "Plan Width": 19,
+=======
+    "Startup Cost": 92711.27,
+    "Total Cost": 92711.37,
+    "Plan Rows": 40,
+    "Plan Width": 19,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(count(DISTINCT p_brand)) DESC"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 76.83,
         "Total Cost": 84.39,
         "Plan Rows": 6,
         "Plan Width": 19,
+=======
+        "Startup Cost": 88209.81,
+        "Total Cost": 92710.21,
+        "Plan Rows": 40,
+        "Plan Width": 19,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "p_container"
         ],
@@ -31,10 +47,18 @@
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 76.83,
             "Total Cost": 79.33,
             "Plan Rows": 1000,
             "Plan Width": 22,
+=======
+            "Startup Cost": 88209.81,
+            "Total Cost": 89709.81,
+            "Plan Rows": 600000,
+            "Plan Width": 22,
+            "Disabled": false,
+>>>>>>> main
             "Sort Key": [
               "p_container",
               "p_brand"
@@ -48,9 +72,16 @@
                 "Relation Name": "part",
                 "Alias": "part",
                 "Startup Cost": 0.0,
+<<<<<<< HEAD
                 "Total Cost": 27.0,
                 "Plan Rows": 1000,
                 "Plan Width": 22
+=======
+                "Total Cost": 18320.0,
+                "Plan Rows": 600000,
+                "Plan Width": 22,
+                "Disabled": false
+>>>>>>> main
               }
             ]
           }

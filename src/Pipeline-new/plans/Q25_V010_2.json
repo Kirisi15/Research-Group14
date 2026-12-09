@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 3.02,
     "Total Cost": 3.08,
     "Plan Rows": 25,
     "Plan Width": 208,
+=======
+    "Startup Cost": 3.06,
+    "Total Cost": 3.13,
+    "Plan Rows": 25,
+    "Plan Width": 52,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "r.r_name",
       "n.n_name"
@@ -19,9 +27,16 @@
         "Async Capable": false,
         "Join Type": "Inner",
         "Startup Cost": 1.11,
+<<<<<<< HEAD
         "Total Cost": 2.44,
         "Plan Rows": 25,
         "Plan Width": 208,
+=======
+        "Total Cost": 2.48,
+        "Plan Rows": 25,
+        "Plan Width": 52,
+        "Disabled": false,
+>>>>>>> main
         "Inner Unique": true,
         "Hash Cond": "(n.n_regionkey = r.r_regionkey)",
         "Plans": [
@@ -35,7 +50,12 @@
             "Startup Cost": 0.0,
             "Total Cost": 1.25,
             "Plan Rows": 25,
+<<<<<<< HEAD
             "Plan Width": 108
+=======
+            "Plan Width": 30,
+            "Disabled": false
+>>>>>>> main
           },
           {
             "Node Type": "Hash",
@@ -45,7 +65,12 @@
             "Startup Cost": 1.05,
             "Total Cost": 1.05,
             "Plan Rows": 5,
+<<<<<<< HEAD
             "Plan Width": 108,
+=======
+            "Plan Width": 30,
+            "Disabled": false,
+>>>>>>> main
             "Plans": [
               {
                 "Node Type": "Seq Scan",
@@ -57,7 +82,12 @@
                 "Startup Cost": 0.0,
                 "Total Cost": 1.05,
                 "Plan Rows": 5,
+<<<<<<< HEAD
                 "Plan Width": 108
+=======
+                "Plan Width": 30,
+                "Disabled": false
+>>>>>>> main
               }
             ]
           }

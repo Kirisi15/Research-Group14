@@ -5,10 +5,18 @@
     "Partial Mode": "Simple",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 496.62,
     "Total Cost": 538.86,
     "Plan Rows": 5,
     "Plan Width": 24,
+=======
+    "Startup Cost": 805297.02,
+    "Total Cost": 839047.85,
+    "Plan Rows": 5,
+    "Plan Width": 24,
+    "Disabled": false,
+>>>>>>> main
     "Group Key": [
       "o_orderpriority"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 496.62,
         "Total Cost": 510.68,
         "Plan Rows": 5625,
         "Plan Width": 20,
+=======
+        "Startup Cost": 805297.02,
+        "Total Cost": 816547.28,
+        "Plan Rows": 4500105,
+        "Plan Width": 20,
+        "Disabled": false,
+>>>>>>> main
         "Sort Key": [
           "o_orderpriority",
           "o_custkey"
@@ -35,9 +51,16 @@
             "Relation Name": "orders",
             "Alias": "orders",
             "Startup Cost": 0.0,
+<<<<<<< HEAD
             "Total Cost": 146.25,
             "Plan Rows": 5625,
             "Plan Width": 20
+=======
+            "Total Cost": 123425.05,
+            "Plan Rows": 4500105,
+            "Plan Width": 20,
+            "Disabled": false
+>>>>>>> main
           }
         ]
       }

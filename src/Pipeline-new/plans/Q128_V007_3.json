@@ -3,20 +3,36 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 3594.27,
     "Total Cost": 3594.34,
     "Plan Rows": 30,
     "Plan Width": 16,
+=======
+    "Startup Cost": 52616592.32,
+    "Total Cost": 52616592.4,
+    "Plan Rows": 30,
+    "Plan Width": 16,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 3594.27,
         "Total Cost": 3617.49,
         "Plan Rows": 9291,
         "Plan Width": 16,
+=======
+        "Startup Cost": 52616592.32,
+        "Total Cost": 52841328.29,
+        "Plan Rows": 89894389,
+        "Plan Width": 16,
+        "Disabled": false,
+>>>>>>> main
         "Sort Key": [
           "(count(*)) DESC"
         ],
@@ -28,16 +44,28 @@
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 2971.44,
             "Total Cost": 3319.86,
             "Plan Rows": 9291,
             "Plan Width": 16,
+=======
+            "Startup Cost": 42376771.67,
+            "Total Cost": 49961610.72,
+            "Plan Rows": 89894389,
+            "Plan Width": 16,
+            "Disabled": false,
+>>>>>>> main
             "Group Key": [
               "l1.l_partkey",
               "l2.l_partkey"
             ],
             "Filter": "(count(*) > 3)",
+<<<<<<< HEAD
             "Planned Partitions": 0,
+=======
+            "Planned Partitions": 256,
+>>>>>>> main
             "Plans": [
               {
                 "Node Type": "Hash Join",
@@ -45,10 +73,18 @@
                 "Parallel Aware": false,
                 "Async Capable": false,
                 "Join Type": "Inner",
+<<<<<<< HEAD
                 "Startup Cost": 871.4,
                 "Total Cost": 2762.38,
                 "Plan Rows": 27874,
                 "Plan Width": 8,
+=======
+                "Startup Cost": 812778.2,
+                "Total Cost": 12711623.41,
+                "Plan Rows": 269683166,
+                "Plan Width": 8,
+                "Disabled": false,
+>>>>>>> main
                 "Inner Unique": false,
                 "Hash Cond": "(l1.l_orderkey = l2.l_orderkey)",
                 "Join Filter": "(l1.l_partkey > l2.l_partkey)",
@@ -61,19 +97,34 @@
                     "Relation Name": "lineitem",
                     "Alias": "l1",
                     "Startup Cost": 0.0,
+<<<<<<< HEAD
                     "Total Cost": 614.51,
                     "Plan Rows": 20551,
                     "Plan Width": 8
+=======
+                    "Total Cost": 517519.2,
+                    "Plan Rows": 17996720,
+                    "Plan Width": 8,
+                    "Disabled": false
+>>>>>>> main
                   },
                   {
                     "Node Type": "Hash",
                     "Parent Relationship": "Inner",
                     "Parallel Aware": false,
                     "Async Capable": false,
+<<<<<<< HEAD
                     "Startup Cost": 614.51,
                     "Total Cost": 614.51,
                     "Plan Rows": 20551,
                     "Plan Width": 8,
+=======
+                    "Startup Cost": 517519.2,
+                    "Total Cost": 517519.2,
+                    "Plan Rows": 17996720,
+                    "Plan Width": 8,
+                    "Disabled": false,
+>>>>>>> main
                     "Plans": [
                       {
                         "Node Type": "Seq Scan",
@@ -83,9 +134,16 @@
                         "Relation Name": "lineitem",
                         "Alias": "l2",
                         "Startup Cost": 0.0,
+<<<<<<< HEAD
                         "Total Cost": 614.51,
                         "Plan Rows": 20551,
                         "Plan Width": 8
+=======
+                        "Total Cost": 517519.2,
+                        "Plan Rows": 17996720,
+                        "Plan Width": 8,
+                        "Disabled": false
+>>>>>>> main
                       }
                     ]
                   }

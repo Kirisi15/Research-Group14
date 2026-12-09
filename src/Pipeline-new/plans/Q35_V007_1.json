@@ -5,10 +5,18 @@
     "Async Capable": false,
     "Relation Name": "customer",
     "Alias": "customer",
+<<<<<<< HEAD
     "Startup Cost": 7.24,
     "Total Cost": 55.15,
     "Plan Rows": 32,
     "Plan Width": 29,
+=======
+    "Startup Cost": 973.49,
+    "Total Cost": 13163.59,
+    "Plan Rows": 8072,
+    "Plan Width": 29,
+    "Disabled": false,
+>>>>>>> main
     "Recheck Cond": "(c_mktsegment = 'FURNITURE'::bpchar)",
     "Filter": "(c_acctbal < '0'::numeric)",
     "Plans": [
@@ -19,9 +27,16 @@
         "Async Capable": false,
         "Index Name": "idx_customer_segment",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 7.23,
         "Plan Rows": 394,
         "Plan Width": 0,
+=======
+        "Total Cost": 971.47,
+        "Plan Rows": 90540,
+        "Plan Width": 0,
+        "Disabled": false,
+>>>>>>> main
         "Index Cond": "(c_mktsegment = 'FURNITURE'::bpchar)"
       }
     ]

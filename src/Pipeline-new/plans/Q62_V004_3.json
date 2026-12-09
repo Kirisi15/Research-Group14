@@ -1,5 +1,6 @@
 {
   "Plan": {
+<<<<<<< HEAD
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -23,6 +24,47 @@
         "Plan Rows": 44,
         "Plan Width": 27,
         "Filter": "(p_brand = 'Brand#13'::bpchar)"
+=======
+    "Node Type": "Gather Merge",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 17091.02,
+    "Total Cost": 19816.33,
+    "Plan Rows": 23400,
+    "Plan Width": 54,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 16091.0,
+        "Total Cost": 16115.37,
+        "Plan Rows": 9750,
+        "Plan Width": 54,
+        "Disabled": false,
+        "Sort Key": [
+          "p_retailprice DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": true,
+            "Async Capable": false,
+            "Relation Name": "part",
+            "Alias": "part",
+            "Startup Cost": 0.0,
+            "Total Cost": 15445.0,
+            "Plan Rows": 9750,
+            "Plan Width": 54,
+            "Disabled": false,
+            "Filter": "(p_brand = 'Brand#13'::bpchar)"
+          }
+        ]
+>>>>>>> main
       }
     ]
   }

@@ -6,9 +6,16 @@
     "Relation Name": "part",
     "Alias": "part",
     "Startup Cost": 0.0,
+<<<<<<< HEAD
     "Total Cost": 32.0,
     "Plan Rows": 210,
     "Plan Width": 14,
+=======
+    "Total Cost": 21320.0,
+    "Plan Rows": 120540,
+    "Plan Width": 41,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "((p_size > 15) AND (p_size <= 25))"
   }
 }

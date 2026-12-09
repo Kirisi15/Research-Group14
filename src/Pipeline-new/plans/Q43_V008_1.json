@@ -3,6 +3,7 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 87.58,
     "Total Cost": 87.6,
     "Plan Rows": 10,
@@ -33,6 +34,55 @@
             "Plan Rows": 954,
             "Plan Width": 29,
             "Filter": "(c_nationkey <= 12)"
+=======
+    "Startup Cost": 16280.68,
+    "Total Cost": 16281.85,
+    "Plan Rows": 10,
+    "Plan Width": 29,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 16280.68,
+        "Total Cost": 43507.52,
+        "Plan Rows": 233774,
+        "Plan Width": 29,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 15280.66,
+            "Total Cost": 15524.17,
+            "Plan Rows": 97406,
+            "Plan Width": 29,
+            "Disabled": false,
+            "Sort Key": [
+              "c_acctbal DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 0.0,
+                "Total Cost": 13175.75,
+                "Plan Rows": 97406,
+                "Plan Width": 29,
+                "Disabled": false,
+                "Filter": "(c_nationkey <= 12)"
+              }
+            ]
+>>>>>>> main
           }
         ]
       }

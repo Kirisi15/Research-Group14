@@ -1,5 +1,6 @@
 {
   "Plan": {
+<<<<<<< HEAD
     "Node Type": "Bitmap Heap Scan",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -23,6 +24,48 @@
         "Plan Rows": 290,
         "Plan Width": 0,
         "Index Cond": "((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))"
+=======
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 4221.75,
+    "Total Cost": 455252.58,
+    "Plan Rows": 207446,
+    "Plan Width": 16,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Single Copy": false,
+    "Plans": [
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": true,
+        "Async Capable": false,
+        "Relation Name": "lineitem",
+        "Alias": "lineitem",
+        "Startup Cost": 3221.75,
+        "Total Cost": 433507.98,
+        "Plan Rows": 86436,
+        "Plan Width": 16,
+        "Disabled": false,
+        "Recheck Cond": "((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))",
+        "Filter": "(l_extendedprice > '10000'::numeric)",
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Index Name": "idx_lineitem_ship",
+            "Startup Cost": 0.0,
+            "Total Cost": 3169.89,
+            "Plan Rows": 238945,
+            "Plan Width": 0,
+            "Disabled": false,
+            "Index Cond": "((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))"
+          }
+        ]
+>>>>>>> main
       }
     ]
   }

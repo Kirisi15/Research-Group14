@@ -6,9 +6,16 @@
     "Relation Name": "orders",
     "Alias": "orders",
     "Startup Cost": 0.0,
+<<<<<<< HEAD
     "Total Cost": 160.31,
     "Plan Rows": 3964,
     "Plan Width": 16,
+=======
+    "Total Cost": 134675.31,
+    "Plan Rows": 2147717,
+    "Plan Width": 16,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "(o_totalprice > '150000'::numeric)"
   }
 }

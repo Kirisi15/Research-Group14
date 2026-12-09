@@ -3,26 +3,43 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 232.32,
     "Total Cost": 232.37,
     "Plan Rows": 20,
     "Plan Width": 56,
+=======
+    "Startup Cost": 113475.94,
+    "Total Cost": 113475.99,
+    "Plan Rows": 20,
+    "Plan Width": 56,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 232.32,
         "Total Cost": 235.12,
         "Plan Rows": 1122,
         "Plan Width": 56,
+=======
+        "Startup Cost": 113475.94,
+        "Total Cost": 113483.44,
+        "Plan Rows": 3000,
+        "Plan Width": 56,
+        "Disabled": false,
+>>>>>>> main
         "Sort Key": [
           "(count(*)) DESC"
         ],
         "Plans": [
           {
             "Node Type": "Aggregate",
+<<<<<<< HEAD
             "Strategy": "Hashed",
             "Partial Mode": "Simple",
             "Parent Relationship": "Outer",
@@ -48,6 +65,83 @@
                 "Total Cost": 146.25,
                 "Plan Rows": 5625,
                 "Plan Width": 24
+=======
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 112448.05,
+            "Total Cost": 113396.11,
+            "Plan Rows": 3000,
+            "Plan Width": 56,
+            "Disabled": false,
+            "Group Key": [
+              "o_clerk"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 112448.05,
+                "Total Cost": 113286.61,
+                "Plan Rows": 7200,
+                "Plan Width": 56,
+                "Disabled": false,
+                "Workers Planned": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 111448.03,
+                    "Total Cost": 111455.53,
+                    "Plan Rows": 3000,
+                    "Plan Width": 56,
+                    "Disabled": false,
+                    "Sort Key": [
+                      "o_clerk"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 111237.27,
+                        "Total Cost": 111274.77,
+                        "Plan Rows": 3000,
+                        "Plan Width": 56,
+                        "Disabled": false,
+                        "Group Key": [
+                          "o_clerk"
+                        ],
+                        "Planned Partitions": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 97174.44,
+                            "Plan Rows": 1875044,
+                            "Plan Width": 24,
+                            "Disabled": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+>>>>>>> main
               }
             ]
           }

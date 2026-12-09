@@ -3,14 +3,24 @@
     "Node Type": "WindowAgg",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 498.03,
     "Total Cost": 666.51,
     "Plan Rows": 3744,
     "Plan Width": 83,
+=======
+    "Startup Cost": 146258.02,
+    "Total Cost": 150330.07,
+    "Plan Rows": 12030,
+    "Plan Width": 83,
+    "Disabled": false,
+    "Window": "w1 AS (PARTITION BY customer.c_mktsegment ORDER BY (date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)))",
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Aggregate",
         "Strategy": "Sorted",
+<<<<<<< HEAD
         "Partial Mode": "Simple",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
@@ -19,12 +29,24 @@
         "Total Cost": 600.99,
         "Plan Rows": 3744,
         "Plan Width": 51,
+=======
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 146257.68,
+        "Total Cost": 150119.54,
+        "Plan Rows": 12030,
+        "Plan Width": 51,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "customer.c_mktsegment",
           "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
         ],
         "Plans": [
           {
+<<<<<<< HEAD
             "Node Type": "Sort",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
@@ -85,6 +107,107 @@
                         "Total Cost": 61.97,
                         "Plan Rows": 1997,
                         "Plan Width": 15
+=======
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 146257.68,
+            "Total Cost": 149620.3,
+            "Plan Rows": 28872,
+            "Plan Width": 51,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 145257.66,
+                "Total Cost": 145287.73,
+                "Plan Rows": 12030,
+                "Plan Width": 51,
+                "Disabled": false,
+                "Sort Key": [
+                  "customer.c_mktsegment",
+                  "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Partial",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 144231.84,
+                    "Total Cost": 144442.36,
+                    "Plan Rows": 12030,
+                    "Plan Width": 51,
+                    "Disabled": false,
+                    "Group Key": [
+                      "customer.c_mktsegment",
+                      "date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+                        "Startup Cost": 15966.75,
+                        "Total Cost": 136552.32,
+                        "Plan Rows": 1023935,
+                        "Plan Width": 27,
+                        "Disabled": false,
+                        "Inner Unique": true,
+                        "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 101862.05,
+                            "Plan Rows": 1023935,
+                            "Plan Width": 16,
+                            "Disabled": false,
+                            "Filter": "(o_orderdate >= '1995-01-01'::date)"
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Startup Cost": 12707.0,
+                            "Total Cost": 12707.0,
+                            "Plan Rows": 187500,
+                            "Plan Width": 15,
+                            "Disabled": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": true,
+                                "Async Capable": false,
+                                "Relation Name": "customer",
+                                "Alias": "customer",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 12707.0,
+                                "Plan Rows": 187500,
+                                "Plan Width": 15,
+                                "Disabled": false
+                              }
+                            ]
+                          }
+                        ]
+>>>>>>> main
                       }
                     ]
                   }

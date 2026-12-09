@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 72.86,
     "Total Cost": 73.27,
     "Plan Rows": 161,
     "Plan Width": 29,
+=======
+    "Startup Cost": 19524.75,
+    "Total Cost": 19625.05,
+    "Plan Rows": 40122,
+    "Plan Width": 29,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "c_acctbal"
     ],
@@ -19,9 +27,16 @@
         "Relation Name": "customer",
         "Alias": "customer",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 66.96,
         "Plan Rows": 161,
         "Plan Width": 29,
+=======
+        "Total Cost": 16457.0,
+        "Plan Rows": 40122,
+        "Plan Width": 29,
+        "Disabled": false,
+>>>>>>> main
         "Filter": "(c_acctbal < '0'::numeric)"
       }
     ]

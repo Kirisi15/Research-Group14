@@ -8,6 +8,11 @@
     "Startup Cost": 0.0,
     "Total Cost": 1.25,
     "Plan Rows": 25,
+<<<<<<< HEAD
     "Plan Width": 112
+=======
+    "Plan Width": 34,
+    "Disabled": false
+>>>>>>> main
   }
 }

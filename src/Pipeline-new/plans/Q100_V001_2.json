@@ -3,6 +3,7 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 910.56,
     "Total Cost": 910.69,
     "Plan Rows": 50,
@@ -33,6 +34,55 @@
             "Plan Rows": 6850,
             "Plan Width": 20,
             "Filter": "(l_receiptdate > l_commitdate)"
+=======
+    "Startup Cost": 521566.89,
+    "Total Cost": 521572.71,
+    "Plan Rows": 50,
+    "Plan Width": 20,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 521566.89,
+        "Total Cost": 1220238.58,
+        "Plan Rows": 5998908,
+        "Plan Width": 20,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 520566.87,
+            "Total Cost": 526815.73,
+            "Plan Rows": 2499545,
+            "Plan Width": 20,
+            "Disabled": false,
+            "Sort Key": [
+              "((l_receiptdate - l_commitdate)) DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "lineitem",
+                "Alias": "lineitem",
+                "Startup Cost": 0.0,
+                "Total Cost": 437533.78,
+                "Plan Rows": 2499545,
+                "Plan Width": 20,
+                "Disabled": false,
+                "Filter": "(l_receiptdate > l_commitdate)"
+              }
+            ]
+>>>>>>> main
           }
         ]
       }

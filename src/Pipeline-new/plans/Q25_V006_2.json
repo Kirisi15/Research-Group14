@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 2.21,
     "Total Cost": 2.27,
     "Plan Rows": 25,
     "Plan Width": 12,
+=======
+    "Startup Cost": 1.48,
+    "Total Cost": 1.5,
+    "Plan Rows": 5,
+    "Plan Width": 12,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(count(*)) DESC"
     ],
@@ -19,9 +27,16 @@
         "Parallel Aware": false,
         "Async Capable": false,
         "Startup Cost": 1.38,
+<<<<<<< HEAD
         "Total Cost": 1.62,
         "Plan Rows": 25,
         "Plan Width": 12,
+=======
+        "Total Cost": 1.43,
+        "Plan Rows": 5,
+        "Plan Width": 12,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "n_regionkey"
         ],
@@ -37,7 +52,12 @@
             "Startup Cost": 0.0,
             "Total Cost": 1.25,
             "Plan Rows": 25,
+<<<<<<< HEAD
             "Plan Width": 4
+=======
+            "Plan Width": 4,
+            "Disabled": false
+>>>>>>> main
           }
         ]
       }

@@ -2,6 +2,7 @@
   "Plan": {
     "Node Type": "Aggregate",
     "Strategy": "Sorted",
+<<<<<<< HEAD
     "Partial Mode": "Simple",
     "Parallel Aware": false,
     "Async Capable": false,
@@ -9,11 +10,22 @@
     "Total Cost": 175.82,
     "Plan Rows": 28,
     "Plan Width": 72,
+=======
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 108191.61,
+    "Total Cost": 109081.75,
+    "Plan Rows": 2406,
+    "Plan Width": 72,
+    "Disabled": false,
+>>>>>>> main
     "Group Key": [
       "(EXTRACT(month FROM o_orderdate))"
     ],
     "Plans": [
       {
+<<<<<<< HEAD
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
@@ -38,6 +50,66 @@
             "Plan Rows": 28,
             "Plan Width": 40,
             "Filter": "(EXTRACT(year FROM o_orderdate) = '1995'::numeric)"
+=======
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 108191.61,
+        "Total Cost": 108987.92,
+        "Plan Rows": 5774,
+        "Plan Width": 72,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Partial",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 107191.59,
+            "Total Cost": 107321.43,
+            "Plan Rows": 2406,
+            "Plan Width": 72,
+            "Disabled": false,
+            "Group Key": [
+              "(EXTRACT(month FROM o_orderdate))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 107191.59,
+                "Total Cost": 107215.03,
+                "Plan Rows": 9375,
+                "Plan Width": 40,
+                "Disabled": false,
+                "Sort Key": [
+                  "(EXTRACT(month FROM o_orderdate))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 106573.09,
+                    "Plan Rows": 9375,
+                    "Plan Width": 40,
+                    "Disabled": false,
+                    "Filter": "(EXTRACT(year FROM o_orderdate) = '1995'::numeric)"
+                  }
+                ]
+              }
+            ]
+>>>>>>> main
           }
         ]
       }

@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 18.98,
     "Total Cost": 19.04,
     "Plan Rows": 25,
     "Plan Width": 12,
+=======
+    "Startup Cost": 709.12,
+    "Total Cost": 709.18,
+    "Plan Rows": 25,
+    "Plan Width": 12,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(count(*)) DESC"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 0.15,
         "Total Cost": 18.4,
         "Plan Rows": 25,
         "Plan Width": 12,
+=======
+        "Startup Cost": 0.29,
+        "Total Cost": 708.54,
+        "Plan Rows": 25,
+        "Plan Width": 12,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "s_nationkey"
         ],
@@ -35,10 +51,18 @@
             "Index Name": "idx_supplier_nation",
             "Relation Name": "supplier",
             "Alias": "supplier",
+<<<<<<< HEAD
             "Startup Cost": 0.15,
             "Total Cost": 15.65,
             "Plan Rows": 500,
             "Plan Width": 4
+=======
+            "Startup Cost": 0.29,
+            "Total Cost": 558.29,
+            "Plan Rows": 30000,
+            "Plan Width": 4,
+            "Disabled": false
+>>>>>>> main
           }
         ]
       }

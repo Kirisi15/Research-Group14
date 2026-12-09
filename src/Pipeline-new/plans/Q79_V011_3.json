@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 2511.53,
     "Total Cost": 2511.54,
     "Plan Rows": 7,
     "Plan Width": 19,
+=======
+    "Startup Cost": 3867657.02,
+    "Total Cost": 3867657.04,
+    "Plan Rows": 7,
+    "Plan Width": 19,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(count(DISTINCT orders.o_orderkey)) DESC"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 2357.23,
         "Total Cost": 2511.43,
         "Plan Rows": 7,
         "Plan Width": 19,
+=======
+        "Startup Cost": 3732681.45,
+        "Total Cost": 3867656.92,
+        "Plan Rows": 7,
+        "Plan Width": 19,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "lineitem.l_shipmode"
         ],
@@ -31,10 +47,18 @@
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 2357.23,
             "Total Cost": 2408.6,
             "Plan Rows": 20551,
             "Plan Width": 15,
+=======
+            "Startup Cost": 3732681.45,
+            "Total Cost": 3777673.25,
+            "Plan Rows": 17996720,
+            "Plan Width": 15,
+            "Disabled": false,
+>>>>>>> main
             "Sort Key": [
               "lineitem.l_shipmode",
               "orders.o_orderkey"
@@ -46,10 +70,18 @@
                 "Parallel Aware": false,
                 "Async Capable": false,
                 "Join Type": "Inner",
+<<<<<<< HEAD
                 "Startup Cost": 216.56,
                 "Total Cost": 885.06,
                 "Plan Rows": 20551,
                 "Plan Width": 15,
+=======
+                "Startup Cost": 190751.32,
+                "Total Cost": 948840.95,
+                "Plan Rows": 17996720,
+                "Plan Width": 15,
+                "Disabled": false,
+>>>>>>> main
                 "Inner Unique": true,
                 "Hash Cond": "(lineitem.l_orderkey = orders.o_orderkey)",
                 "Plans": [
@@ -61,15 +93,23 @@
                     "Relation Name": "lineitem",
                     "Alias": "lineitem",
                     "Startup Cost": 0.0,
+<<<<<<< HEAD
                     "Total Cost": 614.51,
                     "Plan Rows": 20551,
                     "Plan Width": 15
+=======
+                    "Total Cost": 517519.2,
+                    "Plan Rows": 17996720,
+                    "Plan Width": 15,
+                    "Disabled": false
+>>>>>>> main
                   },
                   {
                     "Node Type": "Hash",
                     "Parent Relationship": "Inner",
                     "Parallel Aware": false,
                     "Async Capable": false,
+<<<<<<< HEAD
                     "Startup Cost": 146.25,
                     "Total Cost": 146.25,
                     "Plan Rows": 5625,
@@ -86,6 +126,28 @@
                         "Total Cost": 146.25,
                         "Plan Rows": 5625,
                         "Plan Width": 4
+=======
+                    "Startup Cost": 116921.01,
+                    "Total Cost": 116921.01,
+                    "Plan Rows": 4500105,
+                    "Plan Width": 4,
+                    "Disabled": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Only Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "orders_pkey",
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 0.43,
+                        "Total Cost": 116921.01,
+                        "Plan Rows": 4500105,
+                        "Plan Width": 4,
+                        "Disabled": false
+>>>>>>> main
                       }
                     ]
                   }

@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 21.75,
     "Total Cost": 21.76,
     "Plan Rows": 5,
     "Plan Width": 112,
+=======
+    "Startup Cost": 1241.82,
+    "Total Cost": 1241.83,
+    "Plan Rows": 5,
+    "Plan Width": 34,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(count(DISTINCT supplier.s_suppkey)) DESC"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 21.32,
         "Total Cost": 21.69,
         "Plan Rows": 5,
         "Plan Width": 112,
+=======
+        "Startup Cost": 1221.32,
+        "Total Cost": 1241.76,
+        "Plan Rows": 5,
+        "Plan Width": 34,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "region.r_name"
         ],
@@ -31,10 +47,18 @@
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 21.32,
             "Total Cost": 21.43,
             "Plan Rows": 42,
             "Plan Width": 108,
+=======
+            "Startup Cost": 1221.32,
+            "Total Cost": 1228.12,
+            "Plan Rows": 2719,
+            "Plan Width": 30,
+            "Disabled": false,
+>>>>>>> main
             "Sort Key": [
               "region.r_name",
               "supplier.s_suppkey"
@@ -47,9 +71,16 @@
                 "Async Capable": false,
                 "Join Type": "Inner",
                 "Startup Cost": 2.67,
+<<<<<<< HEAD
                 "Total Cost": 20.19,
                 "Plan Rows": 42,
                 "Plan Width": 108,
+=======
+                "Total Cost": 1066.21,
+                "Plan Rows": 2719,
+                "Plan Width": 30,
+                "Disabled": false,
+>>>>>>> main
                 "Inner Unique": true,
                 "Hash Cond": "(nation.n_regionkey = region.r_regionkey)",
                 "Plans": [
@@ -60,9 +91,16 @@
                     "Async Capable": false,
                     "Join Type": "Inner",
                     "Startup Cost": 1.56,
+<<<<<<< HEAD
                     "Total Cost": 18.95,
                     "Plan Rows": 42,
                     "Plan Width": 8,
+=======
+                    "Total Cost": 1051.91,
+                    "Plan Rows": 2719,
+                    "Plan Width": 8,
+                    "Disabled": false,
+>>>>>>> main
                     "Inner Unique": true,
                     "Hash Cond": "(supplier.s_nationkey = nation.n_nationkey)",
                     "Plans": [
@@ -74,9 +112,16 @@
                         "Relation Name": "supplier",
                         "Alias": "supplier",
                         "Startup Cost": 0.0,
+<<<<<<< HEAD
                         "Total Cost": 17.25,
                         "Plan Rows": 42,
                         "Plan Width": 8,
+=======
+                        "Total Cost": 1042.0,
+                        "Plan Rows": 2719,
+                        "Plan Width": 8,
+                        "Disabled": false,
+>>>>>>> main
                         "Filter": "(s_acctbal <= '0'::numeric)"
                       },
                       {
@@ -88,6 +133,10 @@
                         "Total Cost": 1.25,
                         "Plan Rows": 25,
                         "Plan Width": 8,
+<<<<<<< HEAD
+=======
+                        "Disabled": false,
+>>>>>>> main
                         "Plans": [
                           {
                             "Node Type": "Seq Scan",
@@ -99,7 +148,12 @@
                             "Startup Cost": 0.0,
                             "Total Cost": 1.25,
                             "Plan Rows": 25,
+<<<<<<< HEAD
                             "Plan Width": 8
+=======
+                            "Plan Width": 8,
+                            "Disabled": false
+>>>>>>> main
                           }
                         ]
                       }
@@ -113,7 +167,12 @@
                     "Startup Cost": 1.05,
                     "Total Cost": 1.05,
                     "Plan Rows": 5,
+<<<<<<< HEAD
                     "Plan Width": 108,
+=======
+                    "Plan Width": 30,
+                    "Disabled": false,
+>>>>>>> main
                     "Plans": [
                       {
                         "Node Type": "Seq Scan",
@@ -125,7 +184,12 @@
                         "Startup Cost": 0.0,
                         "Total Cost": 1.05,
                         "Plan Rows": 5,
+<<<<<<< HEAD
                         "Plan Width": 108
+=======
+                        "Plan Width": 30,
+                        "Disabled": false
+>>>>>>> main
                       }
                     ]
                   }

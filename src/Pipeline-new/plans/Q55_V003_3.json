@@ -5,10 +5,18 @@
     "Async Capable": false,
     "Relation Name": "customer",
     "Alias": "customer",
+<<<<<<< HEAD
     "Startup Cost": 7.35,
     "Total Cost": 54.32,
     "Plan Rows": 397,
     "Plan Width": 34,
+=======
+    "Startup Cost": 978.83,
+    "Total Cost": 12924.39,
+    "Plan Rows": 89085,
+    "Plan Width": 34,
+    "Disabled": false,
+>>>>>>> main
     "Recheck Cond": "(c_mktsegment = 'MACHINERY'::bpchar)",
     "Plans": [
       {
@@ -18,9 +26,16 @@
         "Async Capable": false,
         "Index Name": "idx_customer_segment",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 7.25,
         "Plan Rows": 397,
         "Plan Width": 0,
+=======
+        "Total Cost": 956.56,
+        "Plan Rows": 89085,
+        "Plan Width": 0,
+        "Disabled": false,
+>>>>>>> main
         "Index Cond": "(c_mktsegment = 'MACHINERY'::bpchar)"
       }
     ]

@@ -3,10 +3,18 @@
     "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 765.53,
     "Total Cost": 765.59,
     "Plan Rows": 25,
     "Plan Width": 20,
+=======
+    "Startup Cost": 19983761.05,
+    "Total Cost": 19983761.11,
+    "Plan Rows": 25,
+    "Plan Width": 20,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "(count(DISTINCT customer.c_custkey)) DESC"
     ],
@@ -18,10 +26,18 @@
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 157.33,
         "Total Cost": 764.95,
         "Plan Rows": 25,
         "Plan Width": 20,
+=======
+        "Startup Cost": 729671.04,
+        "Total Cost": 19983760.47,
+        "Plan Rows": 25,
+        "Plan Width": 20,
+        "Disabled": false,
+>>>>>>> main
         "Group Key": [
           "supplier.s_nationkey"
         ],
@@ -31,10 +47,18 @@
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 157.33,
             "Total Cost": 703.68,
             "Plan Rows": 8136,
             "Plan Width": 12,
+=======
+            "Startup Cost": 729671.04,
+            "Total Cost": 19139898.82,
+            "Plan Rows": 112514853,
+            "Plan Width": 12,
+            "Disabled": false,
+>>>>>>> main
             "Sort Key": [
               "supplier.s_nationkey",
               "supplier.s_suppkey"
@@ -44,11 +68,16 @@
             ],
             "Plans": [
               {
+<<<<<<< HEAD
                 "Node Type": "Merge Join",
+=======
+                "Node Type": "Nested Loop",
+>>>>>>> main
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
                 "Join Type": "Inner",
+<<<<<<< HEAD
                 "Startup Cost": 138.83,
                 "Total Cost": 261.95,
                 "Plan Rows": 8136,
@@ -81,10 +110,61 @@
                         "Plan Rows": 217,
                         "Plan Width": 8,
                         "Filter": "(s_acctbal > '5000'::numeric)"
+=======
+                "Startup Cost": 21179.72,
+                "Total Cost": 1453824.01,
+                "Plan Rows": 112514853,
+                "Plan Width": 12,
+                "Disabled": false,
+                "Inner Unique": false,
+                "Plans": [
+                  {
+                    "Node Type": "Gather Merge",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 21179.42,
+                    "Total Cost": 45077.18,
+                    "Plan Rows": 205190,
+                    "Plan Width": 8,
+                    "Disabled": false,
+                    "Workers Planned": 2,
+                    "Plans": [
+                      {
+                        "Node Type": "Sort",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 20179.4,
+                        "Total Cost": 20393.14,
+                        "Plan Rows": 85496,
+                        "Plan Width": 8,
+                        "Disabled": false,
+                        "Sort Key": [
+                          "customer.c_nationkey"
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "customer",
+                            "Alias": "customer",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 13175.75,
+                            "Plan Rows": 85496,
+                            "Plan Width": 8,
+                            "Disabled": false,
+                            "Filter": "(c_acctbal > '5000'::numeric)"
+                          }
+                        ]
+>>>>>>> main
                       }
                     ]
                   },
                   {
+<<<<<<< HEAD
                     "Node Type": "Sort",
                     "Parent Relationship": "Inner",
                     "Parallel Aware": false,
@@ -109,6 +189,36 @@
                         "Plan Rows": 936,
                         "Plan Width": 8,
                         "Filter": "(c_acctbal > '5000'::numeric)"
+=======
+                    "Node Type": "Memoize",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 0.3,
+                    "Total Cost": 24.31,
+                    "Plan Rows": 548,
+                    "Plan Width": 8,
+                    "Disabled": false,
+                    "Cache Key": "customer.c_nationkey",
+                    "Cache Mode": "logical",
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "idx_supplier_nation",
+                        "Relation Name": "supplier",
+                        "Alias": "supplier",
+                        "Startup Cost": 0.29,
+                        "Total Cost": 24.3,
+                        "Plan Rows": 548,
+                        "Plan Width": 8,
+                        "Disabled": false,
+                        "Index Cond": "(s_nationkey = customer.c_nationkey)",
+                        "Filter": "(s_acctbal > '5000'::numeric)"
+>>>>>>> main
                       }
                     ]
                   }

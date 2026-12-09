@@ -6,9 +6,16 @@
     "Relation Name": "supplier",
     "Alias": "supplier",
     "Startup Cost": 0.0,
+<<<<<<< HEAD
     "Total Cost": 18.5,
     "Plan Rows": 174,
     "Plan Width": 36,
+=======
+    "Total Cost": 1117.0,
+    "Plan Rows": 10947,
+    "Plan Width": 36,
+    "Disabled": false,
+>>>>>>> main
     "Filter": "((s_acctbal >= '5000'::numeric) AND (s_acctbal <= '9000'::numeric))"
   }
 }

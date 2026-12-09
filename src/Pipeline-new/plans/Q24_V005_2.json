@@ -6,7 +6,12 @@
     "Startup Cost": 1.11,
     "Total Cost": 1.12,
     "Plan Rows": 5,
+<<<<<<< HEAD
     "Plan Width": 108,
+=======
+    "Plan Width": 30,
+    "Disabled": false,
+>>>>>>> main
     "Sort Key": [
       "r_regionkey"
     ],
@@ -21,7 +26,12 @@
         "Startup Cost": 0.0,
         "Total Cost": 1.05,
         "Plan Rows": 5,
+<<<<<<< HEAD
         "Plan Width": 108
+=======
+        "Plan Width": 30,
+        "Disabled": false
+>>>>>>> main
       }
     ]
   }

@@ -1,14 +1,42 @@
 {
   "Plan": {
+<<<<<<< HEAD
     "Node Type": "Seq Scan",
+=======
+    "Node Type": "Bitmap Heap Scan",
+>>>>>>> main
     "Parallel Aware": false,
     "Async Capable": false,
     "Relation Name": "customer",
     "Alias": "customer",
+<<<<<<< HEAD
     "Startup Cost": 0.0,
     "Total Cost": 66.96,
     "Plan Rows": 782,
     "Plan Width": 34,
     "Filter": "(c_mktsegment = ANY ('{AUTOMOBILE,BUILDING}'::bpchar[]))"
+=======
+    "Startup Cost": 1883.38,
+    "Total Cost": 14964.63,
+    "Plan Rows": 179940,
+    "Plan Width": 34,
+    "Disabled": false,
+    "Recheck Cond": "(c_mktsegment = ANY ('{AUTOMOBILE,BUILDING}'::bpchar[]))",
+    "Plans": [
+      {
+        "Node Type": "Bitmap Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Index Name": "idx_customer_segment",
+        "Startup Cost": 0.0,
+        "Total Cost": 1838.39,
+        "Plan Rows": 179940,
+        "Plan Width": 0,
+        "Disabled": false,
+        "Index Cond": "(c_mktsegment = ANY ('{AUTOMOBILE,BUILDING}'::bpchar[]))"
+      }
+    ]
+>>>>>>> main
   }
 }

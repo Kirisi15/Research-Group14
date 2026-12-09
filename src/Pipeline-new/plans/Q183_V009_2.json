@@ -3,20 +3,36 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 157.95,
     "Total Cost": 157.96,
     "Plan Rows": 5,
     "Plan Width": 44,
+=======
+    "Startup Cost": 233909.42,
+    "Total Cost": 233909.43,
+    "Plan Rows": 5,
+    "Plan Width": 44,
+    "Disabled": false,
+>>>>>>> main
     "Plans": [
       {
         "Node Type": "Sort",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
+<<<<<<< HEAD
         "Startup Cost": 157.95,
         "Total Cost": 158.76,
         "Plan Rows": 326,
         "Plan Width": 44,
+=======
+        "Startup Cost": 233909.42,
+        "Total Cost": 234232.38,
+        "Plan Rows": 129184,
+        "Plan Width": 44,
+        "Disabled": false,
+>>>>>>> main
         "Sort Key": [
           "(sum(partsupp.ps_availqty)) DESC"
         ],
@@ -28,15 +44,27 @@
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
+<<<<<<< HEAD
             "Startup Cost": 137.85,
             "Total Cost": 152.53,
             "Plan Rows": 326,
             "Plan Width": 44,
+=======
+            "Startup Cost": 207813.08,
+            "Total Cost": 231763.72,
+            "Plan Rows": 129184,
+            "Plan Width": 44,
+            "Disabled": false,
+>>>>>>> main
             "Group Key": [
               "partsupp.ps_partkey"
             ],
             "Filter": "(avg(partsupp.ps_supplycost) < '400'::numeric)",
+<<<<<<< HEAD
             "Planned Partitions": 0,
+=======
+            "Planned Partitions": 16,
+>>>>>>> main
             "Plans": [
               {
                 "Node Type": "Hash Join",
@@ -44,10 +72,18 @@
                 "Parallel Aware": false,
                 "Async Capable": false,
                 "Join Type": "Inner",
+<<<<<<< HEAD
                 "Startup Cost": 22.02,
                 "Total Cost": 115.45,
                 "Plan Rows": 2986,
                 "Plan Width": 14,
+=======
+                "Startup Cost": 1332.24,
+                "Total Cost": 84188.95,
+                "Plan Rows": 1857264,
+                "Plan Width": 14,
+                "Disabled": false,
+>>>>>>> main
                 "Inner Unique": true,
                 "Hash Cond": "(partsupp.ps_suppkey = supplier.s_suppkey)",
                 "Plans": [
@@ -59,19 +95,34 @@
                     "Relation Name": "partsupp",
                     "Alias": "partsupp",
                     "Startup Cost": 0.0,
+<<<<<<< HEAD
                     "Total Cost": 83.08,
                     "Plan Rows": 3908,
                     "Plan Width": 18
+=======
+                    "Total Cost": 76556.69,
+                    "Plan Rows": 2399669,
+                    "Plan Width": 18,
+                    "Disabled": false
+>>>>>>> main
                   },
                   {
                     "Node Type": "Hash",
                     "Parent Relationship": "Inner",
                     "Parallel Aware": false,
                     "Async Capable": false,
+<<<<<<< HEAD
                     "Startup Cost": 17.25,
                     "Total Cost": 17.25,
                     "Plan Rows": 382,
                     "Plan Width": 4,
+=======
+                    "Startup Cost": 1042.0,
+                    "Total Cost": 1042.0,
+                    "Plan Rows": 23219,
+                    "Plan Width": 4,
+                    "Disabled": false,
+>>>>>>> main
                     "Plans": [
                       {
                         "Node Type": "Seq Scan",
@@ -81,9 +132,16 @@
                         "Relation Name": "supplier",
                         "Alias": "supplier",
                         "Startup Cost": 0.0,
+<<<<<<< HEAD
                         "Total Cost": 17.25,
                         "Plan Rows": 382,
                         "Plan Width": 4,
+=======
+                        "Total Cost": 1042.0,
+                        "Plan Rows": 23219,
+                        "Plan Width": 4,
+                        "Disabled": false,
+>>>>>>> main
                         "Filter": "(s_acctbal > '1500'::numeric)"
                       }
                     ]

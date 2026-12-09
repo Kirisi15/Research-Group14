@@ -5,10 +5,18 @@
     "Async Capable": false,
     "Relation Name": "supplier",
     "Alias": "supplier",
+<<<<<<< HEAD
     "Startup Cost": 4.28,
     "Total Cost": 15.89,
     "Plan Rows": 17,
     "Plan Width": 68,
+=======
+    "Startup Cost": 17.66,
+    "Total Cost": 714.05,
+    "Plan Rows": 1210,
+    "Plan Width": 55,
+    "Disabled": false,
+>>>>>>> main
     "Recheck Cond": "(s_nationkey = 10)",
     "Plans": [
       {
@@ -18,9 +26,16 @@
         "Async Capable": false,
         "Index Name": "idx_supplier_nation",
         "Startup Cost": 0.0,
+<<<<<<< HEAD
         "Total Cost": 4.28,
         "Plan Rows": 17,
         "Plan Width": 0,
+=======
+        "Total Cost": 17.36,
+        "Plan Rows": 1210,
+        "Plan Width": 0,
+        "Disabled": false,
+>>>>>>> main
         "Index Cond": "(s_nationkey = 10)"
       }
     ]

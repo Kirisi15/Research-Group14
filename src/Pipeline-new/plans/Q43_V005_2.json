@@ -3,6 +3,7 @@
     "Node Type": "Limit",
     "Parallel Aware": false,
     "Async Capable": false,
+<<<<<<< HEAD
     "Startup Cost": 62.9,
     "Total Cost": 62.92,
     "Plan Rows": 10,
@@ -45,6 +46,68 @@
                 "Plan Rows": 397,
                 "Plan Width": 0,
                 "Index Cond": "(c_mktsegment = 'MACHINERY'::bpchar)"
+=======
+    "Startup Cost": 14076.97,
+    "Total Cost": 14078.13,
+    "Plan Rows": 10,
+    "Plan Width": 29,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 14076.97,
+        "Total Cost": 24452.5,
+        "Plan Rows": 89086,
+        "Plan Width": 29,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13076.94,
+            "Total Cost": 13169.74,
+            "Plan Rows": 37119,
+            "Plan Width": 29,
+            "Disabled": false,
+            "Sort Key": [
+              "c_acctbal DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 978.83,
+                "Total Cost": 12274.82,
+                "Plan Rows": 37119,
+                "Plan Width": 29,
+                "Disabled": false,
+                "Recheck Cond": "(c_mktsegment = 'MACHINERY'::bpchar)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_customer_segment",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 956.56,
+                    "Plan Rows": 89085,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(c_mktsegment = 'MACHINERY'::bpchar)"
+                  }
+                ]
+>>>>>>> main
               }
             ]
           }

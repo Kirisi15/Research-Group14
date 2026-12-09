@@ -7,10 +7,18 @@
     "Index Name": "customer_pkey",
     "Relation Name": "customer",
     "Alias": "customer",
+<<<<<<< HEAD
     "Startup Cost": 0.28,
     "Total Cost": 12.29,
     "Plan Rows": 100,
     "Plan Width": 62,
+=======
+    "Startup Cost": 0.42,
+    "Total Cost": 12.57,
+    "Plan Rows": 104,
+    "Plan Width": 49,
+    "Disabled": false,
+>>>>>>> main
     "Index Cond": "((c_custkey >= 1) AND (c_custkey <= 100))"
   }
 }
