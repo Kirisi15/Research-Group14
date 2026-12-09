@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "orders",
+    "Alias": "orders",
+    "Startup Cost": 0.0,
+    "Total Cost": 174.38,
+    "Plan Rows": 1113,
+    "Plan Width": 12,
+    "Filter": "((o_orderpriority = '1-URGENT'::bpchar) AND (o_shippriority = 0))"
+  }
+}

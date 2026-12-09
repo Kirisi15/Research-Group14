@@ -1,0 +1,28 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 0.29,
+    "Total Cost": 13.54,
+    "Plan Rows": 100,
+    "Plan Width": 12,
+    "Plans": [
+      {
+        "Node Type": "Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "idx_lineitem_order",
+        "Relation Name": "lineitem",
+        "Alias": "lineitem",
+        "Startup Cost": 0.29,
+        "Total Cost": 907.93,
+        "Plan Rows": 6850,
+        "Plan Width": 12,
+        "Filter": "(l_commitdate < l_shipdate)"
+      }
+    ]
+  }
+}

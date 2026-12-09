@@ -1,0 +1,124 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 24.37,
+    "Total Cost": 24.38,
+    "Plan Rows": 5,
+    "Plan Width": 136,
+    "Sort Key": [
+      "(avg(supplier.s_acctbal)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 24.24,
+        "Total Cost": 24.31,
+        "Plan Rows": 5,
+        "Plan Width": 136,
+        "Group Key": [
+          "region.r_name"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 2.67,
+            "Total Cost": 21.74,
+            "Plan Rows": 500,
+            "Plan Width": 110,
+            "Inner Unique": true,
+            "Hash Cond": "(nation.n_regionkey = region.r_regionkey)",
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 1.56,
+                "Total Cost": 19.1,
+                "Plan Rows": 500,
+                "Plan Width": 10,
+                "Inner Unique": true,
+                "Hash Cond": "(supplier.s_nationkey = nation.n_nationkey)",
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "supplier",
+                    "Alias": "supplier",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 16.0,
+                    "Plan Rows": 500,
+                    "Plan Width": 10
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 1.25,
+                    "Total Cost": 1.25,
+                    "Plan Rows": 25,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "nation",
+                        "Alias": "nation",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 1.25,
+                        "Plan Rows": 25,
+                        "Plan Width": 8
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 1.05,
+                "Total Cost": 1.05,
+                "Plan Rows": 5,
+                "Plan Width": 108,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "region",
+                    "Alias": "region",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 1.05,
+                    "Plan Rows": 5,
+                    "Plan Width": 108
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 190.72,
+    "Total Cost": 190.73,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Plans": [
+      {
+        "Node Type": "Index Only Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "idx_orders_custkey",
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Startup Cost": 0.28,
+        "Total Cost": 176.66,
+        "Plan Rows": 5625,
+        "Plan Width": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 243.55,
+    "Total Cost": 244.37,
+    "Plan Rows": 25,
+    "Plan Width": 184,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 243.55,
+        "Total Cost": 254.38,
+        "Plan Rows": 333,
+        "Plan Width": 184,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 243.55,
+            "Total Cost": 244.39,
+            "Plan Rows": 333,
+            "Plan Width": 144,
+            "Sort Key": [
+              "((effective_cost.p_retailprice - effective_cost.weighted_cost))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Subquery Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Alias": "effective_cost",
+                "Startup Cost": 201.27,
+                "Total Cost": 229.6,
+                "Plan Rows": 333,
+                "Plan Width": 144,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Subquery",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 201.27,
+                    "Total Cost": 228.77,
+                    "Plan Rows": 333,
+                    "Plan Width": 112,
+                    "Group Key": [
+                      "part.p_partkey"
+                    ],
+                    "Filter": "(part.p_retailprice < (sum(((partsupp.ps_availqty)::numeric * partsupp.ps_supplycost)) / (NULLIF(sum(partsupp.ps_availqty), 0))::numeric))",
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Join Type": "Right",
+                        "Startup Cost": 39.5,
+                        "Total Cost": 132.88,
+                        "Plan Rows": 3908,
+                        "Plan Width": 26,
+                        "Inner Unique": true,
+                        "Hash Cond": "(partsupp.ps_partkey = part.p_partkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "partsupp",
+                            "Alias": "partsupp",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 83.08,
+                            "Plan Rows": 3908,
+                            "Plan Width": 14
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 27.0,
+                            "Total Cost": 27.0,
+                            "Plan Rows": 1000,
+                            "Plan Width": 16,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Relation Name": "part",
+                                "Alias": "part",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 27.0,
+                                "Plan Rows": 1000,
+                                "Plan Width": 16
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

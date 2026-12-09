@@ -1,0 +1,58 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 1027.92,
+    "Total Cost": 1028.17,
+    "Plan Rows": 100,
+    "Plan Width": 44,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1027.92,
+        "Total Cost": 1040.7,
+        "Plan Rows": 5112,
+        "Plan Width": 44,
+        "Sort Key": [
+          "(avg(l_quantity)) DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Hashed",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 768.64,
+            "Total Cost": 832.54,
+            "Plan Rows": 5112,
+            "Plan Width": 44,
+            "Group Key": [
+              "l_orderkey"
+            ],
+            "Planned Partitions": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "lineitem",
+                "Alias": "lineitem",
+                "Startup Cost": 0.0,
+                "Total Cost": 614.51,
+                "Plan Rows": 20551,
+                "Plan Width": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

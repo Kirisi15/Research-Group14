@@ -1,0 +1,121 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 332.35,
+    "Total Cost": 332.48,
+    "Plan Rows": 50,
+    "Plan Width": 8,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 332.35,
+        "Total Cost": 333.31,
+        "Plan Rows": 385,
+        "Plan Width": 8,
+        "Sort Key": [
+          "\"*SELECT* 1\".c_custkey"
+        ],
+        "Plans": [
+          {
+            "Node Type": "SetOp",
+            "Strategy": "Hashed",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Command": "Except",
+            "Startup Cost": 7.26,
+            "Total Cost": 319.56,
+            "Plan Rows": 385,
+            "Plan Width": 8,
+            "Plans": [
+              {
+                "Node Type": "Append",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 7.26,
+                "Total Cost": 304.54,
+                "Plan Rows": 6010,
+                "Plan Width": 8,
+                "Subplans Removed": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Subquery Scan",
+                    "Parent Relationship": "Member",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Alias": "*SELECT* 1",
+                    "Startup Cost": 7.26,
+                    "Total Cost": 57.92,
+                    "Plan Rows": 385,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Heap Scan",
+                        "Parent Relationship": "Subquery",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "customer",
+                        "Alias": "customer",
+                        "Startup Cost": 7.26,
+                        "Total Cost": 54.07,
+                        "Plan Rows": 385,
+                        "Plan Width": 4,
+                        "Recheck Cond": "(c_mktsegment = 'BUILDING'::bpchar)",
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Index Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Index Name": "idx_customer_segment",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 7.16,
+                            "Plan Rows": 385,
+                            "Plan Width": 0,
+                            "Index Cond": "(c_mktsegment = 'BUILDING'::bpchar)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Subquery Scan",
+                    "Parent Relationship": "Member",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Alias": "*SELECT* 2",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 216.56,
+                    "Plan Rows": 5625,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Subquery",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 160.31,
+                        "Plan Rows": 5625,
+                        "Plan Width": 4,
+                        "Filter": "(o_orderdate >= '1993-01-01'::date)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

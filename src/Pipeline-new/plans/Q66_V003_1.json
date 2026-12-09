@@ -1,0 +1,28 @@
+{
+  "Plan": {
+    "Node Type": "Bitmap Heap Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "supplier",
+    "Alias": "supplier",
+    "Startup Cost": 4.31,
+    "Total Cost": 15.57,
+    "Plan Rows": 21,
+    "Plan Width": 68,
+    "Recheck Cond": "(s_nationkey = 3)",
+    "Plans": [
+      {
+        "Node Type": "Bitmap Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Index Name": "idx_supplier_nation",
+        "Startup Cost": 0.0,
+        "Total Cost": 4.3,
+        "Plan Rows": 21,
+        "Plan Width": 0,
+        "Index Cond": "(s_nationkey = 3)"
+      }
+    ]
+  }
+}

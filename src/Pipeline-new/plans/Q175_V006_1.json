@@ -1,0 +1,87 @@
+{
+  "Plan": {
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 263.75,
+    "Total Cost": 316.18,
+    "Plan Rows": 1398,
+    "Plan Width": 120,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 263.75,
+        "Total Cost": 291.71,
+        "Plan Rows": 1398,
+        "Plan Width": 88,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 263.75,
+            "Total Cost": 267.25,
+            "Plan Rows": 1398,
+            "Plan Width": 56,
+            "Sort Key": [
+              "orders.o_orderpriority",
+              "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 166.25,
+                "Total Cost": 190.71,
+                "Plan Rows": 1398,
+                "Plan Width": 56,
+                "Group Key": [
+                  "orders.o_orderpriority",
+                  "date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 30.47,
+                    "Total Cost": 152.52,
+                    "Plan Rows": 1831,
+                    "Plan Width": 32,
+                    "Recheck Cond": "(o_orderdate >= '1997-01-01'::date)",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "idx_orders_date",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 30.02,
+                        "Plan Rows": 1831,
+                        "Plan Width": 0,
+                        "Index Cond": "(o_orderdate >= '1997-01-01'::date)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

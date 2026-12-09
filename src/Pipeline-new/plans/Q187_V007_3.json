@@ -1,0 +1,100 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 219.98,
+    "Total Cost": 219.99,
+    "Plan Rows": 5,
+    "Plan Width": 19,
+    "Sort Key": [
+      "(count(*)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 219.87,
+        "Total Cost": 219.92,
+        "Plan Rows": 5,
+        "Plan Width": 19,
+        "Group Key": [
+          "customer.c_mktsegment"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Right Anti",
+            "Startup Cost": 104.31,
+            "Total Cost": 214.17,
+            "Plan Rows": 1141,
+            "Plan Width": 11,
+            "Inner Unique": true,
+            "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 17.37,
+                "Total Cost": 120.68,
+                "Plan Rows": 887,
+                "Plan Width": 4,
+                "Recheck Cond": "((o_orderdate >= '1997-01-01'::date) AND (o_orderdate < '1998-01-01 00:00:00'::timestamp without time zone))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_orders_date",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 17.15,
+                    "Plan Rows": 887,
+                    "Plan Width": 0,
+                    "Index Cond": "((o_orderdate >= '1997-01-01'::date) AND (o_orderdate < '1998-01-01 00:00:00'::timestamp without time zone))"
+                  }
+                ]
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 61.97,
+                "Total Cost": 61.97,
+                "Plan Rows": 1997,
+                "Plan Width": 15,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "customer",
+                    "Alias": "customer",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 61.97,
+                    "Plan Rows": 1997,
+                    "Plan Width": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

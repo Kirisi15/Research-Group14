@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "orders",
+    "Alias": "orders",
+    "Startup Cost": 0.0,
+    "Total Cost": 174.38,
+    "Plan Rows": 3744,
+    "Plan Width": 12,
+    "Filter": "((o_orderdate >= '1995-01-01'::date) AND (o_shippriority = 0))"
+  }
+}

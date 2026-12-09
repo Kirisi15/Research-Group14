@@ -1,0 +1,46 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Hashed",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 603.49,
+    "Total Cost": 603.52,
+    "Plan Rows": 3,
+    "Plan Width": 2,
+    "Group Key": [
+      "l_returnflag"
+    ],
+    "Planned Partitions": 0,
+    "Plans": [
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "lineitem",
+        "Alias": "lineitem",
+        "Startup Cost": 90.18,
+        "Total Cost": 586.11,
+        "Plan Rows": 6954,
+        "Plan Width": 2,
+        "Recheck Cond": "(l_shipdate >= '1997-01-01'::date)",
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Index Name": "idx_lineitem_ship",
+            "Startup Cost": 0.0,
+            "Total Cost": 88.44,
+            "Plan Rows": 6954,
+            "Plan Width": 0,
+            "Index Cond": "(l_shipdate >= '1997-01-01'::date)"
+          }
+        ]
+      }
+    ]
+  }
+}

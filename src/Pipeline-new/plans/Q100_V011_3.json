@@ -1,0 +1,41 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 850.19,
+    "Total Cost": 850.31,
+    "Plan Rows": 50,
+    "Plan Width": 8,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 850.19,
+        "Total Cost": 855.9,
+        "Plan Rows": 2283,
+        "Plan Width": 8,
+        "Sort Key": [
+          "((l_receiptdate - l_commitdate)) DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "lineitem",
+            "Alias": "lineitem",
+            "Startup Cost": 0.0,
+            "Total Cost": 774.35,
+            "Plan Rows": 2283,
+            "Plan Width": 8,
+            "Filter": "((l_receiptdate > l_commitdate) AND ((l_receiptdate - l_commitdate) >= 60))"
+          }
+        ]
+      }
+    ]
+  }
+}

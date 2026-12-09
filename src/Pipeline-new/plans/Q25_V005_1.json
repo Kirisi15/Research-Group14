@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "nation",
+    "Alias": "nation",
+    "Startup Cost": 0.0,
+    "Total Cost": 1.31,
+    "Plan Rows": 8,
+    "Plan Width": 108,
+    "Filter": "(n_regionkey <= 2)"
+  }
+}

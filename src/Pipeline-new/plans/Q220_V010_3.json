@@ -1,0 +1,137 @@
+{
+  "Plan": {
+    "Node Type": "Incremental Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 382.19,
+    "Total Cost": 395.16,
+    "Plan Rows": 200,
+    "Plan Width": 91,
+    "Sort Key": [
+      "(CASE WHEN (sum(orders.o_totalprice) > '600000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)",
+      "(rank() OVER (?))"
+    ],
+    "Presorted Key": [
+      "(CASE WHEN (sum(orders.o_totalprice) > '600000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)"
+    ],
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 382.16,
+        "Total Cost": 386.16,
+        "Plan Rows": 200,
+        "Plan Width": 91,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 382.16,
+            "Total Cost": 382.66,
+            "Plan Rows": 200,
+            "Plan Width": 83,
+            "Sort Key": [
+              "(CASE WHEN (sum(orders.o_totalprice) > '600000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)",
+              "(count(*)) DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 372.02,
+                "Total Cost": 374.52,
+                "Plan Rows": 200,
+                "Plan Width": 83,
+                "Group Key": [
+                  "customer.c_mktsegment",
+                  "CASE WHEN (sum(orders.o_totalprice) > '600000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '300000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 297.13,
+                    "Total Cost": 332.08,
+                    "Plan Rows": 1997,
+                    "Plan Width": 55,
+                    "Group Key": [
+                      "customer.c_custkey"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+                        "Startup Cost": 86.93,
+                        "Total Cost": 260.2,
+                        "Plan Rows": 4925,
+                        "Plan Width": 23,
+                        "Inner Unique": true,
+                        "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 160.31,
+                            "Plan Rows": 4925,
+                            "Plan Width": 12,
+                            "Filter": "(o_orderdate >= '1993-10-01'::date)"
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 61.97,
+                            "Total Cost": 61.97,
+                            "Plan Rows": 1997,
+                            "Plan Width": 15,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Relation Name": "customer",
+                                "Alias": "customer",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 61.97,
+                                "Plan Rows": 1997,
+                                "Plan Width": 15
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

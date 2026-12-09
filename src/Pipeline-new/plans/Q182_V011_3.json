@@ -1,0 +1,129 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 771.33,
+    "Total Cost": 771.33,
+    "Plan Rows": 2,
+    "Plan Width": 55,
+    "Sort Key": [
+      "(avg(gaps.gap_days))"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 771.24,
+        "Total Cost": 771.32,
+        "Plan Rows": 2,
+        "Plan Width": 55,
+        "Group Key": [
+          "customer.c_mktsegment"
+        ],
+        "Filter": "(count(*) > 2)",
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 549.29,
+            "Total Cost": 722.24,
+            "Plan Rows": 4900,
+            "Plan Width": 15,
+            "Inner Unique": true,
+            "Hash Cond": "(gaps.o_custkey = customer.c_custkey)",
+            "Plans": [
+              {
+                "Node Type": "Subquery Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Alias": "gaps",
+                "Startup Cost": 462.36,
+                "Total Cost": 622.42,
+                "Plan Rows": 4900,
+                "Plan Width": 8,
+                "Filter": "(gaps.gap_days IS NOT NULL)",
+                "Plans": [
+                  {
+                    "Node Type": "WindowAgg",
+                    "Parent Relationship": "Subquery",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 462.36,
+                    "Total Cost": 573.17,
+                    "Plan Rows": 4925,
+                    "Plan Width": 12,
+                    "Plans": [
+                      {
+                        "Node Type": "Sort",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 462.36,
+                        "Total Cost": 474.67,
+                        "Plan Rows": 4925,
+                        "Plan Width": 8,
+                        "Sort Key": [
+                          "orders.o_custkey",
+                          "orders.o_orderdate"
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 160.31,
+                            "Plan Rows": 4925,
+                            "Plan Width": 8,
+                            "Filter": "(o_orderdate >= '1993-10-01'::date)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 61.97,
+                "Total Cost": 61.97,
+                "Plan Rows": 1997,
+                "Plan Width": 15,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "customer",
+                    "Alias": "customer",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 61.97,
+                    "Plan Rows": 1997,
+                    "Plan Width": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

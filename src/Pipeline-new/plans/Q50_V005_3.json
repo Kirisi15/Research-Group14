@@ -1,0 +1,31 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Hashed",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 66.96,
+    "Total Cost": 67.21,
+    "Plan Rows": 25,
+    "Plan Width": 4,
+    "Group Key": [
+      "c_nationkey"
+    ],
+    "Planned Partitions": 0,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "customer",
+        "Alias": "customer",
+        "Startup Cost": 0.0,
+        "Total Cost": 61.97,
+        "Plan Rows": 1997,
+        "Plan Width": 4
+      }
+    ]
+  }
+}

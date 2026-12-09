@@ -1,0 +1,75 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 348.13,
+    "Total Cost": 348.14,
+    "Plan Rows": 5,
+    "Plan Width": 56,
+    "Sort Key": [
+      "orders.o_orderpriority"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "InitPlan 1 (returns $0)",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 169.1,
+        "Total Cost": 169.11,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders_1",
+            "Startup Cost": 0.0,
+            "Total Cost": 160.31,
+            "Plan Rows": 3514,
+            "Plan Width": 8,
+            "Filter": "(o_orderdate >= '1995-04-01'::date)"
+          }
+        ]
+      },
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 178.9,
+        "Total Cost": 178.96,
+        "Plan Rows": 5,
+        "Plan Width": 56,
+        "Group Key": [
+          "orders.o_orderpriority"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.0,
+            "Total Cost": 174.38,
+            "Plan Rows": 603,
+            "Plan Width": 24,
+            "Filter": "((o_totalprice > $0) AND (o_orderstatus = 'F'::bpchar))"
+          }
+        ]
+      }
+    ]
+  }
+}

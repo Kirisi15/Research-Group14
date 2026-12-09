@@ -1,0 +1,79 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 904.66,
+    "Total Cost": 904.66,
+    "Plan Rows": 1,
+    "Plan Width": 16,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 904.66,
+        "Total Cost": 904.66,
+        "Plan Rows": 1,
+        "Plan Width": 16,
+        "Sort Key": [
+          "part.p_retailprice"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Anti",
+            "Startup Cost": 871.4,
+            "Total Cost": 904.65,
+            "Plan Rows": 1,
+            "Plan Width": 16,
+            "Inner Unique": false,
+            "Hash Cond": "(part.p_partkey = lineitem.l_partkey)",
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "part",
+                "Alias": "part",
+                "Startup Cost": 0.0,
+                "Total Cost": 27.0,
+                "Plan Rows": 1000,
+                "Plan Width": 16
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 614.51,
+                "Total Cost": 614.51,
+                "Plan Rows": 20551,
+                "Plan Width": 4,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "lineitem",
+                    "Alias": "lineitem",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 614.51,
+                    "Plan Rows": 20551,
+                    "Plan Width": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

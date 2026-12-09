@@ -1,0 +1,43 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "customer",
+    "Alias": "customer",
+    "Startup Cost": 195.89,
+    "Total Cost": 262.86,
+    "Plan Rows": 998,
+    "Plan Width": 23,
+    "Filter": "(NOT (hashed SubPlan 1))",
+    "Plans": [
+      {
+        "Node Type": "Unique",
+        "Parent Relationship": "SubPlan",
+        "Subplan Name": "SubPlan 1",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 0.28,
+        "Total Cost": 190.72,
+        "Plan Rows": 2070,
+        "Plan Width": 4,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_orders_custkey",
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.28,
+            "Total Cost": 176.66,
+            "Plan Rows": 5625,
+            "Plan Width": 4
+          }
+        ]
+      }
+    ]
+  }
+}

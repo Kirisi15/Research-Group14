@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "customer",
+    "Alias": "customer",
+    "Startup Cost": 0.0,
+    "Total Cost": 71.95,
+    "Plan Rows": 93,
+    "Plan Width": 62,
+    "Filter": "(((c_name)::text ~~ 'Customer#0000001%'::text) AND (c_acctbal > '0'::numeric))"
+  }
+}

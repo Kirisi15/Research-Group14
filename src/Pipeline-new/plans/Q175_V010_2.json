@@ -1,0 +1,73 @@
+{
+  "Plan": {
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 378.29,
+    "Total Cost": 460.15,
+    "Plan Rows": 2183,
+    "Plan Width": 120,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 378.29,
+        "Total Cost": 421.95,
+        "Plan Rows": 2183,
+        "Plan Width": 88,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 378.29,
+            "Total Cost": 383.74,
+            "Plan Rows": 2183,
+            "Plan Width": 56,
+            "Sort Key": [
+              "orders.o_orderpriority",
+              "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 219.01,
+                "Total Cost": 257.22,
+                "Plan Rows": 2183,
+                "Plan Width": 56,
+                "Group Key": [
+                  "orders.o_orderpriority",
+                  "date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 183.79,
+                    "Plan Rows": 4696,
+                    "Plan Width": 32,
+                    "Filter": "(o_orderdate >= '1994-01-01'::date)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

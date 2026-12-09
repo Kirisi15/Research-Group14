@@ -1,0 +1,89 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 321.97,
+    "Total Cost": 321.98,
+    "Plan Rows": 5,
+    "Plan Width": 56,
+    "Sort Key": [
+      "orders.o_orderpriority"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "InitPlan 1 (returns $0)",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 142.71,
+        "Total Cost": 142.72,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Heap Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders_1",
+            "Startup Cost": 28.69,
+            "Total Cost": 138.7,
+            "Plan Rows": 1601,
+            "Plan Width": 8,
+            "Recheck Cond": "(o_orderdate >= '1997-04-01'::date)",
+            "Plans": [
+              {
+                "Node Type": "Bitmap Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Index Name": "idx_orders_date",
+                "Startup Cost": 0.0,
+                "Total Cost": 28.29,
+                "Plan Rows": 1601,
+                "Plan Width": 0,
+                "Index Cond": "(o_orderdate >= '1997-04-01'::date)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 179.13,
+        "Total Cost": 179.19,
+        "Plan Rows": 5,
+        "Plan Width": 56,
+        "Group Key": [
+          "orders.o_orderpriority"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.0,
+            "Total Cost": 174.38,
+            "Plan Rows": 634,
+            "Plan Width": 24,
+            "Filter": "((o_totalprice > $0) AND (o_orderstatus = 'P'::bpchar))"
+          }
+        ]
+      }
+    ]
+  }
+}

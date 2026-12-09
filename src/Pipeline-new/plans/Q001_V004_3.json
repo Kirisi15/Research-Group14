@@ -1,80 +1,58 @@
 {
   "Plan": {
-    "Node Type": "Aggregate",
-    "Strategy": "Sorted",
-    "Partial Mode": "Finalize",
+    "Node Type": "Sort",
     "Parallel Aware": false,
     "Async Capable": false,
-    "Startup Cost": 571349.49,
-    "Total Cost": 571351.74,
+    "Startup Cost": 952.46,
+    "Total Cost": 952.47,
     "Plan Rows": 6,
     "Plan Width": 236,
-    "Disabled": false,
-    "Group Key": [
+    "Sort Key": [
       "l_returnflag",
       "l_linestatus"
     ],
     "Plans": [
       {
-        "Node Type": "Gather Merge",
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
         "Parent Relationship": "Outer",
         "Parallel Aware": false,
         "Async Capable": false,
-        "Startup Cost": 571349.49,
-        "Total Cost": 571351.12,
-        "Plan Rows": 14,
+        "Startup Cost": 952.22,
+        "Total Cost": 952.38,
+        "Plan Rows": 6,
         "Plan Width": 236,
-        "Disabled": false,
-        "Workers Planned": 2,
+        "Group Key": [
+          "l_returnflag",
+          "l_linestatus"
+        ],
+        "Planned Partitions": 0,
         "Plans": [
           {
-            "Node Type": "Sort",
+            "Node Type": "Bitmap Heap Scan",
             "Parent Relationship": "Outer",
             "Parallel Aware": false,
             "Async Capable": false,
-            "Startup Cost": 570349.47,
-            "Total Cost": 570349.48,
-            "Plan Rows": 6,
-            "Plan Width": 236,
-            "Disabled": false,
-            "Sort Key": [
-              "l_returnflag",
-              "l_linestatus"
-            ],
+            "Relation Name": "lineitem",
+            "Alias": "lineitem",
+            "Startup Cost": 117.71,
+            "Total Cost": 638.69,
+            "Plan Rows": 8958,
+            "Plan Width": 24,
+            "Recheck Cond": "(l_shipdate <= '1995-09-02 00:00:00'::timestamp without time zone)",
             "Plans": [
               {
-                "Node Type": "Aggregate",
-                "Strategy": "Hashed",
-                "Partial Mode": "Partial",
+                "Node Type": "Bitmap Index Scan",
                 "Parent Relationship": "Outer",
                 "Parallel Aware": false,
                 "Async Capable": false,
-                "Startup Cost": 570349.26,
-                "Total Cost": 570349.39,
-                "Plan Rows": 6,
-                "Plan Width": 236,
-                "Disabled": false,
-                "Group Key": [
-                  "l_returnflag",
-                  "l_linestatus"
-                ],
-                "Planned Partitions": 0,
-                "Plans": [
-                  {
-                    "Node Type": "Seq Scan",
-                    "Parent Relationship": "Outer",
-                    "Parallel Aware": true,
-                    "Async Capable": false,
-                    "Relation Name": "lineitem",
-                    "Alias": "lineitem",
-                    "Startup Cost": 0.0,
-                    "Total Cost": 431290.12,
-                    "Plan Rows": 3973118,
-                    "Plan Width": 25,
-                    "Disabled": false,
-                    "Filter": "(l_shipdate <= '1995-09-02 00:00:00'::timestamp without time zone)"
-                  }
-                ]
+                "Index Name": "idx_lineitem_ship",
+                "Startup Cost": 0.0,
+                "Total Cost": 115.47,
+                "Plan Rows": 8958,
+                "Plan Width": 0,
+                "Index Cond": "(l_shipdate <= '1995-09-02 00:00:00'::timestamp without time zone)"
               }
             ]
           }

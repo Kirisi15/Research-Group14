@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "part",
+    "Alias": "part",
+    "Startup Cost": 0.0,
+    "Total Cost": 32.0,
+    "Plan Rows": 221,
+    "Plan Width": 14,
+    "Filter": "((p_size >= 1) AND (p_size <= 10))"
+  }
+}

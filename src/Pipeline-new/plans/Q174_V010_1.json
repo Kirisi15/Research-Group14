@@ -1,0 +1,114 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 195.2,
+    "Total Cost": 199.8,
+    "Plan Rows": 184,
+    "Plan Width": 72,
+    "Group Key": [
+      "(EXTRACT(month FROM orders.o_orderdate))"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 195.2,
+        "Total Cost": 195.66,
+        "Plan Rows": 184,
+        "Plan Width": 40,
+        "Sort Key": [
+          "(EXTRACT(month FROM orders.o_orderdate))"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 80.97,
+            "Total Cost": 188.28,
+            "Plan Rows": 184,
+            "Plan Width": 40,
+            "Inner Unique": true,
+            "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 22.08,
+                "Total Cost": 126.42,
+                "Plan Rows": 956,
+                "Plan Width": 16,
+                "Recheck Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01 00:00:00'::timestamp without time zone))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_orders_date",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 21.84,
+                    "Plan Rows": 956,
+                    "Plan Width": 0,
+                    "Index Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01 00:00:00'::timestamp without time zone))"
+                  }
+                ]
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 54.07,
+                "Total Cost": 54.07,
+                "Plan Rows": 385,
+                "Plan Width": 4,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "customer",
+                    "Alias": "customer",
+                    "Startup Cost": 7.26,
+                    "Total Cost": 54.07,
+                    "Plan Rows": 385,
+                    "Plan Width": 4,
+                    "Recheck Cond": "(c_mktsegment = 'BUILDING'::bpchar)",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "idx_customer_segment",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 7.16,
+                        "Plan Rows": 385,
+                        "Plan Width": 0,
+                        "Index Cond": "(c_mktsegment = 'BUILDING'::bpchar)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

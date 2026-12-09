@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "supplier",
+    "Alias": "supplier",
+    "Startup Cost": 0.0,
+    "Total Cost": 18.5,
+    "Plan Rows": 174,
+    "Plan Width": 36,
+    "Filter": "((s_acctbal >= '5000'::numeric) AND (s_acctbal <= '9000'::numeric))"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 505.68,
+    "Total Cost": 505.75,
+    "Plan Rows": 25,
+    "Plan Width": 20,
+    "Sort Key": [
+      "(count(DISTINCT customer.c_custkey)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 137.38,
+        "Total Cost": 505.1,
+        "Plan Rows": 25,
+        "Plan Width": 20,
+        "Group Key": [
+          "supplier.s_nationkey"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Incremental Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 137.38,
+            "Total Cost": 466.33,
+            "Plan Rows": 5137,
+            "Plan Width": 12,
+            "Sort Key": [
+              "supplier.s_nationkey",
+              "supplier.s_suppkey"
+            ],
+            "Presorted Key": [
+              "supplier.s_nationkey"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Merge Join",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 126.37,
+                "Total Cost": 204.28,
+                "Plan Rows": 5137,
+                "Plan Width": 12,
+                "Inner Unique": false,
+                "Merge Cond": "(supplier.s_nationkey = customer.c_nationkey)",
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 23.59,
+                    "Total Cost": 24.02,
+                    "Plan Rows": 171,
+                    "Plan Width": 8,
+                    "Sort Key": [
+                      "supplier.s_nationkey"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "supplier",
+                        "Alias": "supplier",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 17.25,
+                        "Plan Rows": 171,
+                        "Plan Width": 8,
+                        "Filter": "(s_acctbal > '6000'::numeric)"
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 102.78,
+                    "Total Cost": 104.65,
+                    "Plan Rows": 750,
+                    "Plan Width": 8,
+                    "Sort Key": [
+                      "customer.c_nationkey"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "customer",
+                        "Alias": "customer",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 66.96,
+                        "Plan Rows": 750,
+                        "Plan Width": 8,
+                        "Filter": "(c_acctbal > '6000'::numeric)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Hashed",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 717.07,
+    "Total Cost": 717.08,
+    "Plan Rows": 1,
+    "Plan Width": 34,
+    "Group Key": [
+      "l_shipinstruct"
+    ],
+    "Planned Partitions": 0,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "lineitem",
+        "Alias": "lineitem",
+        "Startup Cost": 0.0,
+        "Total Cost": 665.89,
+        "Plan Rows": 10236,
+        "Plan Width": 26,
+        "Filter": "(l_linestatus = 'O'::bpchar)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "Plan": {
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Alias": "flagged",
+    "Startup Cost": 142.4,
+    "Total Cost": 170.11,
+    "Plan Rows": 442,
+    "Plan Width": 96,
+    "Filter": "(flagged.prev_cnt IS NOT NULL)",
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Subquery",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 142.4,
+        "Total Cost": 157.94,
+        "Plan Rows": 444,
+        "Plan Width": 72,
+        "Plans": [
+          {
+            "Node Type": "WindowAgg",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 142.4,
+            "Total Cost": 151.28,
+            "Plan Rows": 444,
+            "Plan Width": 40,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 142.4,
+                "Total Cost": 143.51,
+                "Plan Rows": 444,
+                "Plan Width": 32,
+                "Sort Key": [
+                  "orders.o_orderpriority",
+                  "(date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 116.21,
+                    "Total Cost": 122.87,
+                    "Plan Rows": 444,
+                    "Plan Width": 32,
+                    "Group Key": [
+                      "date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone)",
+                      "orders.o_orderpriority"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Heap Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 13.15,
+                        "Total Cost": 112.65,
+                        "Plan Rows": 475,
+                        "Plan Width": 24,
+                        "Recheck Cond": "((o_orderdate >= '1994-02-01'::date) AND (o_orderdate < '1994-08-01 00:00:00'::timestamp without time zone))",
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Index Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Index Name": "idx_orders_date",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 13.03,
+                            "Plan Rows": 475,
+                            "Plan Width": 0,
+                            "Index Cond": "((o_orderdate >= '1994-02-01'::date) AND (o_orderdate < '1994-08-01 00:00:00'::timestamp without time zone))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Hashed",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 69.3,
+    "Total Cost": 69.35,
+    "Plan Rows": 5,
+    "Plan Width": 11,
+    "Group Key": [
+      "c_mktsegment"
+    ],
+    "Planned Partitions": 0,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "customer",
+        "Alias": "customer",
+        "Startup Cost": 0.0,
+        "Total Cost": 66.96,
+        "Plan Rows": 936,
+        "Plan Width": 11,
+        "Filter": "(c_acctbal > '5000'::numeric)"
+      }
+    ]
+  }
+}

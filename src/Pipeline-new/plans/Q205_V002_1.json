@@ -1,0 +1,112 @@
+{
+  "Plan": {
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 536.15,
+    "Total Cost": 559.03,
+    "Plan Rows": 704,
+    "Plan Width": 116,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 536.15,
+        "Total Cost": 548.47,
+        "Plan Rows": 704,
+        "Plan Width": 84,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 536.15,
+            "Total Cost": 537.91,
+            "Plan Rows": 704,
+            "Plan Width": 52,
+            "Sort Key": [
+              "lineitem.l_shipdate"
+            ],
+            "Plans": [
+              {
+                "Node Type": "WindowAgg",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 490.53,
+                "Total Cost": 502.85,
+                "Plan Rows": 704,
+                "Plan Width": 52,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 490.53,
+                    "Total Cost": 492.29,
+                    "Plan Rows": 704,
+                    "Plan Width": 44,
+                    "Sort Key": [
+                      "(sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount)))) DESC"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 448.43,
+                        "Total Cost": 457.23,
+                        "Plan Rows": 704,
+                        "Plan Width": 44,
+                        "Group Key": [
+                          "lineitem.l_shipdate"
+                        ],
+                        "Planned Partitions": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "lineitem",
+                            "Alias": "lineitem",
+                            "Startup Cost": 16.74,
+                            "Total Cost": 438.12,
+                            "Plan Rows": 825,
+                            "Plan Width": 14,
+                            "Recheck Cond": "((l_shipdate >= '1997-05-01'::date) AND (l_shipdate < '1997-08-01 00:00:00'::timestamp without time zone))",
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Index Name": "idx_lineitem_ship",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 16.54,
+                                "Plan Rows": 825,
+                                "Plan Width": 0,
+                                "Index Cond": "((l_shipdate >= '1997-05-01'::date) AND (l_shipdate < '1997-08-01 00:00:00'::timestamp without time zone))"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

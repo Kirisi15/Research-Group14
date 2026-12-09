@@ -1,0 +1,47 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 18.98,
+    "Total Cost": 19.04,
+    "Plan Rows": 25,
+    "Plan Width": 12,
+    "Sort Key": [
+      "(count(*)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 0.15,
+        "Total Cost": 18.4,
+        "Plan Rows": 25,
+        "Plan Width": 12,
+        "Group Key": [
+          "s_nationkey"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_supplier_nation",
+            "Relation Name": "supplier",
+            "Alias": "supplier",
+            "Startup Cost": 0.15,
+            "Total Cost": 15.65,
+            "Plan Rows": 500,
+            "Plan Width": 4
+          }
+        ]
+      }
+    ]
+  }
+}

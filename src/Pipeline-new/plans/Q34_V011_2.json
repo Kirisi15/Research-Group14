@@ -1,0 +1,46 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Hashed",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 131.08,
+    "Total Cost": 131.11,
+    "Plan Rows": 3,
+    "Plan Width": 10,
+    "Group Key": [
+      "o_orderstatus"
+    ],
+    "Planned Partitions": 0,
+    "Plans": [
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Startup Cost": 22.04,
+        "Total Cost": 126.32,
+        "Plan Rows": 952,
+        "Plan Width": 2,
+        "Recheck Cond": "((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))",
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Index Name": "idx_orders_date",
+            "Startup Cost": 0.0,
+            "Total Cost": 21.8,
+            "Plan Rows": 952,
+            "Plan Width": 0,
+            "Index Cond": "((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))"
+          }
+        ]
+      }
+    ]
+  }
+}

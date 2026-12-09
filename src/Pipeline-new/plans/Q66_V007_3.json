@@ -1,0 +1,30 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 4.51,
+    "Total Cost": 4.52,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Plans": [
+      {
+        "Node Type": "Index Only Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "idx_supplier_nation",
+        "Relation Name": "supplier",
+        "Alias": "supplier",
+        "Startup Cost": 0.15,
+        "Total Cost": 4.46,
+        "Plan Rows": 18,
+        "Plan Width": 0,
+        "Index Cond": "(s_nationkey = 5)"
+      }
+    ]
+  }
+}

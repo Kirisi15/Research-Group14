@@ -1,0 +1,56 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 825.46,
+    "Total Cost": 825.59,
+    "Plan Rows": 50,
+    "Plan Width": 20,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 825.46,
+        "Total Cost": 834.17,
+        "Plan Rows": 3481,
+        "Plan Width": 20,
+        "Sort Key": [
+          "((l_receiptdate - l_commitdate)) DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Bitmap Heap Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "lineitem",
+            "Alias": "lineitem",
+            "Startup Cost": 135.48,
+            "Total Cost": 709.83,
+            "Plan Rows": 3481,
+            "Plan Width": 20,
+            "Recheck Cond": "(l_shipdate >= '1996-01-01'::date)",
+            "Filter": "(l_receiptdate > l_commitdate)",
+            "Plans": [
+              {
+                "Node Type": "Bitmap Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Index Name": "idx_lineitem_ship",
+                "Startup Cost": 0.0,
+                "Total Cost": 134.61,
+                "Plan Rows": 10443,
+                "Plan Width": 0,
+                "Index Cond": "(l_shipdate >= '1996-01-01'::date)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "customer",
+    "Alias": "customer",
+    "Startup Cost": 0.0,
+    "Total Cost": 66.96,
+    "Plan Rows": 782,
+    "Plan Width": 34,
+    "Filter": "(c_mktsegment = ANY ('{AUTOMOBILE,BUILDING}'::bpchar[]))"
+  }
+}

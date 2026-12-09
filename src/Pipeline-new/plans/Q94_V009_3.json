@@ -1,0 +1,41 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 274.13,
+    "Total Cost": 274.38,
+    "Plan Rows": 100,
+    "Plan Width": 32,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 274.13,
+        "Total Cost": 279.73,
+        "Plan Rows": 2242,
+        "Plan Width": 32,
+        "Sort Key": [
+          "o_totalprice DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.0,
+            "Total Cost": 188.44,
+            "Plan Rows": 2242,
+            "Plan Width": 32,
+            "Filter": "((o_orderdate >= '1996-01-01'::date) AND (o_orderdate <= '1998-12-31'::date) AND (o_totalprice > '100000'::numeric))"
+          }
+        ]
+      }
+    ]
+  }
+}

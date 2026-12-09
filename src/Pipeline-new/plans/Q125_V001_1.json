@@ -1,0 +1,115 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 311.05,
+    "Total Cost": 1831.33,
+    "Plan Rows": 200,
+    "Plan Width": 98,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 311.05,
+        "Total Cost": 156527.35,
+        "Plan Rows": 20551,
+        "Plan Width": 98,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 311.05,
+            "Total Cost": 156167.71,
+            "Plan Rows": 20551,
+            "Plan Width": 66,
+            "Group Key": [
+              "supplier.s_suppkey",
+              "lineitem.l_shipdate"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Incremental Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 311.05,
+                "Total Cost": 155653.93,
+                "Plan Rows": 20551,
+                "Plan Width": 44,
+                "Sort Key": [
+                  "supplier.s_suppkey",
+                  "lineitem.l_shipdate"
+                ],
+                "Presorted Key": [
+                  "supplier.s_suppkey"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.27,
+                    "Total Cost": 154836.16,
+                    "Plan Rows": 20551,
+                    "Plan Width": 44,
+                    "Inner Unique": false,
+                    "Join Filter": "(supplier.s_suppkey = lineitem.l_suppkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "supplier_pkey",
+                        "Relation Name": "supplier",
+                        "Alias": "supplier",
+                        "Startup Cost": 0.27,
+                        "Total Cost": 37.77,
+                        "Plan Rows": 500,
+                        "Plan Width": 30
+                      },
+                      {
+                        "Node Type": "Materialize",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 0.0,
+                        "Total Cost": 717.26,
+                        "Plan Rows": 20551,
+                        "Plan Width": 18,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "lineitem",
+                            "Alias": "lineitem",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 614.51,
+                            "Plan Rows": 20551,
+                            "Plan Width": 18
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

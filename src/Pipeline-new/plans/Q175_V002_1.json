@@ -1,0 +1,73 @@
+{
+  "Plan": {
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 369.19,
+    "Total Cost": 449.51,
+    "Plan Rows": 2142,
+    "Plan Width": 120,
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 369.19,
+        "Total Cost": 412.03,
+        "Plan Rows": 2142,
+        "Plan Width": 88,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 369.19,
+            "Total Cost": 374.54,
+            "Plan Rows": 2142,
+            "Plan Width": 56,
+            "Sort Key": [
+              "orders.o_orderpriority",
+              "(date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 213.2,
+                "Total Cost": 250.69,
+                "Plan Rows": 2142,
+                "Plan Width": 56,
+                "Group Key": [
+                  "orders.o_orderpriority",
+                  "date_trunc('month'::text, (orders.o_orderdate)::timestamp with time zone)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 181.47,
+                    "Plan Rows": 4231,
+                    "Plan Width": 32,
+                    "Filter": "(o_orderdate >= '1994-07-01'::date)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

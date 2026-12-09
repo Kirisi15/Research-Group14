@@ -1,0 +1,200 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 474.65,
+    "Total Cost": 475.15,
+    "Plan Rows": 200,
+    "Plan Width": 132,
+    "Sort Key": [
+      "(round(herfindahl.hhi, 6))"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "CTE part_type_supply",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 181.73,
+        "Total Cost": 230.58,
+        "Plan Rows": 3908,
+        "Plan Width": 42,
+        "Group Key": [
+          "part.p_type",
+          "partsupp.ps_suppkey"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 39.5,
+            "Total Cost": 132.88,
+            "Plan Rows": 3908,
+            "Plan Width": 20,
+            "Inner Unique": true,
+            "Hash Cond": "(partsupp.ps_partkey = part.p_partkey)",
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "partsupp",
+                "Alias": "partsupp",
+                "Startup Cost": 0.0,
+                "Total Cost": 83.08,
+                "Plan Rows": 3908,
+                "Plan Width": 18
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 27.0,
+                "Total Cost": 27.0,
+                "Plan Rows": 1000,
+                "Plan Width": 10,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "part",
+                    "Alias": "part",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 27.0,
+                    "Plan Rows": 1000,
+                    "Plan Width": 10
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Node Type": "Subquery Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Alias": "herfindahl",
+        "Startup Cost": 232.42,
+        "Total Cost": 236.42,
+        "Plan Rows": 200,
+        "Plan Width": 132,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Hashed",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "Subquery",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 232.42,
+            "Total Cost": 234.92,
+            "Plan Rows": 200,
+            "Plan Width": 100,
+            "Group Key": [
+              "pts.p_type"
+            ],
+            "Planned Partitions": 0,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 104.7,
+                "Total Cost": 193.34,
+                "Plan Rows": 3908,
+                "Plan Width": 132,
+                "Inner Unique": true,
+                "Hash Cond": "((pts.p_type)::text = (tbt.p_type)::text)",
+                "Plans": [
+                  {
+                    "Node Type": "CTE Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "CTE Name": "part_type_supply",
+                    "Alias": "pts",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 78.16,
+                    "Plan Rows": 3908,
+                    "Plan Width": 100
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 102.2,
+                    "Total Cost": 102.2,
+                    "Plan Rows": 200,
+                    "Plan Width": 100,
+                    "Plans": [
+                      {
+                        "Node Type": "Subquery Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Alias": "tbt",
+                        "Startup Cost": 97.7,
+                        "Total Cost": 102.2,
+                        "Plan Rows": 200,
+                        "Plan Width": 100,
+                        "Plans": [
+                          {
+                            "Node Type": "Aggregate",
+                            "Strategy": "Hashed",
+                            "Partial Mode": "Simple",
+                            "Parent Relationship": "Subquery",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 97.7,
+                            "Total Cost": 100.2,
+                            "Plan Rows": 200,
+                            "Plan Width": 100,
+                            "Group Key": [
+                              "part_type_supply.p_type"
+                            ],
+                            "Planned Partitions": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "CTE Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "CTE Name": "part_type_supply",
+                                "Alias": "part_type_supply",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 78.16,
+                                "Plan Rows": 3908,
+                                "Plan Width": 100
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

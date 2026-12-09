@@ -1,0 +1,26 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 0.0,
+    "Total Cost": 15.42,
+    "Plan Rows": 100,
+    "Plan Width": 16,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "lineitem",
+        "Alias": "lineitem",
+        "Startup Cost": 0.0,
+        "Total Cost": 717.26,
+        "Plan Rows": 4652,
+        "Plan Width": 16,
+        "Filter": "((l_discount >= l_tax) AND (l_shipdate >= '1995-01-01'::date))"
+      }
+    ]
+  }
+}

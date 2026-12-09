@@ -1,0 +1,151 @@
+{
+  "Plan": {
+    "Node Type": "Incremental Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 352.24,
+    "Total Cost": 365.21,
+    "Plan Rows": 200,
+    "Plan Width": 91,
+    "Sort Key": [
+      "(CASE WHEN (sum(orders.o_totalprice) > '560000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '280000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)",
+      "(rank() OVER (?))"
+    ],
+    "Presorted Key": [
+      "(CASE WHEN (sum(orders.o_totalprice) > '560000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '280000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)"
+    ],
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 352.21,
+        "Total Cost": 356.21,
+        "Plan Rows": 200,
+        "Plan Width": 91,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 352.21,
+            "Total Cost": 352.71,
+            "Plan Rows": 200,
+            "Plan Width": 83,
+            "Sort Key": [
+              "(CASE WHEN (sum(orders.o_totalprice) > '560000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '280000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END)",
+              "(count(*)) DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Simple",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 342.07,
+                "Total Cost": 344.57,
+                "Plan Rows": 200,
+                "Plan Width": 83,
+                "Group Key": [
+                  "customer.c_mktsegment",
+                  "CASE WHEN (sum(orders.o_totalprice) > '560000'::numeric) THEN 'gold'::text WHEN (sum(orders.o_totalprice) > '280000'::numeric) THEN 'silver'::text ELSE 'bronze'::text END"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 267.18,
+                    "Total Cost": 302.13,
+                    "Plan Rows": 1997,
+                    "Plan Width": 55,
+                    "Group Key": [
+                      "customer.c_custkey"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+                        "Startup Cost": 125.06,
+                        "Total Cost": 249.91,
+                        "Plan Rows": 2303,
+                        "Plan Width": 23,
+                        "Inner Unique": true,
+                        "Hash Cond": "(orders.o_custkey = customer.c_custkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "orders",
+                            "Alias": "orders",
+                            "Startup Cost": 38.13,
+                            "Total Cost": 156.92,
+                            "Plan Rows": 2303,
+                            "Plan Width": 12,
+                            "Recheck Cond": "(o_orderdate >= '1996-07-01'::date)",
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Index Name": "idx_orders_date",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 37.55,
+                                "Plan Rows": 2303,
+                                "Plan Width": 0,
+                                "Index Cond": "(o_orderdate >= '1996-07-01'::date)"
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 61.97,
+                            "Total Cost": 61.97,
+                            "Plan Rows": 1997,
+                            "Plan Width": 15,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Relation Name": "customer",
+                                "Alias": "customer",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 61.97,
+                                "Plan Rows": 1997,
+                                "Plan Width": 15
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

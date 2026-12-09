@@ -1,0 +1,40 @@
+{
+  "Plan": {
+    "Node Type": "Unique",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 1.83,
+    "Total Cost": 1.96,
+    "Plan Rows": 25,
+    "Plan Width": 4,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1.83,
+        "Total Cost": 1.89,
+        "Plan Rows": 25,
+        "Plan Width": 4,
+        "Sort Key": [
+          "n_regionkey"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "nation",
+            "Alias": "nation",
+            "Startup Cost": 0.0,
+            "Total Cost": 1.25,
+            "Plan Rows": 25,
+            "Plan Width": 4
+          }
+        ]
+      }
+    ]
+  }
+}

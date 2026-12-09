@@ -1,0 +1,14 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "supplier",
+    "Alias": "supplier",
+    "Startup Cost": 0.0,
+    "Total Cost": 17.88,
+    "Plan Rows": 59,
+    "Plan Width": 68,
+    "Filter": "(s_nationkey = ANY ('{5,10,15}'::integer[]))"
+  }
+}

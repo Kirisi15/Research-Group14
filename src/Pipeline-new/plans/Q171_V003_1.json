@@ -1,0 +1,149 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 364.86,
+    "Total Cost": 364.91,
+    "Plan Rows": 20,
+    "Plan Width": 29,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 364.86,
+        "Total Cost": 365.44,
+        "Plan Rows": 232,
+        "Plan Width": 29,
+        "Sort Key": [
+          "customer.c_acctbal DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Semi",
+            "Startup Cost": 239.5,
+            "Total Cost": 358.68,
+            "Plan Rows": 232,
+            "Plan Width": 29,
+            "Inner Unique": false,
+            "Hash Cond": "(customer.c_custkey = orders.o_custkey)",
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Right Anti",
+                "Startup Cost": 100.87,
+                "Total Cost": 212.97,
+                "Plan Rows": 498,
+                "Plan Width": 29,
+                "Inner Unique": true,
+                "Hash Cond": "(orders_1.o_custkey = customer.c_custkey)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders_1",
+                    "Startup Cost": 22.2,
+                    "Total Cost": 126.72,
+                    "Plan Rows": 968,
+                    "Plan Width": 4,
+                    "Recheck Cond": "((o_orderdate >= '1995-04-01 00:00:00'::timestamp without time zone) AND (o_orderdate < '1996-04-01 00:00:00'::timestamp without time zone))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "idx_orders_date",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 21.96,
+                        "Plan Rows": 968,
+                        "Plan Width": 0,
+                        "Index Cond": "((o_orderdate >= '1995-04-01 00:00:00'::timestamp without time zone) AND (o_orderdate < '1996-04-01 00:00:00'::timestamp without time zone))"
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 66.96,
+                    "Total Cost": 66.96,
+                    "Plan Rows": 936,
+                    "Plan Width": 29,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "customer",
+                        "Alias": "customer",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 66.96,
+                        "Plan Rows": 936,
+                        "Plan Width": 29,
+                        "Filter": "(c_acctbal > '5000'::numeric)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 126.6,
+                "Total Cost": 126.6,
+                "Plan Rows": 963,
+                "Plan Width": 4,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 22.15,
+                    "Total Cost": 126.6,
+                    "Plan Rows": 963,
+                    "Plan Width": 4,
+                    "Recheck Cond": "((o_orderdate >= '1994-04-01'::date) AND (o_orderdate < '1995-04-01 00:00:00'::timestamp without time zone))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "idx_orders_date",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 21.91,
+                        "Plan Rows": 963,
+                        "Plan Width": 0,
+                        "Index Cond": "((o_orderdate >= '1994-04-01'::date) AND (o_orderdate < '1995-04-01 00:00:00'::timestamp without time zone))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
