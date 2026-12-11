@@ -1,0 +1,13 @@
+metric,value
+count,29815.0
+mean,8741.303047392252
+median,652.868
+standard_deviation,33045.20580612512
+minimum,0.005
+maximum,1122928.499
+25th_percentile,16.521
+75th_percentile,3559.0895
+90th_percentile,15882.166800000019
+95th_percentile,37893.81149999999
+99th_percentile,178002.09314000004
+skewness,9.309313727681124

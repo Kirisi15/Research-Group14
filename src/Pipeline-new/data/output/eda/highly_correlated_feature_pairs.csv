@@ -1,0 +1,6 @@
+feature_1,feature_2,pearson_correlation,absolute_correlation
+seq_scan_count,hash_join_count,0.920601020854085,0.920601020854085
+join_count,table_count,0.8307731578308128,0.8307731578308128
+hash_join_count,total_nodes,0.8210730304510591,0.8210730304510591
+seq_scan_count,total_nodes,0.8174076547232823,0.8174076547232823
+table_count,total_nodes,0.8173594413409181,0.8173594413409181

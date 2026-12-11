@@ -1,0 +1,4 @@
+feature_group,feature_count,mean_skewness,features_with_zero_values
+semantic,10,2.146314100898678,8
+query_plan,9,3.413040570849096,7
+system_metrics,4,1.26406943024319,0
