@@ -1,0 +1,213 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 899.34,
+    "Total Cost": 899.36,
+    "Plan Rows": 7,
+    "Plan Width": 51,
+=======
+    "Startup Cost": 571747.18,
+    "Total Cost": 571747.19,
+    "Plan Rows": 7,
+    "Plan Width": 51,
+    "Disabled": false,
+>>>>>>> main
+    "Sort Key": [
+      "(count(*)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+<<<<<<< HEAD
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 899.15,
+        "Total Cost": 899.24,
+        "Plan Rows": 7,
+        "Plan Width": 51,
+        "Group Key": [
+          "lineitem.l_shipmode"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 173.9,
+            "Total Cost": 896.31,
+            "Plan Rows": 379,
+            "Plan Width": 17,
+            "Inner Unique": true,
+            "Hash Cond": "(lineitem.l_orderkey = orders.o_orderkey)",
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "lineitem",
+                "Alias": "lineitem",
+                "Startup Cost": 0.0,
+                "Total Cost": 717.26,
+                "Plan Rows": 1960,
+                "Plan Width": 21,
+                "Filter": "((l_commitdate < l_receiptdate) AND (l_shipmode = ANY ('{TRUCK,\"REG AIR\"}'::bpchar[])))"
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 160.31,
+                "Total Cost": 160.31,
+                "Plan Rows": 1087,
+                "Plan Width": 4,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 160.31,
+                    "Plan Rows": 1087,
+                    "Plan Width": 4,
+                    "Filter": "(o_orderpriority = '4-NOT SPECIFIED'::bpchar)"
+=======
+        "Strategy": "Sorted",
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 571744.84,
+        "Total Cost": 571747.08,
+        "Plan Rows": 7,
+        "Plan Width": 51,
+        "Disabled": false,
+        "Group Key": [
+          "lineitem.l_shipmode"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 571744.84,
+            "Total Cost": 571746.82,
+            "Plan Rows": 17,
+            "Plan Width": 51,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 570744.82,
+                "Total Cost": 570744.83,
+                "Plan Rows": 7,
+                "Plan Width": 51,
+                "Disabled": false,
+                "Sort Key": [
+                  "lineitem.l_shipmode"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+                    "Partial Mode": "Partial",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 570744.63,
+                    "Total Cost": 570744.72,
+                    "Plan Rows": 7,
+                    "Plan Width": 51,
+                    "Disabled": false,
+                    "Group Key": [
+                      "lineitem.l_shipmode"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+                        "Startup Cost": 108027.03,
+                        "Total Cost": 569680.7,
+                        "Plan Rows": 141858,
+                        "Plan Width": 19,
+                        "Disabled": false,
+                        "Inner Unique": true,
+                        "Hash Cond": "(lineitem.l_orderkey = orders.o_orderkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "lineitem",
+                            "Alias": "lineitem",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 450031.5,
+                            "Plan Rows": 707871,
+                            "Plan Width": 23,
+                            "Disabled": false,
+                            "Filter": "((l_commitdate < l_receiptdate) AND (l_shipmode = ANY ('{TRUCK,\"REG AIR\"}'::bpchar[])))"
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Startup Cost": 101862.05,
+                            "Total Cost": 101862.05,
+                            "Plan Rows": 375759,
+                            "Plan Width": 4,
+                            "Disabled": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": true,
+                                "Async Capable": false,
+                                "Relation Name": "orders",
+                                "Alias": "orders",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 101862.05,
+                                "Plan Rows": 375759,
+                                "Plan Width": 4,
+                                "Disabled": false,
+                                "Filter": "(o_orderpriority = '4-NOT SPECIFIED'::bpchar)"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+>>>>>>> main
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

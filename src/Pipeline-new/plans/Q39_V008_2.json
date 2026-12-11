@@ -1,0 +1,43 @@
+{
+  "Plan": {
+<<<<<<< HEAD
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "orders",
+    "Alias": "orders",
+    "Startup Cost": 0.0,
+    "Total Cost": 188.44,
+    "Plan Rows": 6,
+    "Plan Width": 16,
+    "Filter": "((o_totalprice <= '100000'::numeric) AND (EXTRACT(year FROM o_orderdate) = '1995'::numeric))"
+=======
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 1000.0,
+    "Total Cost": 112992.87,
+    "Plan Rows": 7556,
+    "Plan Width": 16,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Single Copy": false,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": true,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Startup Cost": 0.0,
+        "Total Cost": 111237.27,
+        "Plan Rows": 3148,
+        "Plan Width": 16,
+        "Disabled": false,
+        "Filter": "((o_totalprice <= '100000'::numeric) AND (EXTRACT(year FROM o_orderdate) = '1995'::numeric))"
+      }
+    ]
+>>>>>>> main
+  }
+}

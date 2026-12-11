@@ -1,0 +1,40 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 0.0,
+<<<<<<< HEAD
+    "Total Cost": 1.43,
+    "Plan Rows": 50,
+    "Plan Width": 12,
+=======
+    "Total Cost": 1.5,
+    "Plan Rows": 50,
+    "Plan Width": 12,
+    "Disabled": false,
+>>>>>>> main
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Startup Cost": 0.0,
+<<<<<<< HEAD
+        "Total Cost": 160.31,
+        "Plan Rows": 5625,
+        "Plan Width": 12,
+=======
+        "Total Cost": 134675.31,
+        "Plan Rows": 4500105,
+        "Plan Width": 12,
+        "Disabled": false,
+>>>>>>> main
+        "Filter": "(o_shippriority = 0)"
+      }
+    ]
+  }
+}

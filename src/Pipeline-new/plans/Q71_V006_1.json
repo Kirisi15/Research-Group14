@@ -1,0 +1,91 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 30.23,
+    "Total Cost": 30.24,
+    "Plan Rows": 5,
+    "Plan Width": 16,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 30.23,
+        "Total Cost": 30.34,
+        "Plan Rows": 44,
+        "Plan Width": 16,
+        "Sort Key": [
+          "p_retailprice DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "part",
+            "Alias": "part",
+            "Startup Cost": 0.0,
+            "Total Cost": 29.5,
+            "Plan Rows": 44,
+            "Plan Width": 16,
+            "Filter": "(p_brand = 'Brand#13'::bpchar)"
+=======
+    "Startup Cost": 16606.97,
+    "Total Cost": 16607.55,
+    "Plan Rows": 5,
+    "Plan Width": 43,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 16606.97,
+        "Total Cost": 19332.28,
+        "Plan Rows": 23400,
+        "Plan Width": 43,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 15606.94,
+            "Total Cost": 15631.32,
+            "Plan Rows": 9750,
+            "Plan Width": 43,
+            "Disabled": false,
+            "Sort Key": [
+              "p_retailprice DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "part",
+                "Alias": "part",
+                "Startup Cost": 0.0,
+                "Total Cost": 15445.0,
+                "Plan Rows": 9750,
+                "Plan Width": 43,
+                "Disabled": false,
+                "Filter": "(p_brand = 'Brand#13'::bpchar)"
+              }
+            ]
+>>>>>>> main
+          }
+        ]
+      }
+    ]
+  }
+}

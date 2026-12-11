@@ -1,0 +1,18 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "region",
+    "Alias": "region",
+    "Startup Cost": 0.0,
+    "Total Cost": 1.05,
+    "Plan Rows": 5,
+<<<<<<< HEAD
+    "Plan Width": 430
+=======
+    "Plan Width": 97,
+    "Disabled": false
+>>>>>>> main
+  }
+}

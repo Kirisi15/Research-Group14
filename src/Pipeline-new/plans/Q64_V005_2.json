@@ -1,0 +1,71 @@
+{
+  "Plan": {
+<<<<<<< HEAD
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 70.32,
+    "Total Cost": 70.58,
+    "Plan Rows": 101,
+    "Plan Width": 62,
+    "Sort Key": [
+      "c_name"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "customer",
+        "Alias": "customer",
+        "Startup Cost": 0.0,
+        "Total Cost": 66.96,
+        "Plan Rows": 101,
+        "Plan Width": 62,
+        "Filter": "((c_name)::text ~~ 'Customer#0000001%'::text)"
+=======
+    "Node Type": "Gather Merge",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14176.18,
+    "Total Cost": 14181.42,
+    "Plan Rows": 45,
+    "Plan Width": 49,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 13176.15,
+        "Total Cost": 13176.2,
+        "Plan Rows": 19,
+        "Plan Width": 49,
+        "Disabled": false,
+        "Sort Key": [
+          "c_name"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": true,
+            "Async Capable": false,
+            "Relation Name": "customer",
+            "Alias": "customer",
+            "Startup Cost": 0.0,
+            "Total Cost": 13175.75,
+            "Plan Rows": 19,
+            "Plan Width": 49,
+            "Disabled": false,
+            "Filter": "((c_name)::text ~~ 'Customer#0000001%'::text)"
+          }
+        ]
+>>>>>>> main
+      }
+    ]
+  }
+}

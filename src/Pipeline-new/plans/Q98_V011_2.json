@@ -1,0 +1,127 @@
+{
+  "Plan": {
+<<<<<<< HEAD
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 395.44,
+    "Total Cost": 400.62,
+    "Plan Rows": 2074,
+    "Plan Width": 104,
+    "Sort Key": [
+=======
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 126618.02,
+    "Total Cost": 127404.78,
+    "Plan Rows": 2406,
+    "Plan Width": 104,
+    "Disabled": false,
+    "Group Key": [
+>>>>>>> main
+      "(EXTRACT(year FROM o_orderdate))",
+      "(EXTRACT(month FROM o_orderdate))"
+    ],
+    "Plans": [
+      {
+<<<<<<< HEAD
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 244.88,
+        "Total Cost": 281.18,
+        "Plan Rows": 2074,
+        "Plan Width": 104,
+        "Group Key": [
+          "EXTRACT(year FROM o_orderdate)",
+          "EXTRACT(month FROM o_orderdate)"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.0,
+            "Total Cost": 207.25,
+            "Plan Rows": 3763,
+            "Plan Width": 72,
+            "Filter": "((o_orderdate >= '1993-01-01'::date) AND (o_orderdate <= '1997-12-31'::date) AND (o_totalprice > '100000'::numeric))"
+=======
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 126618.02,
+        "Total Cost": 127290.5,
+        "Plan Rows": 5774,
+        "Plan Width": 104,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 125618.0,
+            "Total Cost": 125624.01,
+            "Plan Rows": 2406,
+            "Plan Width": 104,
+            "Disabled": false,
+            "Sort Key": [
+              "(EXTRACT(year FROM o_orderdate))",
+              "(EXTRACT(month FROM o_orderdate))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 125440.77,
+                "Total Cost": 125482.87,
+                "Plan Rows": 2406,
+                "Plan Width": 104,
+                "Disabled": false,
+                "Group Key": [
+                  "EXTRACT(year FROM o_orderdate)",
+                  "EXTRACT(month FROM o_orderdate)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "orders",
+                    "Alias": "orders",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 115971.77,
+                    "Plan Rows": 946900,
+                    "Plan Width": 72,
+                    "Disabled": false,
+                    "Filter": "((o_orderdate >= '1993-01-01'::date) AND (o_orderdate <= '1997-12-31'::date) AND (o_totalprice > '100000'::numeric))"
+                  }
+                ]
+              }
+            ]
+>>>>>>> main
+          }
+        ]
+      }
+    ]
+  }
+}

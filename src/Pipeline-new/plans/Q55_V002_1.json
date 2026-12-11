@@ -1,0 +1,43 @@
+{
+  "Plan": {
+    "Node Type": "Bitmap Heap Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "customer",
+    "Alias": "customer",
+<<<<<<< HEAD
+    "Startup Cost": 7.26,
+    "Total Cost": 54.07,
+    "Plan Rows": 385,
+    "Plan Width": 34,
+=======
+    "Startup Cost": 1001.71,
+    "Total Cost": 12971.27,
+    "Plan Rows": 91005,
+    "Plan Width": 34,
+    "Disabled": false,
+>>>>>>> main
+    "Recheck Cond": "(c_mktsegment = 'BUILDING'::bpchar)",
+    "Plans": [
+      {
+        "Node Type": "Bitmap Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Index Name": "idx_customer_segment",
+        "Startup Cost": 0.0,
+<<<<<<< HEAD
+        "Total Cost": 7.16,
+        "Plan Rows": 385,
+        "Plan Width": 0,
+=======
+        "Total Cost": 978.96,
+        "Plan Rows": 91005,
+        "Plan Width": 0,
+        "Disabled": false,
+>>>>>>> main
+        "Index Cond": "(c_mktsegment = 'BUILDING'::bpchar)"
+      }
+    ]
+  }
+}

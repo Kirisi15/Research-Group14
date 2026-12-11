@@ -1,0 +1,43 @@
+{
+  "Plan": {
+    "Node Type": "Bitmap Heap Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "customer",
+    "Alias": "customer",
+<<<<<<< HEAD
+    "Startup Cost": 7.35,
+    "Total Cost": 54.3,
+    "Plan Rows": 396,
+    "Plan Width": 40,
+=======
+    "Startup Cost": 977.67,
+    "Total Cost": 12921.36,
+    "Plan Rows": 88935,
+    "Plan Width": 40,
+    "Disabled": false,
+>>>>>>> main
+    "Recheck Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)",
+    "Plans": [
+      {
+        "Node Type": "Bitmap Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Index Name": "idx_customer_segment",
+        "Startup Cost": 0.0,
+<<<<<<< HEAD
+        "Total Cost": 7.25,
+        "Plan Rows": 396,
+        "Plan Width": 0,
+=======
+        "Total Cost": 955.43,
+        "Plan Rows": 88935,
+        "Plan Width": 0,
+        "Disabled": false,
+>>>>>>> main
+        "Index Cond": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 104.94,
+    "Total Cost": 104.98,
+    "Plan Rows": 15,
+    "Plan Width": 29,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 104.94,
+        "Total Cost": 105.08,
+        "Plan Rows": 56,
+        "Plan Width": 29,
+        "Sort Key": [
+          "customer.c_acctbal DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Semi",
+            "Startup Cost": 1.61,
+            "Total Cost": 103.56,
+            "Plan Rows": 56,
+            "Plan Width": 29,
+            "Inner Unique": false,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 1.32,
+                "Total Cost": 72.56,
+                "Plan Rows": 56,
+                "Plan Width": 29,
+                "Inner Unique": true,
+                "Hash Cond": "(customer.c_nationkey = nation.n_nationkey)",
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "customer",
+                    "Alias": "customer",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 66.96,
+                    "Plan Rows": 1390,
+                    "Plan Width": 33,
+                    "Filter": "(c_acctbal > '2500'::numeric)"
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 1.31,
+                    "Total Cost": 1.31,
+                    "Plan Rows": 1,
+                    "Plan Width": 4,
+=======
+    "Startup Cost": 14888.54,
+    "Total Cost": 14911.31,
+    "Plan Rows": 15,
+    "Plan Width": 29,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Nested Loop",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Semi",
+        "Startup Cost": 14888.54,
+        "Total Cost": 25853.49,
+        "Plan Rows": 7222,
+        "Plan Width": 29,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 14888.1,
+            "Total Cost": 16324.25,
+            "Plan Rows": 12331,
+            "Plan Width": 29,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13888.08,
+                "Total Cost": 13900.93,
+                "Plan Rows": 5138,
+                "Plan Width": 29,
+                "Disabled": false,
+                "Sort Key": [
+                  "customer.c_acctbal DESC"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 1.32,
+                    "Total Cost": 13571.4,
+                    "Plan Rows": 5138,
+                    "Plan Width": 29,
+                    "Disabled": false,
+                    "Inner Unique": true,
+                    "Hash Cond": "(customer.c_nationkey = nation.n_nationkey)",
+>>>>>>> main
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+<<<<<<< HEAD
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "nation",
+                        "Alias": "nation",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 1.31,
+                        "Plan Rows": 1,
+                        "Plan Width": 4,
+                        "Filter": "(n_name = 'KENYA'::bpchar)"
+=======
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "customer",
+                        "Alias": "customer",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 13175.75,
+                        "Plan Rows": 128444,
+                        "Plan Width": 33,
+                        "Disabled": false,
+                        "Filter": "(c_acctbal > '2500'::numeric)"
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 1.31,
+                        "Total Cost": 1.31,
+                        "Plan Rows": 1,
+                        "Plan Width": 4,
+                        "Disabled": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "nation",
+                            "Alias": "nation",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 1.31,
+                            "Plan Rows": 1,
+                            "Plan Width": 4,
+                            "Disabled": false,
+                            "Filter": "(n_name = 'KENYA'::bpchar)"
+                          }
+                        ]
+>>>>>>> main
+                      }
+                    ]
+                  }
+                ]
+<<<<<<< HEAD
+              },
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_orders_custkey",
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 0.28,
+                "Total Cost": 0.64,
+                "Plan Rows": 2,
+                "Plan Width": 4,
+                "Index Cond": "(o_custkey = customer.c_custkey)",
+                "Filter": "(o_totalprice > '180000'::numeric)"
+              }
+            ]
+=======
+              }
+            ]
+          },
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_orders_custkey",
+            "Relation Name": "orders",
+            "Alias": "orders",
+            "Startup Cost": 0.43,
+            "Total Cost": 1.86,
+            "Plan Rows": 6,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(o_custkey = customer.c_custkey)",
+            "Filter": "(o_totalprice > '180000'::numeric)"
+>>>>>>> main
+          }
+        ]
+      }
+    ]
+  }
+}

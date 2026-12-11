@@ -1,0 +1,137 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 1027.92,
+    "Total Cost": 1028.17,
+    "Plan Rows": 100,
+    "Plan Width": 44,
+=======
+    "Startup Cost": 820186.74,
+    "Total Cost": 820186.99,
+    "Plan Rows": 100,
+    "Plan Width": 44,
+    "Disabled": false,
+>>>>>>> main
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+<<<<<<< HEAD
+        "Startup Cost": 1027.92,
+        "Total Cost": 1040.7,
+        "Plan Rows": 5112,
+        "Plan Width": 44,
+=======
+        "Startup Cost": 820186.74,
+        "Total Cost": 821187.55,
+        "Plan Rows": 400324,
+        "Plan Width": 44,
+        "Disabled": false,
+>>>>>>> main
+        "Sort Key": [
+          "(avg(l_quantity)) DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+<<<<<<< HEAD
+            "Strategy": "Hashed",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 768.64,
+            "Total Cost": 832.54,
+            "Plan Rows": 5112,
+            "Plan Width": 44,
+            "Group Key": [
+              "l_orderkey"
+            ],
+            "Planned Partitions": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "lineitem",
+                "Alias": "lineitem",
+                "Startup Cost": 0.0,
+                "Total Cost": 614.51,
+                "Plan Rows": 20551,
+                "Plan Width": 10
+=======
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 1000.46,
+            "Total Cost": 804886.64,
+            "Plan Rows": 400324,
+            "Plan Width": 44,
+            "Disabled": false,
+            "Group Key": [
+              "l_orderkey"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 1000.46,
+                "Total Cost": 790274.81,
+                "Plan Rows": 960778,
+                "Plan Width": 44,
+                "Disabled": false,
+                "Workers Planned": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Sorted",
+                    "Partial Mode": "Partial",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 0.44,
+                    "Total Cost": 678377.17,
+                    "Plan Rows": 400324,
+                    "Plan Width": 44,
+                    "Disabled": false,
+                    "Group Key": [
+                      "l_orderkey"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "idx_lineitem_order",
+                        "Relation Name": "lineitem",
+                        "Alias": "lineitem",
+                        "Startup Cost": 0.44,
+                        "Total Cost": 617133.37,
+                        "Plan Rows": 7498633,
+                        "Plan Width": 9,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+>>>>>>> main
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

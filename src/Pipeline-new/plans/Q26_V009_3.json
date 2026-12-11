@@ -1,0 +1,87 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+<<<<<<< HEAD
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 77.79,
+    "Total Cost": 77.8,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Plans": [
+      {
+        "Node Type": "Index Only Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "idx_orders_date",
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Startup Cost": 0.28,
+        "Total Cost": 75.4,
+        "Plan Rows": 956,
+        "Plan Width": 0,
+        "Index Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01'::date))"
+=======
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14576.74,
+    "Total Cost": 14576.75,
+    "Plan Rows": 1,
+    "Plan Width": 8,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 14576.52,
+        "Total Cost": 14576.73,
+        "Plan Rows": 2,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Single Copy": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Partial",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13576.52,
+            "Total Cost": 13576.53,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_orders_date",
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 0.43,
+                "Total Cost": 12863.64,
+                "Plan Rows": 285153,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Index Cond": "((o_orderdate >= '1995-01-01'::date) AND (o_orderdate < '1996-01-01'::date))"
+              }
+            ]
+          }
+        ]
+>>>>>>> main
+      }
+    ]
+  }
+}

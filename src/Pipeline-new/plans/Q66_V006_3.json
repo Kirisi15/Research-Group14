@@ -1,0 +1,42 @@
+{
+  "Plan": {
+<<<<<<< HEAD
+    "Node Type": "Seq Scan",
+=======
+    "Node Type": "Bitmap Heap Scan",
+>>>>>>> main
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "supplier",
+    "Alias": "supplier",
+<<<<<<< HEAD
+    "Startup Cost": 0.0,
+    "Total Cost": 17.88,
+    "Plan Rows": 59,
+    "Plan Width": 68,
+    "Filter": "(s_nationkey = ANY ('{5,10,15}'::integer[]))"
+=======
+    "Startup Cost": 52.09,
+    "Total Cost": 767.39,
+    "Plan Rows": 3513,
+    "Plan Width": 55,
+    "Disabled": false,
+    "Recheck Cond": "(s_nationkey = ANY ('{5,10,15}'::integer[]))",
+    "Plans": [
+      {
+        "Node Type": "Bitmap Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Index Name": "idx_supplier_nation",
+        "Startup Cost": 0.0,
+        "Total Cost": 51.21,
+        "Plan Rows": 3513,
+        "Plan Width": 0,
+        "Disabled": false,
+        "Index Cond": "(s_nationkey = ANY ('{5,10,15}'::integer[]))"
+      }
+    ]
+>>>>>>> main
+  }
+}

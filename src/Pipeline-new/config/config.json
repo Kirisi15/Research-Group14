@@ -1,6 +1,11 @@
 {
-  "database":{"host":"localhost","port":5432,"dbname":"tpch","user":"postgres","password":"Arivu1123"},
+  "database":{"host":"localhost","port":5432,"dbname":"tpch","user":"postgres","password":"Karunya1219"},
   "runs_per_query":3,
+<<<<<<< HEAD
   "sleep_between_runs":5,
+  "collected_by":"Nirojan"
+=======
+  "sleep_between_runs":3,
   "collected_by":"Kirisgan"
+>>>>>>> main
 }

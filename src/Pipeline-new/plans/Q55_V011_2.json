@@ -1,0 +1,40 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 0.0,
+<<<<<<< HEAD
+    "Total Cost": 8.45,
+    "Plan Rows": 50,
+    "Plan Width": 34,
+=======
+    "Total Cost": 9.25,
+    "Plan Rows": 50,
+    "Plan Width": 34,
+    "Disabled": false,
+>>>>>>> main
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "customer",
+        "Alias": "customer",
+        "Startup Cost": 0.0,
+<<<<<<< HEAD
+        "Total Cost": 66.96,
+        "Plan Rows": 396,
+        "Plan Width": 34,
+=======
+        "Total Cost": 16457.0,
+        "Plan Rows": 88935,
+        "Plan Width": 34,
+        "Disabled": false,
+>>>>>>> main
+        "Filter": "(c_mktsegment = 'AUTOMOBILE'::bpchar)"
+      }
+    ]
+  }
+}

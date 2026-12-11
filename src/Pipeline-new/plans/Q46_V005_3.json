@@ -1,0 +1,44 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 18.45,
+    "Total Cost": 18.56,
+    "Plan Rows": 44,
+    "Plan Width": 36,
+=======
+    "Startup Cost": 1199.8,
+    "Total Cost": 1206.71,
+    "Plan Rows": 2761,
+    "Plan Width": 36,
+    "Disabled": false,
+>>>>>>> main
+    "Sort Key": [
+      "s_acctbal DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "supplier",
+        "Alias": "supplier",
+        "Startup Cost": 0.0,
+<<<<<<< HEAD
+        "Total Cost": 17.25,
+        "Plan Rows": 44,
+        "Plan Width": 36,
+=======
+        "Total Cost": 1042.0,
+        "Plan Rows": 2761,
+        "Plan Width": 36,
+        "Disabled": false,
+>>>>>>> main
+        "Filter": "(s_acctbal > '9000'::numeric)"
+      }
+    ]
+  }
+}

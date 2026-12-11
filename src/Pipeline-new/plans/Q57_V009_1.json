@@ -1,0 +1,71 @@
+{
+  "Plan": {
+<<<<<<< HEAD
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 39.42,
+    "Total Cost": 39.9,
+    "Plan Rows": 195,
+    "Plan Width": 20,
+    "Sort Key": [
+      "p_retailprice DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "part",
+        "Alias": "part",
+        "Startup Cost": 0.0,
+        "Total Cost": 32.0,
+        "Plan Rows": 195,
+        "Plan Width": 20,
+        "Filter": "((p_size >= 10) AND (p_size <= 20))"
+=======
+    "Node Type": "Gather Merge",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 21392.58,
+    "Total Cost": 36740.42,
+    "Plan Rows": 131779,
+    "Plan Width": 47,
+    "Disabled": false,
+    "Workers Planned": 2,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 20392.56,
+        "Total Cost": 20529.83,
+        "Plan Rows": 54908,
+        "Plan Width": 47,
+        "Disabled": false,
+        "Sort Key": [
+          "p_retailprice DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": true,
+            "Async Capable": false,
+            "Relation Name": "part",
+            "Alias": "part",
+            "Startup Cost": 0.0,
+            "Total Cost": 16070.0,
+            "Plan Rows": 54908,
+            "Plan Width": 47,
+            "Disabled": false,
+            "Filter": "((p_size >= 10) AND (p_size <= 20))"
+          }
+        ]
+>>>>>>> main
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "Plan": {
+<<<<<<< HEAD
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 871.19,
+    "Total Cost": 876.91,
+    "Plan Rows": 2285,
+    "Plan Width": 72,
+    "Sort Key": [
+=======
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 318526.37,
+    "Total Cost": 319309.5,
+    "Plan Rows": 2506,
+    "Plan Width": 72,
+    "Disabled": false,
+    "Group Key": [
+>>>>>>> main
+      "(EXTRACT(year FROM l_shipdate))",
+      "(EXTRACT(quarter FROM l_shipdate))"
+    ],
+    "Plans": [
+      {
+<<<<<<< HEAD
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 709.44,
+        "Total Cost": 743.71,
+        "Plan Rows": 2285,
+        "Plan Width": 72,
+        "Group Key": [
+          "EXTRACT(year FROM l_shipdate)",
+          "EXTRACT(quarter FROM l_shipdate)"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_lineitem_ship",
+            "Relation Name": "lineitem",
+            "Alias": "lineitem",
+            "Startup Cost": 0.29,
+            "Total Cost": 555.31,
+            "Plan Rows": 20551,
+            "Plan Width": 64
+=======
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 318526.37,
+        "Total Cost": 319226.8,
+        "Plan Rows": 6014,
+        "Plan Width": 72,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 317526.35,
+            "Total Cost": 317532.62,
+            "Plan Rows": 2506,
+            "Plan Width": 72,
+            "Disabled": false,
+            "Sort Key": [
+              "(EXTRACT(year FROM l_shipdate))",
+              "(EXTRACT(quarter FROM l_shipdate))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 317347.28,
+                "Total Cost": 317384.87,
+                "Plan Rows": 2506,
+                "Plan Width": 72,
+                "Disabled": false,
+                "Group Key": [
+                  "EXTRACT(year FROM l_shipdate)",
+                  "EXTRACT(quarter FROM l_shipdate)"
+                ],
+                "Planned Partitions": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Only Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "idx_lineitem_ship",
+                    "Relation Name": "lineitem",
+                    "Alias": "lineitem",
+                    "Startup Cost": 0.44,
+                    "Total Cost": 261107.53,
+                    "Plan Rows": 7498633,
+                    "Plan Width": 64,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+>>>>>>> main
+          }
+        ]
+      }
+    ]
+  }
+}

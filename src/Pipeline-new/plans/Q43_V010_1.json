@@ -1,0 +1,89 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 110.97,
+    "Total Cost": 111.0,
+    "Plan Rows": 15,
+    "Plan Width": 33,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 110.97,
+        "Total Cost": 115.96,
+        "Plan Rows": 1997,
+        "Plan Width": 33,
+        "Sort Key": [
+          "c_acctbal DESC"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "customer",
+            "Alias": "customer",
+            "Startup Cost": 0.0,
+            "Total Cost": 61.97,
+            "Plan Rows": 1997,
+            "Plan Width": 33
+=======
+    "Startup Cost": 18307.23,
+    "Total Cost": 18308.98,
+    "Plan Rows": 15,
+    "Plan Width": 33,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 18307.23,
+        "Total Cost": 70717.15,
+        "Plan Rows": 450000,
+        "Plan Width": 33,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 17307.21,
+            "Total Cost": 17775.96,
+            "Plan Rows": 187500,
+            "Plan Width": 33,
+            "Disabled": false,
+            "Sort Key": [
+              "c_acctbal DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": true,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 0.0,
+                "Total Cost": 12707.0,
+                "Plan Rows": 187500,
+                "Plan Width": 33,
+                "Disabled": false
+              }
+            ]
+>>>>>>> main
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 1115.02,
+    "Total Cost": 1115.1,
+    "Plan Rows": 33,
+    "Plan Width": 77,
+=======
+    "Startup Cost": 761671.16,
+    "Total Cost": 761671.26,
+    "Plan Rows": 42,
+    "Plan Width": 77,
+    "Disabled": false,
+>>>>>>> main
+    "Sort Key": [
+      "(avg(partsupp.ps_supplycost)) DESC"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+<<<<<<< HEAD
+        "Partial Mode": "Simple",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "InitPlan 1 (returns $0)",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 30.01,
+        "Total Cost": 30.02,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "part",
+            "Alias": "part_1",
+            "Startup Cost": 0.0,
+            "Total Cost": 29.5,
+            "Plan Rows": 202,
+            "Plan Width": 6,
+            "Filter": "(p_mfgr = 'Manufacturer#3'::bpchar)"
+=======
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "InitPlan",
+        "Subplan Name": "InitPlan 1",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 16571.22,
+        "Total Cost": 16571.23,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Gather",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 16571.0,
+            "Total Cost": 16571.21,
+            "Plan Rows": 2,
+            "Plan Width": 32,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Single Copy": false,
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Plain",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 15571.0,
+                "Total Cost": 15571.01,
+                "Plan Rows": 1,
+                "Plan Width": 32,
+                "Disabled": false,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "part",
+                    "Alias": "part_1",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 15445.0,
+                    "Plan Rows": 50400,
+                    "Plan Width": 6,
+                    "Disabled": false,
+                    "Filter": "(p_mfgr = 'Manufacturer#3'::bpchar)"
+                  }
+                ]
+              }
+            ]
+>>>>>>> main
+          }
+        ]
+      },
+      {
+        "Node Type": "Aggregate",
+<<<<<<< HEAD
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1082.7,
+        "Total Cost": 1084.17,
+        "Plan Rows": 33,
+        "Plan Width": 77,
+=======
+        "Strategy": "Sorted",
+        "Partial Mode": "Finalize",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 745058.23,
+        "Total Cost": 745098.79,
+        "Plan Rows": 42,
+        "Plan Width": 77,
+        "Disabled": false,
+>>>>>>> main
+        "Group Key": [
+          "part.p_brand",
+          "part.p_mfgr"
+        ],
+        "Filter": "(count(*) > 2)",
+<<<<<<< HEAD
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 960.53,
+            "Total Cost": 1072.03,
+            "Plan Rows": 1067,
+            "Plan Width": 43,
+            "Inner Unique": true,
+            "Hash Cond": "(part.p_partkey = lineitem.l_partkey)",
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 56.04,
+                "Total Cost": 152.87,
+                "Plan Rows": 1067,
+                "Plan Width": 51,
+                "Inner Unique": true,
+                "Hash Cond": "(partsupp.ps_suppkey = supplier.s_suppkey)",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 33.66,
+                    "Total Cost": 127.05,
+                    "Plan Rows": 1301,
+                    "Plan Width": 55,
+                    "Inner Unique": true,
+                    "Hash Cond": "(partsupp.ps_partkey = part.p_partkey)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "partsupp",
+                        "Alias": "partsupp",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 83.08,
+                        "Plan Rows": 3908,
+                        "Plan Width": 14
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 29.5,
+                        "Total Cost": 29.5,
+                        "Plan Rows": 333,
+                        "Plan Width": 41,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "part",
+                            "Alias": "part",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 29.5,
+                            "Plan Rows": 333,
+                            "Plan Width": 41,
+                            "Filter": "(p_retailprice > $0)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 17.25,
+                    "Total Cost": 17.25,
+                    "Plan Rows": 410,
+                    "Plan Width": 4,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "supplier",
+                        "Alias": "supplier",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 17.25,
+                        "Plan Rows": 410,
+                        "Plan Width": 4,
+                        "Filter": "(s_acctbal > '1000'::numeric)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Hash",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 891.99,
+                "Total Cost": 891.99,
+                "Plan Rows": 1000,
+                "Plan Width": 4,
+=======
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 745058.23,
+            "Total Cost": 745093.17,
+            "Plan Rows": 300,
+            "Plan Width": 77,
+            "Disabled": false,
+            "Workers Planned": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 744058.2,
+                "Total Cost": 744058.51,
+                "Plan Rows": 125,
+                "Plan Width": 77,
+                "Disabled": false,
+                "Sort Key": [
+                  "part.p_brand",
+                  "part.p_mfgr"
+                ],
+>>>>>>> main
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+<<<<<<< HEAD
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 881.99,
+                    "Total Cost": 891.99,
+                    "Plan Rows": 1000,
+                    "Plan Width": 4,
+                    "Group Key": [
+                      "lineitem.l_partkey"
+=======
+                    "Partial Mode": "Partial",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 744052.29,
+                    "Total Cost": 744053.85,
+                    "Plan Rows": 125,
+                    "Plan Width": 77,
+                    "Disabled": false,
+                    "Group Key": [
+                      "part.p_brand",
+                      "part.p_mfgr"
+>>>>>>> main
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Join Type": "Inner",
+<<<<<<< HEAD
+                        "Startup Cost": 196.97,
+                        "Total Cost": 865.48,
+                        "Plan Rows": 6606,
+                        "Plan Width": 4,
+                        "Inner Unique": true,
+                        "Hash Cond": "(lineitem.l_orderkey = orders.o_orderkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Relation Name": "lineitem",
+                            "Alias": "lineitem",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 614.51,
+                            "Plan Rows": 20551,
+                            "Plan Width": 8
+=======
+                        "Startup Cost": 672978.55,
+                        "Total Cost": 741447.14,
+                        "Plan Rows": 260515,
+                        "Plan Width": 43,
+                        "Disabled": false,
+                        "Inner Unique": true,
+                        "Hash Cond": "(partsupp.ps_suppkey = supplier.s_suppkey)",
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Join Type": "Inner",
+                            "Startup Cost": 671629.43,
+                            "Total Cost": 739262.9,
+                            "Plan Rows": 318090,
+                            "Plan Width": 47,
+                            "Disabled": false,
+                            "Inner Unique": false,
+                            "Hash Cond": "(partsupp.ps_partkey = part.p_partkey)",
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": true,
+                                "Async Capable": false,
+                                "Relation Name": "partsupp",
+                                "Alias": "partsupp",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 62558.62,
+                                "Plan Rows": 999862,
+                                "Plan Width": 14,
+                                "Disabled": false
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Parent Relationship": "Inner",
+                                "Parallel Aware": true,
+                                "Async Capable": false,
+                                "Startup Cost": 670635.27,
+                                "Total Cost": 670635.27,
+                                "Plan Rows": 79533,
+                                "Plan Width": 45,
+                                "Disabled": false,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Hash Join",
+                                    "Parent Relationship": "Outer",
+                                    "Parallel Aware": true,
+                                    "Async Capable": false,
+                                    "Join Type": "Right Semi",
+                                    "Startup Cost": 135752.81,
+                                    "Total Cost": 670635.27,
+                                    "Plan Rows": 79533,
+                                    "Plan Width": 45,
+                                    "Disabled": false,
+                                    "Inner Unique": true,
+                                    "Hash Cond": "(lineitem.l_partkey = part.p_partkey)",
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Hash Join",
+                                        "Parent Relationship": "Outer",
+                                        "Parallel Aware": true,
+                                        "Async Capable": false,
+                                        "Join Type": "Inner",
+                                        "Startup Cost": 119266.14,
+                                        "Total Cost": 613100.41,
+                                        "Plan Rows": 3099680,
+                                        "Plan Width": 4,
+                                        "Disabled": false,
+                                        "Inner Unique": true,
+                                        "Hash Cond": "(lineitem.l_orderkey = orders.o_orderkey)",
+                                        "Plans": [
+                                          {
+                                            "Node Type": "Seq Scan",
+                                            "Parent Relationship": "Outer",
+                                            "Parallel Aware": true,
+                                            "Async Capable": false,
+                                            "Relation Name": "lineitem",
+                                            "Alias": "lineitem",
+                                            "Startup Cost": 0.0,
+                                            "Total Cost": 412538.33,
+                                            "Plan Rows": 7498633,
+                                            "Plan Width": 8,
+                                            "Disabled": false
+                                          },
+                                          {
+                                            "Node Type": "Hash",
+                                            "Parent Relationship": "Inner",
+                                            "Parallel Aware": true,
+                                            "Async Capable": false,
+                                            "Startup Cost": 106549.66,
+                                            "Total Cost": 106549.66,
+                                            "Plan Rows": 775079,
+                                            "Plan Width": 4,
+                                            "Disabled": false,
+                                            "Plans": [
+                                              {
+                                                "Node Type": "Seq Scan",
+                                                "Parent Relationship": "Outer",
+                                                "Parallel Aware": true,
+                                                "Async Capable": false,
+                                                "Relation Name": "orders",
+                                                "Alias": "orders",
+                                                "Startup Cost": 0.0,
+                                                "Total Cost": 106549.66,
+                                                "Plan Rows": 775079,
+                                                "Plan Width": 4,
+                                                "Disabled": false,
+                                                "Filter": "((o_orderdate >= '1993-01-01'::date) AND (o_orderstatus = 'F'::bpchar))"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "Node Type": "Hash",
+                                        "Parent Relationship": "Inner",
+                                        "Parallel Aware": true,
+                                        "Async Capable": false,
+                                        "Startup Cost": 15445.0,
+                                        "Total Cost": 15445.0,
+                                        "Plan Rows": 83333,
+                                        "Plan Width": 41,
+                                        "Disabled": false,
+                                        "Plans": [
+                                          {
+                                            "Node Type": "Seq Scan",
+                                            "Parent Relationship": "Outer",
+                                            "Parallel Aware": true,
+                                            "Async Capable": false,
+                                            "Relation Name": "part",
+                                            "Alias": "part",
+                                            "Startup Cost": 0.0,
+                                            "Total Cost": 15445.0,
+                                            "Plan Rows": 83333,
+                                            "Plan Width": 41,
+                                            "Disabled": false,
+                                            "Filter": "(p_retailprice > (InitPlan 1).col1)"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+>>>>>>> main
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+<<<<<<< HEAD
+                            "Startup Cost": 174.38,
+                            "Total Cost": 174.38,
+                            "Plan Rows": 1808,
+                            "Plan Width": 4,
+=======
+                            "Startup Cost": 1042.0,
+                            "Total Cost": 1042.0,
+                            "Plan Rows": 24570,
+                            "Plan Width": 4,
+                            "Disabled": false,
+>>>>>>> main
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+<<<<<<< HEAD
+                                "Relation Name": "orders",
+                                "Alias": "orders",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 174.38,
+                                "Plan Rows": 1808,
+                                "Plan Width": 4,
+                                "Filter": "((o_orderdate >= '1993-01-01'::date) AND (o_orderstatus = 'F'::bpchar))"
+=======
+                                "Relation Name": "supplier",
+                                "Alias": "supplier",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 1042.0,
+                                "Plan Rows": 24570,
+                                "Plan Width": 4,
+                                "Disabled": false,
+                                "Filter": "(s_acctbal > '1000'::numeric)"
+>>>>>>> main
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 0.28,
+    "Total Cost": 6.84,
+    "Plan Rows": 50,
+    "Plan Width": 32,
+=======
+    "Startup Cost": 0.43,
+    "Total Cost": 8.03,
+    "Plan Rows": 50,
+    "Plan Width": 32,
+    "Disabled": false,
+>>>>>>> main
+    "Plans": [
+      {
+        "Node Type": "Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Backward",
+        "Index Name": "idx_orders_date",
+        "Relation Name": "orders",
+        "Alias": "orders",
+<<<<<<< HEAD
+        "Startup Cost": 0.28,
+        "Total Cost": 493.85,
+        "Plan Rows": 3763,
+        "Plan Width": 32,
+=======
+        "Startup Cost": 0.43,
+        "Total Cost": 413237.22,
+        "Plan Rows": 2720992,
+        "Plan Width": 32,
+        "Disabled": false,
+>>>>>>> main
+        "Index Cond": "(o_orderdate <= '1997-12-31'::date)",
+        "Filter": "(o_totalprice > '100000'::numeric)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "Plan": {
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Async Capable": false,
+<<<<<<< HEAD
+    "Startup Cost": 256.1,
+    "Total Cost": 256.73,
+    "Plan Rows": 250,
+    "Plan Width": 8,
+=======
+    "Startup Cost": 150164.23,
+    "Total Cost": 150164.85,
+    "Plan Rows": 250,
+    "Plan Width": 4,
+    "Disabled": false,
+>>>>>>> main
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+<<<<<<< HEAD
+        "Startup Cost": 256.1,
+        "Total Cost": 257.16,
+        "Plan Rows": 423,
+        "Plan Width": 8,
+        "Sort Key": [
+          "\"*SELECT* 1\".c_custkey"
+=======
+        "Startup Cost": 150164.23,
+        "Total Cost": 150390.32,
+        "Plan Rows": 90435,
+        "Plan Width": 4,
+        "Disabled": false,
+        "Sort Key": [
+          "customer.c_custkey"
+>>>>>>> main
+        ],
+        "Plans": [
+          {
+            "Node Type": "SetOp",
+            "Strategy": "Hashed",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Command": "Except",
+<<<<<<< HEAD
+            "Startup Cost": 7.56,
+            "Total Cost": 237.65,
+            "Plan Rows": 423,
+            "Plan Width": 8,
+            "Plans": [
+              {
+                "Node Type": "Append",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 7.56,
+                "Total Cost": 232.01,
+                "Plan Rows": 2254,
+                "Plan Width": 8,
+                "Subplans Removed": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Subquery Scan",
+                    "Parent Relationship": "Member",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Alias": "*SELECT* 1",
+                    "Startup Cost": 7.56,
+                    "Total Cost": 59.07,
+                    "Plan Rows": 423,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Heap Scan",
+                        "Parent Relationship": "Subquery",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "customer",
+                        "Alias": "customer",
+                        "Startup Cost": 7.56,
+                        "Total Cost": 54.84,
+                        "Plan Rows": 423,
+                        "Plan Width": 4,
+                        "Recheck Cond": "(c_mktsegment = 'HOUSEHOLD'::bpchar)",
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Index Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Index Name": "idx_customer_segment",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 7.45,
+                            "Plan Rows": 423,
+                            "Plan Width": 0,
+                            "Index Cond": "(c_mktsegment = 'HOUSEHOLD'::bpchar)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Subquery Scan",
+                    "Parent Relationship": "Member",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Alias": "*SELECT* 2",
+                    "Startup Cost": 30.47,
+                    "Total Cost": 161.67,
+                    "Plan Rows": 1831,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Heap Scan",
+                        "Parent Relationship": "Subquery",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 30.47,
+                        "Total Cost": 143.36,
+                        "Plan Rows": 1831,
+                        "Plan Width": 4,
+                        "Recheck Cond": "(o_orderdate >= '1997-01-01'::date)",
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Index Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Index Name": "idx_orders_date",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 30.02,
+                            "Plan Rows": 1831,
+                            "Plan Width": 0,
+                            "Index Cond": "(o_orderdate >= '1997-01-01'::date)"
+                          }
+                        ]
+                      }
+                    ]
+=======
+            "Startup Cost": 145884.04,
+            "Total Cost": 146110.12,
+            "Plan Rows": 90435,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "customer",
+                "Alias": "customer",
+                "Startup Cost": 993.29,
+                "Total Cost": 12955.73,
+                "Plan Rows": 90435,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Recheck Cond": "(c_mktsegment = 'HOUSEHOLD'::bpchar)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_customer_segment",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 970.68,
+                    "Plan Rows": 90435,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(c_mktsegment = 'HOUSEHOLD'::bpchar)"
+                  }
+                ]
+              },
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "orders",
+                "Alias": "orders",
+                "Startup Cost": 13122.21,
+                "Total Cost": 129980.36,
+                "Plan Rows": 1088745,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Recheck Cond": "(o_orderdate >= '1997-01-01'::date)",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_orders_date",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 12850.02,
+                    "Plan Rows": 1088745,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "(o_orderdate >= '1997-01-01'::date)"
+>>>>>>> main
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

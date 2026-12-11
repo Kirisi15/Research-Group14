@@ -1,0 +1,21 @@
+{
+  "Plan": {
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Relation Name": "part",
+    "Alias": "part",
+    "Startup Cost": 0.0,
+<<<<<<< HEAD
+    "Total Cost": 32.0,
+    "Plan Rows": 315,
+    "Plan Width": 16,
+=======
+    "Total Cost": 21320.0,
+    "Plan Rows": 353686,
+    "Plan Width": 43,
+    "Disabled": false,
+>>>>>>> main
+    "Filter": "((p_retailprice > '1000'::numeric) AND (p_size > 20))"
+  }
+}

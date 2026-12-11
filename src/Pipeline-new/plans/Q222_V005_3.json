@@ -1,0 +1,212 @@
+{
+  "Plan": {
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Alias": "flagged",
+<<<<<<< HEAD
+    "Startup Cost": 143.93,
+    "Total Cost": 172.52,
+    "Plan Rows": 456,
+    "Plan Width": 96,
+=======
+    "Startup Cost": 107835.07,
+    "Total Cost": 108583.81,
+    "Plan Rows": 11970,
+    "Plan Width": 96,
+    "Disabled": false,
+>>>>>>> main
+    "Filter": "(flagged.prev_cnt IS NOT NULL)",
+    "Plans": [
+      {
+        "Node Type": "WindowAgg",
+        "Parent Relationship": "Subquery",
+        "Parallel Aware": false,
+        "Async Capable": false,
+<<<<<<< HEAD
+        "Startup Cost": 143.93,
+        "Total Cost": 159.96,
+        "Plan Rows": 458,
+        "Plan Width": 72,
+=======
+        "Startup Cost": 107835.07,
+        "Total Cost": 108254.04,
+        "Plan Rows": 12030,
+        "Plan Width": 72,
+        "Disabled": false,
+        "Window": "w2 AS (PARTITION BY orders.o_orderpriority)",
+>>>>>>> main
+        "Plans": [
+          {
+            "Node Type": "WindowAgg",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+<<<<<<< HEAD
+            "Startup Cost": 143.93,
+            "Total Cost": 153.09,
+            "Plan Rows": 458,
+            "Plan Width": 40,
+=======
+            "Startup Cost": 107833.01,
+            "Total Cost": 108073.59,
+            "Plan Rows": 12030,
+            "Plan Width": 40,
+            "Disabled": false,
+            "Window": "w1 AS (PARTITION BY orders.o_orderpriority ORDER BY (date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone)))",
+>>>>>>> main
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+<<<<<<< HEAD
+                "Startup Cost": 143.93,
+                "Total Cost": 145.07,
+                "Plan Rows": 458,
+                "Plan Width": 32,
+=======
+                "Startup Cost": 107832.99,
+                "Total Cost": 107863.06,
+                "Plan Rows": 12030,
+                "Plan Width": 32,
+                "Disabled": false,
+>>>>>>> main
+                "Sort Key": [
+                  "orders.o_orderpriority",
+                  "(date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Hashed",
+<<<<<<< HEAD
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 116.82,
+                    "Total Cost": 123.69,
+                    "Plan Rows": 458,
+                    "Plan Width": 32,
+                    "Group Key": [
+                      "date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone)",
+=======
+                    "Partial Mode": "Finalize",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 106837.25,
+                    "Total Cost": 107017.7,
+                    "Plan Rows": 12030,
+                    "Plan Width": 32,
+                    "Disabled": false,
+                    "Group Key": [
+                      "(date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone))",
+>>>>>>> main
+                      "orders.o_orderpriority"
+                    ],
+                    "Planned Partitions": 0,
+                    "Plans": [
+                      {
+<<<<<<< HEAD
+                        "Node Type": "Bitmap Heap Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "orders",
+                        "Alias": "orders",
+                        "Startup Cost": 13.32,
+                        "Total Cost": 113.14,
+                        "Plan Rows": 491,
+                        "Plan Width": 24,
+                        "Recheck Cond": "((o_orderdate >= '1996-03-01'::date) AND (o_orderdate < '1996-09-01 00:00:00'::timestamp without time zone))",
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Index Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Index Name": "idx_orders_date",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 13.19,
+                            "Plan Rows": 491,
+                            "Plan Width": 0,
+                            "Index Cond": "((o_orderdate >= '1996-03-01'::date) AND (o_orderdate < '1996-09-01 00:00:00'::timestamp without time zone))"
+=======
+                        "Node Type": "Gather",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 103553.06,
+                        "Total Cost": 106620.71,
+                        "Plan Rows": 28872,
+                        "Plan Width": 32,
+                        "Disabled": false,
+                        "Workers Planned": 2,
+                        "Single Copy": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Aggregate",
+                            "Strategy": "Hashed",
+                            "Partial Mode": "Partial",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Startup Cost": 102553.06,
+                            "Total Cost": 102733.51,
+                            "Plan Rows": 12030,
+                            "Plan Width": 32,
+                            "Disabled": false,
+                            "Group Key": [
+                              "date_trunc('week'::text, (orders.o_orderdate)::timestamp with time zone)",
+                              "orders.o_orderpriority"
+                            ],
+                            "Planned Partitions": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": true,
+                                "Async Capable": false,
+                                "Relation Name": "orders",
+                                "Alias": "orders",
+                                "Startup Cost": 5044.95,
+                                "Total Cost": 101469.97,
+                                "Plan Rows": 144411,
+                                "Plan Width": 24,
+                                "Disabled": false,
+                                "Recheck Cond": "((o_orderdate >= '1996-03-01'::date) AND (o_orderdate < '1996-09-01 00:00:00'::timestamp without time zone))",
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Parent Relationship": "Outer",
+                                    "Parallel Aware": false,
+                                    "Async Capable": false,
+                                    "Index Name": "idx_orders_date",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 4958.3,
+                                    "Plan Rows": 346587,
+                                    "Plan Width": 0,
+                                    "Disabled": false,
+                                    "Index Cond": "((o_orderdate >= '1996-03-01'::date) AND (o_orderdate < '1996-09-01 00:00:00'::timestamp without time zone))"
+                                  }
+                                ]
+                              }
+                            ]
+>>>>>>> main
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
