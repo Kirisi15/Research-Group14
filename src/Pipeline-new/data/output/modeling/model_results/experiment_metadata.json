@@ -1,0 +1,75 @@
+{
+    "random_state": 42,
+    "target": "execution_time",
+    "grouping_identifier": "query_id",
+    "feature_configurations": {
+        "A_all_features": [
+            "join_count",
+            "where_count",
+            "group_by_count",
+            "order_by_count",
+            "subquery_count",
+            "query_length",
+            "aggregate_count",
+            "distinct_count",
+            "condition_count",
+            "table_count",
+            "seq_scan_count",
+            "index_scan_count",
+            "hash_join_count",
+            "nested_loop_count",
+            "merge_join_count",
+            "sort_count",
+            "aggregate_node_count",
+            "total_nodes",
+            "plan_rows",
+            "node_type",
+            "cpu_percent",
+            "memory_used_mb",
+            "disk_read_bytes",
+            "disk_write_bytes"
+        ],
+        "B_without_disk_counters": [
+            "join_count",
+            "where_count",
+            "group_by_count",
+            "order_by_count",
+            "subquery_count",
+            "query_length",
+            "aggregate_count",
+            "distinct_count",
+            "condition_count",
+            "table_count",
+            "seq_scan_count",
+            "index_scan_count",
+            "hash_join_count",
+            "nested_loop_count",
+            "merge_join_count",
+            "sort_count",
+            "aggregate_node_count",
+            "total_nodes",
+            "plan_rows",
+            "node_type",
+            "cpu_percent",
+            "memory_used_mb"
+        ]
+    },
+    "models": [
+        "Linear_Regression",
+        "Random_Forest",
+        "XGBoost"
+    ],
+    "target_transformations": [
+        "Original",
+        "Log1p"
+    ],
+    "total_experiments": 12,
+    "training_partition": "train.csv",
+    "validation_partition": "validation.csv",
+    "test_partition_used": false,
+    "evaluation_metrics": [
+        "MAE_ms",
+        "RMSE_ms",
+        "R2"
+    ]
+}

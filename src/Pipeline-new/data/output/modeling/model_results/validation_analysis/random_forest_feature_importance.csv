@@ -1,0 +1,40 @@
+rank,feature,importance
+1,numerical__disk_read_bytes,0.17735126533351336
+2,numerical__disk_write_bytes,0.1444061651501371
+3,numerical__plan_rows,0.1252727291105027
+4,numerical__memory_used_mb,0.08575440518059955
+5,numerical__query_length,0.05759183241454047
+6,numerical__nested_loop_count,0.05743332046098671
+7,numerical__index_scan_count,0.04941718831622079
+8,numerical__distinct_count,0.0430100096881198
+9,numerical__join_count,0.028561502346752036
+10,numerical__condition_count,0.026491939785889797
+11,numerical__merge_join_count,0.020763458959309113
+12,numerical__order_by_count,0.019746035734219142
+13,numerical__cpu_percent,0.01837504338214584
+14,numerical__total_nodes,0.018060464514952104
+15,numerical__table_count,0.01788030487030554
+16,numerical__seq_scan_count,0.017292352346549324
+17,numerical__group_by_count,0.012660312224634582
+18,numerical__sort_count,0.011611797707405551
+19,categorical__node_type_Limit,0.010907701322927578
+20,numerical__where_count,0.010668965806529311
+21,numerical__aggregate_count,0.009309878754146496
+22,numerical__aggregate_node_count,0.008224879104755996
+23,categorical__node_type_Sort,0.007982600270313637
+24,numerical__subquery_count,0.006265012744218927
+25,numerical__hash_join_count,0.005652935761091693
+26,categorical__node_type_Index Scan,0.003685701641402927
+27,categorical__node_type_Unique,0.0033614066157883647
+28,categorical__node_type_Aggregate,0.0017579146685072903
+29,categorical__node_type_Incremental Sort,0.00029604544392916376
+30,categorical__node_type_Seq Scan,0.00017712538825100023
+31,categorical__node_type_Nested Loop,8.72003969822447e-06
+32,categorical__node_type_Gather,8.314683236238496e-06
+33,categorical__node_type_WindowAgg,5.081908715514956e-06
+34,categorical__node_type_Gather Merge,3.7874250717645196e-06
+35,categorical__node_type_Merge Join,3.22458265037891e-06
+36,categorical__node_type_Subquery Scan,2.2692318174532678e-07
+37,categorical__node_type_Hash Join,1.815350705082127e-07
+38,categorical__node_type_SetOp,1.2955705179931757e-07
+39,categorical__node_type_Bitmap Heap Scan,3.8296678167902264e-08
