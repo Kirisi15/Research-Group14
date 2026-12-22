@@ -3,3 +3,5 @@ src/Pipeline/data/output/saved_models/
 Add-Content .gitignore "`n# Trained machine learning models"
 Add-Content .gitignore "/src/Pipeline-new/data/output/modeling/model_results/saved_models/*.joblib"
 /src/Pipeline-new/data/output/modeling/model_results/saved_models/*Random_Forest*.joblib
+# Generated pipeline archive
+src/Pipeline-new/data/output.zip
